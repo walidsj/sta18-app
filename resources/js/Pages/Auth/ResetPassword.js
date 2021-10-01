@@ -3,7 +3,6 @@ import Button from "@/Components/Button";
 import Guest from "@/Layouts/Guest";
 import Input from "@/Components/Input";
 import Label from "@/Components/Label";
-import ValidationErrors from "@/Components/ValidationErrors";
 import { Head, useForm } from "@inertiajs/inertia-react";
 
 export default function ResetPassword({ token, email }) {
@@ -33,8 +32,6 @@ export default function ResetPassword({ token, email }) {
     return (
         <Guest>
             <Head title="Reset Kata Sandi" />
-
-            <ValidationErrors errors={errors} />
 
             <form onSubmit={submit}>
                 <div>

@@ -5,7 +5,6 @@ import Guest from "@/Layouts/Guest";
 import Input from "@/Components/Input";
 import Label from "@/Components/Label";
 import { Head, Link, useForm } from "@inertiajs/inertia-react";
-import Select from "@/Components/Select";
 
 export default function Login({ status, canResetPassword }) {
     const { data, setData, post, processing, errors, reset } = useForm({

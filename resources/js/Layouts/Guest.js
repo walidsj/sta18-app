@@ -6,8 +6,11 @@ import { FaTelegram, FaInstagram } from "react-icons/fa";
 export default function Guest({ children }) {
     return (
         <div
-            className="min-h-screen flex flex-col sm:justify-center items-center py-6 bg-gray-100"
-            style={{ background: "url(images/bg.jpg)" }}
+            className="min-h-screen bg-red-900 flex flex-col sm:justify-center items-center py-6"
+            style={{
+                background: "url(images/bg.jpg)",
+                backgroundSize: "cover",
+            }}
         >
             <div>
                 <Link href="/">

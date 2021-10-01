@@ -3,13 +3,10 @@ import Button from "@/Components/Button";
 import Guest from "@/Layouts/Guest";
 import Input from "@/Components/Input";
 import Label from "@/Components/Label";
-import ValidationErrors from "@/Components/ValidationErrors";
-import { Head, Link, useForm, usePage } from "@inertiajs/inertia-react";
+import { Head, Link, useForm } from "@inertiajs/inertia-react";
 import Select from "@/Components/Select";
 
-export default function Register() {
-    const { majors, user_types } = usePage().props;
-
+export default function Register({ majors, user_types }) {
     const { data, setData, post, processing, errors, reset } = useForm({
         name: "",
         email: "",
