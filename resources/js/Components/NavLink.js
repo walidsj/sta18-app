@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "@inertiajs/inertia-react";
 import clsx from "clsx";
-import { FaClipboardList, FaHome, FaPager, FaSignal } from "react-icons/fa";
+import { FaHome, FaInfoCircle, FaPager, FaSignal } from "react-icons/fa";
 
 export default function NavLink() {
     return (
@@ -9,7 +9,7 @@ export default function NavLink() {
             <li className="relative px-6 py-3">
                 {route().current("dashboard") && (
                     <span
-                        className="absolute inset-y-0 left-0 w-1 bg-red-800 dark:bg-red-500 rounded-tr-lg rounded-br-lg"
+                        className="absolute inset-y-0 left-0 w-2 bg-red-800 dark:bg-red-500 rounded-tr-lg rounded-br-lg"
                         aria-hidden="true"
                     />
                 )}
@@ -26,38 +26,56 @@ export default function NavLink() {
                 </Link>
             </li>
             <li className="relative px-6 py-3">
+                {route().current("info") && (
+                    <span
+                        className="absolute inset-y-0 left-0 w-2 bg-red-800 dark:bg-red-500 rounded-tr-lg rounded-br-lg"
+                        aria-hidden="true"
+                    />
+                )}
                 <Link
-                    href={route("dashboard")}
+                    href={route("info")}
                     className={clsx(
                         "inline-flex items-center w-full font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200",
-                        route().current("dashboard") &&
-                            "text-gray-800 dark:text-gray-100"
+                        route().current("info") &&
+                            "text-red-800 dark:text-red-100"
                     )}
                 >
-                    <FaClipboardList className="text-xl" />
-                    <span className="ml-4">Nilaiku</span>
+                    <FaInfoCircle className="text-xl" />
+                    <span className="ml-4">Informasi</span>
                 </Link>
             </li>
             <li className="relative px-6 py-3">
+                {route().current("ranking") && (
+                    <span
+                        className="absolute inset-y-0 left-0 w-2 bg-red-800 dark:bg-red-500 rounded-tr-lg rounded-br-lg"
+                        aria-hidden="true"
+                    />
+                )}
                 <Link
-                    href={route("dashboard")}
+                    href={route("ranking")}
                     className={clsx(
                         "inline-flex items-center w-full font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200",
-                        route().current("dashboard") &&
-                            "text-gray-800 dark:text-gray-100"
+                        route().current("ranking") &&
+                            "text-red-800 dark:text-red-100"
                     )}
                 >
                     <FaSignal className="text-xl" />
-                    <span className="ml-4">Pemeringkatan</span>
+                    <span className="ml-4">Peringkat</span>
                 </Link>
             </li>
             <li className="relative px-6 py-3">
+                {route().current("simulation") && (
+                    <span
+                        className="absolute inset-y-0 left-0 w-2 bg-red-800 dark:bg-red-500 rounded-tr-lg rounded-br-lg"
+                        aria-hidden="true"
+                    />
+                )}
                 <Link
-                    href={route("dashboard")}
+                    href={route("simulation")}
                     className={clsx(
                         "inline-flex items-center w-full font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200",
-                        route().current("dashboard") &&
-                            "text-gray-800 dark:text-gray-100"
+                        route().current("simulation") &&
+                            "text-red-800 dark:text-red-100"
                     )}
                 >
                     <FaPager className="text-xl" />

@@ -9,6 +9,7 @@ import Select from "@/Components/Select";
 export default function Register({ majors, user_types }) {
     const { data, setData, post, processing, errors, reset } = useForm({
         name: "",
+        npm: "",
         email: "",
         password: "",
         password_confirmation: "",
@@ -74,6 +75,24 @@ export default function Register({ majors, user_types }) {
                         handleChange={onHandleChange}
                         required
                         placeholder="Nama Lengkap"
+                    />
+                </div>
+
+                <div className="mt-4">
+                    <Label forInput="npm" value="NPM" />
+
+                    <Input
+                        id="npm"
+                        type="text"
+                        name="npm"
+                        value={data.npm}
+                        className="mt-1 block w-full"
+                        autoComplete="npm"
+                        isFocused={true}
+                        isError={errors?.npm}
+                        handleChange={onHandleChange}
+                        required
+                        placeholder="NPM"
                     />
                 </div>
 

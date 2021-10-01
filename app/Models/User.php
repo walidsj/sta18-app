@@ -23,6 +23,7 @@ class User extends Authenticatable
         'email',
         'password',
         'name',
+        'npm',
         'major_id',
         'user_type_id'
     ];
@@ -45,4 +46,14 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public function major()
+    {
+        return $this->belongsTo(Major::class);
+    }
+
+    public function user_type()
+    {
+        return $this->belongsTo(UserType::class);
+    }
 }

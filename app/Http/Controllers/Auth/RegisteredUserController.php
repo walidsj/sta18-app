@@ -42,6 +42,7 @@ class RegisteredUserController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
+            'npm' => 'required|numeric|digits:10',
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'major_id' => 'required|numeric',
             'user_type_id' => 'required|numeric'
@@ -49,6 +50,7 @@ class RegisteredUserController extends Controller
 
         $user = User::create([
             'name' => $request->name,
+            'npm' => $request->npm,
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'major_id' => $request->major_id,

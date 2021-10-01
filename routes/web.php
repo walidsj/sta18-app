@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\UserController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -28,5 +29,21 @@ Route::get('/', function () {
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::get('/profile', [UserController::class, 'index'])->middleware(['auth', 'verified'])->name('profile');
+
+Route::get('/ranking', function () {
+    return Inertia::render('Dashboard');
+})->middleware(['auth', 'verified'])->name('ranking');
+
+Route::get('/info', function () {
+    return Inertia::render('Dashboard');
+})->middleware(['auth', 'verified'])->name('info');
+
+Route::get('/simulation', function () {
+    return Inertia::render('Dashboard');
+})->middleware(['auth', 'verified'])->name('simulation');
+
+
 
 require __DIR__ . '/auth.php';

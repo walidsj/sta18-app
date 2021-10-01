@@ -21,21 +21,23 @@ export default function Navbar() {
                 >
                     <ApplicationLogo className="fill-current text-white w-10 h-10 rounded-full" />
                     <div>
-                        <h1 className="text-xl font-extrabold">STA18</h1>
+                        <h1 className="text-xl font-extrabold">STA '18</h1>
                         <h2 className="text-xs">STAN Tahun Angkatan 2018</h2>
                     </div>
                 </Link>
                 <div className="flex gap-4 items-center">
-                    <img
-                        src={`https://ui-avatars.com/api/?name=${auth.user.name}&color=991B1B&background=FECACA`}
-                        alt={auth.user.name}
-                        className="object-cover w-8 h-8 rounded-full"
-                    />
+                    <Link href={route("profile")}>
+                        <img
+                            src={`https://ui-avatars.com/api/?name=${auth.user.name}&color=7F9CF5&background=EBF4FF`}
+                            alt={auth.user.name}
+                            className="object-cover w-8 h-8 rounded-full"
+                        />
+                    </Link>
                     <Link
                         href={route("logout")}
                         method="post"
                         as="button"
-                        className="w-8 h-8 rounded-full"
+                        className="flex justify-center items-center w-8 h-8 rounded-full"
                     >
                         <FaSignOutAlt className="text-xl" />
                     </Link>

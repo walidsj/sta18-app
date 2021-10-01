@@ -13,8 +13,12 @@ export default function Guest({ children }) {
             }}
         >
             <div>
-                <Link href="/">
-                    <ApplicationLogo className="w-20 h-20 fill-current text-white" />
+                <Link href="/" className="flex items-center gap-2 text-white">
+                    <ApplicationLogo className="fill-current text-white w-16 h-16 rounded-full" />
+                    <div>
+                        <h1 className="text-xl font-extrabold">STA '18</h1>
+                        <h2 className="text-xs">STAN Tahun Angkatan 2018</h2>
+                    </div>
                 </Link>
             </div>
 
@@ -25,17 +29,17 @@ export default function Guest({ children }) {
             <div className="flex flex-col sm:flex-row gap-3 text-sm font-bold text-white items-center justify-center w-full sm:max-w-md mt-3 px-6 py-4 overflow-hidden">
                 <a
                     className="flex items-center"
-                    href="https://tg.me/sta18pknstan"
-                    target="_blank"
-                >
-                    <FaTelegram className="mr-1" /> Portal Informasi STA 18
-                </a>
-                <a
-                    className="flex items-center"
                     href="https://instagram.com/sta18pknstan"
                     target="_blank"
                 >
-                    <FaInstagram className="mr-1" /> STA 18
+                    <FaInstagram className="mr-1" /> @sta18pknstan
+                </a>
+                <a
+                    className="flex items-center"
+                    href="https://tg.me/sta18pknstan"
+                    target="_blank"
+                >
+                    <FaTelegram className="mr-1" /> Portal Informasi STA 2018
                 </a>
             </div>
         </div>
