@@ -17,6 +17,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             MajorSeeder::class,
             UserTypeSeeder::class,
+            GpaSeeder::class,
+            SemesterSeeder::class,
+            UserSeeder::class,
         ]);
     }
 }

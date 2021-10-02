@@ -26,24 +26,26 @@ Route::get('/', function () {
     // ]);
 });
 
-Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::middleware(['auth', 'verified'])->group(function () {
 
-Route::get('/profile', [UserController::class, 'index'])->middleware(['auth', 'verified'])->name('profile');
+    Route::get('/dashboard', function () {
+        return Inertia::render('Dashboard');
+    })->name('dashboard');
 
-Route::get('/ranking', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('ranking');
+    Route::get('/profile', [UserController::class, 'index'])->name('profile');
 
-Route::get('/info', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('info');
+    Route::get('/ranking', function () {
+        return Inertia::render('Dashboard');
+    })->name('ranking');
 
-Route::get('/simulation', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('simulation');
+    Route::get('/info', function () {
+        return Inertia::render('Dashboard');
+    })->name('info');
 
+    Route::get('/simulation', function () {
+        return Inertia::render('Dashboard');
+    })->name('simulation');
+});
 
 
 require __DIR__ . '/auth.php';
