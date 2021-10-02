@@ -5,7 +5,7 @@ import { FaBook, FaDesktop } from "react-icons/fa";
 import BackButton from "@/Components/BackButton";
 import clsx from "clsx";
 
-export default function UserGpa({ semesters }) {
+export default function UserGpa({ semesters, user_skd }) {
     return (
         <Authenticated>
             <Head title="Nilaiku" />
@@ -68,7 +68,10 @@ export default function UserGpa({ semesters }) {
                 >
                     <div
                         className={clsx(
-                            "flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 text-red-800 bg-red-200 rounded-full dark:text-red-100 dark:bg-red-500"
+                            "flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 rounded-full dark:text-red-100 dark:bg-red-500",
+                            user_skd?.locked
+                                ? " text-green-800 bg-green-200"
+                                : "text-red-800 bg-red-200"
                         )}
                     >
                         <FaDesktop className="h-6 w-6" />

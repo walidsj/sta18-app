@@ -6,6 +6,7 @@ use App\Models\Course;
 use App\Models\Gpa;
 use App\Models\Semester;
 use App\Models\UserGpa;
+use App\Models\UserSkd;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
@@ -15,7 +16,8 @@ class UserGpaController extends Controller
     public function index()
     {
         return Inertia::render('UserGpa', [
-            'semesters' => Semester::withCount(['courses', 'locked_user_gpas'])->where('major_id', Auth::user()->major_id)->get()
+            'semesters' => Semester::withCount(['courses', 'locked_user_gpas'])->where('major_id', Auth::user()->major_id)->get(),
+            'user_skd' => UserSkd::where('user_id', Auth::user()->id)->first()
         ]);
     }
 

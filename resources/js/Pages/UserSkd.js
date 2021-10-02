@@ -104,13 +104,15 @@ export default function UserSkd({ auth, user_skd }) {
                     )}
                 </div>
 
-                {!user_skd ? (
+                {!user_skd && (
                     <div>
                         <Button type="submit" processing={processing}>
                             <FaSave className="mr-2" /> Simpan Data
                         </Button>
                     </div>
-                ) : (
+                )}
+
+                {user_skd && !user_skd.locked && (
                     <div>
                         <ButtonLink
                             href={route("user_skd.lock", user_skd.id)}

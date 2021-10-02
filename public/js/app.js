@@ -3684,7 +3684,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function Dashboard(_ref) {
-  var user_gpas = _ref.user_gpas;
+  var user_gpas = _ref.user_gpas,
+      user_skd = _ref.user_skd;
 
   /**
    * menghitung properti kursus, yg sudah diisi, dan yg sudah di lock
@@ -3721,6 +3722,15 @@ function Dashboard(_ref) {
     return semester.showed;
   }).map(function (semester) {
     return semester.name;
+  });
+  /**
+   * hitung skd [*, *, *, dst.]
+   *
+   * @returns array
+   */
+
+  var semester_skd = semester_names.map(function (semester) {
+    return Number(Number(user_skd === null || user_skd === void 0 ? void 0 : user_skd.score) * 4 / 500).toFixed(2);
   });
   /**
    * menghitung ip per semester [*, *, *, dst.]
@@ -3799,9 +3809,16 @@ function Dashboard(_ref) {
       data: semester_gpa(),
       fill: false,
       borderColor: "#991b1b"
+    }, {
+      label: "SKD (Proporsi)",
+      data: semester_skd,
+      fill: false,
+      borderColor: "#f87171",
+      hidden: true
     }]
   };
   var options = {
+    maintainAspectRatio: false,
     responsive: true,
     scales: {
       yAxes: [{
@@ -3828,8 +3845,7 @@ function Dashboard(_ref) {
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
       className: "grid gap-4 grid-cols-2 xl:grid-cols-3",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_2__.Link, {
-        href: route("user_gpa"),
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
         className: (0,clsx__WEBPACK_IMPORTED_MODULE_3__["default"])("flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800"),
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
           className: (0,clsx__WEBPACK_IMPORTED_MODULE_3__["default"])("flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 text-red-800 bg-red-200 rounded-full dark:text-red-100 dark:bg-red-500", courses_count === locked_user_gpas_count && "text-green-800 bg-green-200"),
@@ -3846,17 +3862,16 @@ function Dashboard(_ref) {
             children: "Belum Diisi"
           }), user_gpas_count && locked_user_gpas_count !== courses_count && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
             className: "text-sm font-bold text-gray-700 dark:text-gray-200",
-            children: "Belum Lengkap"
+            children: "Belum Dikunci"
           }), locked_user_gpas_count === courses_count && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
             className: "text-xl font-bold text-gray-700 dark:text-gray-200",
             children: cummulative_gpa()
           })]
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_2__.Link, {
-        href: route("user_gpa"),
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
         className: "flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
-          className: "flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 text-red-800 bg-red-200 rounded-full dark:text-red-100 dark:bg-red-500",
+          className: (0,clsx__WEBPACK_IMPORTED_MODULE_3__["default"])("flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 rounded-full dark:text-red-100 dark:bg-red-500", user_skd !== null && user_skd !== void 0 && user_skd.locked ? " text-green-800 bg-green-200" : "text-red-800 bg-red-200"),
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_7__.FaDesktop, {
             className: "h-6 w-6"
           })
@@ -3865,16 +3880,21 @@ function Dashboard(_ref) {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
             className: "text-sm font-medium text-gray-600 dark:text-gray-400",
             children: "Nilai SKD"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
+          }), !user_skd && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
             className: "text-sm font-bold text-gray-700 dark:text-gray-200",
             children: "Belum Diisi"
+          }), user_skd && !user_skd.locked && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
+            className: "text-sm font-bold text-gray-700 dark:text-gray-200",
+            children: "Belum Dikunci"
+          }), user_skd && user_skd.locked !== 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
+            className: "text-xl font-bold text-gray-700 dark:text-gray-200",
+            children: user_skd.score
           })]
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_2__.Link, {
-        href: route("user_gpa"),
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
         className: "flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
-          className: "flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 text-red-800 bg-red-200 rounded-full dark:text-red-100 dark:bg-red-500",
+          className: (0,clsx__WEBPACK_IMPORTED_MODULE_3__["default"])("flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 rounded-full dark:text-red-100 dark:bg-red-500", locked_user_gpas_count === courses_count && user_skd && user_skd.locked !== 0 ? " text-green-800 bg-green-200" : "text-red-800 bg-red-200"),
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_7__.FaFlagCheckered, {
             className: "h-6 w-6"
           })
@@ -3883,9 +3903,12 @@ function Dashboard(_ref) {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
             className: "text-sm font-medium text-gray-600 dark:text-gray-400",
             children: "Nilai Akhir"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
+          }), locked_user_gpas_count === courses_count && user_skd && user_skd.locked !== 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
+            className: "text-xl font-bold text-gray-700 dark:text-gray-200",
+            children: Number((Number(user_skd.score) / 500 * (40 / 100) + Number(cummulative_gpa()) / 4 * (60 / 100)) * 100).toFixed(2)
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
             className: "text-sm font-bold text-gray-700 dark:text-gray-200",
-            children: "Belum Diisi"
+            children: "Belum Lengkap"
           })]
         })]
       })]
@@ -3896,19 +3919,22 @@ function Dashboard(_ref) {
         children: "Grafik Nilaiku"
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
         className: "text-sm text-gray-700",
-        children: "Data indeks prestasi per semester."
+        children: "Data indeks prestasi per semester dan nilai SKD."
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
       className: "grid gap-4 mb-4 grid-cols-1 lg:grid-cols-4",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
         className: "flex lg:col-span-3 items-center p-4 bg-white rounded-xl shadow-md dark:bg-gray-800",
-        children: [!user_gpas_count && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
+        style: {
+          minHeight: "18rem"
+        },
+        children: [!user_gpas_count && !user_skd && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
           className: "text-sm font-bold text-gray-700 dark:text-gray-200",
           children: "Data Belum Diisi"
-        }), user_gpas_count && locked_user_gpas_count !== courses_count && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
+        }), user_gpas_count && locked_user_gpas_count !== courses_count || !user_skd && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
           className: "text-sm font-bold text-gray-700 dark:text-gray-200",
           children: "Data Belum Lengkap"
-        }), locked_user_gpas_count === courses_count && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_chartjs_2__WEBPACK_IMPORTED_MODULE_4__.Line, {
+        }), locked_user_gpas_count === courses_count && user_skd && user_skd.locked !== 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_chartjs_2__WEBPACK_IMPORTED_MODULE_4__.Line, {
           data: data,
           options: options
         })]
@@ -4094,7 +4120,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 function UserGpa(_ref) {
-  var semesters = _ref.semesters;
+  var semesters = _ref.semesters,
+      user_skd = _ref.user_skd;
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_Layouts_Authenticated__WEBPACK_IMPORTED_MODULE_1__["default"], {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_2__.Head, {
       title: "Nilaiku"
@@ -4149,7 +4176,7 @@ function UserGpa(_ref) {
         href: route("user_skd"),
         className: "flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
-          className: (0,clsx__WEBPACK_IMPORTED_MODULE_4__["default"])("flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 text-red-800 bg-red-200 rounded-full dark:text-red-100 dark:bg-red-500"),
+          className: (0,clsx__WEBPACK_IMPORTED_MODULE_4__["default"])("flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 rounded-full dark:text-red-100 dark:bg-red-500", user_skd !== null && user_skd !== void 0 && user_skd.locked ? " text-green-800 bg-green-200" : "text-red-800 bg-red-200"),
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_6__.FaDesktop, {
             className: "h-6 w-6"
           })
@@ -4600,7 +4627,7 @@ function UserSkd(_ref) {
             })
           })]
         })
-      }), !user_skd ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("div", {
+      }), !user_skd && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("div", {
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_Components_Button__WEBPACK_IMPORTED_MODULE_4__["default"], {
           type: "submit",
           processing: processing,
@@ -4608,7 +4635,7 @@ function UserSkd(_ref) {
             className: "mr-2"
           }), " Simpan Data"]
         })
-      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("div", {
+      }), user_skd && !user_skd.locked && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("div", {
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_Components_ButtonLink__WEBPACK_IMPORTED_MODULE_6__["default"], {
           href: route("user_skd.lock", user_skd.id),
           method: "post",

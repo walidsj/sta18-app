@@ -11,7 +11,7 @@ import clsx from "clsx";
 import { Line } from "react-chartjs-2";
 import _ from "lodash";
 
-export default function Dashboard({ user_gpas }) {
+export default function Dashboard({ user_gpas, user_skd }) {
     /**
      * menghitung properti kursus, yg sudah diisi, dan yg sudah di lock
      *
@@ -51,6 +51,15 @@ export default function Dashboard({ user_gpas }) {
         .map((semester) => {
             return semester.name;
         });
+
+    /**
+     * hitung skd [*, *, *, dst.]
+     *
+     * @returns array
+     */
+    const semester_skd = semester_names.map((semester) => {
+        return Number((Number(user_skd?.score) * 4) / 500).toFixed(2);
+    });
 
     /**
      * menghitung ip per semester [*, *, *, dst.]
@@ -145,10 +154,18 @@ export default function Dashboard({ user_gpas }) {
                 fill: false,
                 borderColor: "#991b1b",
             },
+            {
+                label: "SKD (Proporsi)",
+                data: semester_skd,
+                fill: false,
+                borderColor: "#f87171",
+                hidden: true,
+            },
         ],
     };
 
     const options = {
+        maintainAspectRatio: false,
         responsive: true,
         scales: {
             yAxes: [
@@ -181,8 +198,7 @@ export default function Dashboard({ user_gpas }) {
             </div>
 
             <div className="grid gap-4 grid-cols-2 xl:grid-cols-3">
-                <Link
-                    href={route("user_gpa")}
+                <div
                     className={clsx(
                         "flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800"
                     )}
@@ -210,7 +226,7 @@ export default function Dashboard({ user_gpas }) {
                         {user_gpas_count &&
                             locked_user_gpas_count !== courses_count && (
                                 <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
-                                    Belum Lengkap
+                                    Belum Dikunci
                                 </p>
                             )}
 
@@ -220,41 +236,81 @@ export default function Dashboard({ user_gpas }) {
                             </p>
                         )}
                     </div>
-                </Link>
+                </div>
 
-                <Link
-                    href={route("user_gpa")}
-                    className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800"
-                >
-                    <div className="flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 text-red-800 bg-red-200 rounded-full dark:text-red-100 dark:bg-red-500">
+                <div className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
+                    <div
+                        className={clsx(
+                            "flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 rounded-full dark:text-red-100 dark:bg-red-500",
+                            user_skd?.locked
+                                ? " text-green-800 bg-green-200"
+                                : "text-red-800 bg-red-200"
+                        )}
+                    >
                         <FaDesktop className="h-6 w-6" />
                     </div>
                     <div className="flex flex-col">
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
                             Nilai SKD
                         </p>
-                        <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
-                            Belum Diisi
-                        </p>
-                    </div>
-                </Link>
 
-                <Link
-                    href={route("user_gpa")}
-                    className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800"
-                >
-                    <div className="flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 text-red-800 bg-red-200 rounded-full dark:text-red-100 dark:bg-red-500">
+                        {!user_skd && (
+                            <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
+                                Belum Diisi
+                            </p>
+                        )}
+
+                        {user_skd && !user_skd.locked && (
+                            <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
+                                Belum Dikunci
+                            </p>
+                        )}
+
+                        {user_skd && user_skd.locked !== 0 && (
+                            <p className="text-xl font-bold text-gray-700 dark:text-gray-200">
+                                {user_skd.score}
+                            </p>
+                        )}
+                    </div>
+                </div>
+
+                <div className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
+                    <div
+                        className={clsx(
+                            "flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 rounded-full dark:text-red-100 dark:bg-red-500",
+                            locked_user_gpas_count === courses_count &&
+                                user_skd &&
+                                user_skd.locked !== 0
+                                ? " text-green-800 bg-green-200"
+                                : "text-red-800 bg-red-200"
+                        )}
+                    >
                         <FaFlagCheckered className="h-6 w-6" />
                     </div>
                     <div className="flex flex-col">
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
                             Nilai Akhir
                         </p>
-                        <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
-                            Belum Diisi
-                        </p>
+
+                        {locked_user_gpas_count === courses_count &&
+                        user_skd &&
+                        user_skd.locked !== 0 ? (
+                            <p className="text-xl font-bold text-gray-700 dark:text-gray-200">
+                                {Number(
+                                    ((Number(user_skd.score) / 500) *
+                                        (40 / 100) +
+                                        (Number(cummulative_gpa()) / 4) *
+                                            (60 / 100)) *
+                                        100
+                                ).toFixed(2)}
+                            </p>
+                        ) : (
+                            <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
+                                Belum Lengkap
+                            </p>
+                        )}
                     </div>
-                </Link>
+                </div>
             </div>
 
             <div className="mt-2">
@@ -262,28 +318,34 @@ export default function Dashboard({ user_gpas }) {
                     Grafik Nilaiku
                 </h2>
                 <span className="text-sm text-gray-700">
-                    Data indeks prestasi per semester.
+                    Data indeks prestasi per semester dan nilai SKD.
                 </span>
             </div>
 
             <div className="grid gap-4 mb-4 grid-cols-1 lg:grid-cols-4">
-                <div className="flex lg:col-span-3 items-center p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
-                    {!user_gpas_count && (
+                <div
+                    className="flex lg:col-span-3 items-center p-4 bg-white rounded-xl shadow-md dark:bg-gray-800"
+                    style={{ minHeight: "18rem" }}
+                >
+                    {!user_gpas_count && !user_skd && (
                         <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
                             Data Belum Diisi
                         </p>
                     )}
 
-                    {user_gpas_count &&
-                        locked_user_gpas_count !== courses_count && (
+                    {(user_gpas_count &&
+                        locked_user_gpas_count !== courses_count) ||
+                        (!user_skd && (
                             <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
                                 Data Belum Lengkap
                             </p>
-                        )}
+                        ))}
 
-                    {locked_user_gpas_count === courses_count && (
-                        <Line data={data} options={options} />
-                    )}
+                    {locked_user_gpas_count === courses_count &&
+                        user_skd &&
+                        user_skd.locked !== 0 && (
+                            <Line data={data} options={options} />
+                        )}
                 </div>
             </div>
 
