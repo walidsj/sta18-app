@@ -33,6 +33,7 @@ class UserGpaController extends Controller
         return Inertia::render('UserGpaEdit', [
             'user_gpa' => UserGpa::with('course', 'gpa')
                 ->where('user_id', Auth::user()->id)
+                ->where('locked', '<>', true)
                 ->findOrFail($user_gpa),
             'gpas' => Gpa::orderBy('score', 'desc')->get()
         ]);

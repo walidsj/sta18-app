@@ -156,15 +156,17 @@ export default function UserGpaShow({ semester, courses, gpas, auth }) {
                                         <span className="text-2xl text-gray-600 font-bold opacity-70">
                                             {user_gpa.gpa.name}
                                         </span>
-                                        <Link
-                                            as="button"
-                                            href={route(
-                                                "user_gpa.edit",
-                                                user_gpa.id
-                                            )}
-                                        >
-                                            <FaEdit className="text-yellow-500" />
-                                        </Link>
+                                        {!user_gpa.locked && (
+                                            <Link
+                                                as="button"
+                                                href={route(
+                                                    "user_gpa.edit",
+                                                    user_gpa.id
+                                                )}
+                                            >
+                                                <FaEdit className="text-yellow-500" />
+                                            </Link>
+                                        )}
                                     </div>
                                 )}
                             </div>

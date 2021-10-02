@@ -8,9 +8,158 @@ import {
     FaGraduationCap,
 } from "react-icons/fa";
 import clsx from "clsx";
+import { Line } from "react-chartjs-2";
+import _ from "lodash";
 
-export default function Dashboard({ courses_count, locked_user_gpas_count }) {
-    console.log(usePage().props);
+export default function Dashboard({ user_gpas }) {
+    /**
+     * menghitung properti kursus, yg sudah diisi, dan yg sudah di lock
+     *
+     * @returns array
+     */
+    const courses_count = user_gpas
+        .map((semester) => {
+            return semester.courses.map((course) => {
+                return course.name;
+            }).length;
+        })
+        .reduce((a, b) => a + b, 0);
+
+    const locked_user_gpas_count = user_gpas
+        .map((semester) => {
+            return semester.user_gpas.filter(({ locked }) => {
+                return locked;
+            }).length;
+        })
+        .reduce((a, b) => a + b, 0);
+
+    const user_gpas_count = user_gpas
+        .map((semester) => {
+            return semester.user_gpas.length;
+        })
+        .reduce((a, b) => a + b, 0);
+
+    /**
+     * mencari nama semester [*, *, *, dst.]
+     *
+     * @returns array
+     */
+    const semester_names = user_gpas
+        .filter((semester) => {
+            return semester.showed;
+        })
+        .map((semester) => {
+            return semester.name;
+        });
+
+    /**
+     * menghitung ip per semester [*, *, *, dst.]
+     *
+     * @returns array
+     */
+    const semester_gpa = () => {
+        const credit_user_sum = user_gpas
+            .filter((semester) => {
+                return semester.showed;
+            })
+            .map((semester) => {
+                return semester.courses
+                    .map((course) => {
+                        return course.credit;
+                    })
+                    .reduce((a, b) => a + b, 0);
+            });
+
+        const score_user_sum = user_gpas
+            .filter((semester) => {
+                return semester.showed;
+            })
+            .map((semester) => {
+                return semester.user_gpas
+                    .map((user_gpas) => {
+                        return (
+                            Number(user_gpas.gpa.score) *
+                            Number(
+                                semester.courses.find(({ id }) => {
+                                    return id === user_gpas.course_id;
+                                }).credit
+                            )
+                        );
+                    })
+                    .reduce((a, b) => a + b, 0);
+            })
+            .map(function (n, i) {
+                return Number(n / credit_user_sum[i]).toFixed(2);
+            });
+
+        return score_user_sum;
+    };
+
+    /**
+     * menghitung ip kumulatif
+     *
+     * @returns number
+     */
+    const cummulative_gpa = () => {
+        const score_user_sum = user_gpas
+            .map((semester) => {
+                return semester.user_gpas
+                    .map((user_gpas) => {
+                        return (
+                            Number(user_gpas.gpa.score) *
+                            Number(
+                                semester.courses.find(({ id }) => {
+                                    return id === user_gpas.course_id;
+                                }).credit
+                            )
+                        );
+                    })
+                    .reduce((a, b) => a + b, 0);
+            })
+            .reduce((a, b) => a + b, 0);
+
+        const credit_user_sum = user_gpas
+            .map((semester) => {
+                return semester.courses
+                    .map((course) => {
+                        return course.credit;
+                    })
+                    .reduce((a, b) => a + b, 0);
+            })
+            .reduce((a, b) => a + b, 0);
+
+        return Number(score_user_sum / credit_user_sum).toFixed(2);
+    };
+
+    /**
+     * instansiasi chart js
+     *
+     * @returns void
+     */
+    const data = {
+        labels: semester_names,
+        datasets: [
+            {
+                label: "IP Semester",
+                data: semester_gpa(),
+                fill: false,
+                borderColor: "#991b1b",
+            },
+        ],
+    };
+
+    const options = {
+        responsive: true,
+        scales: {
+            yAxes: [
+                {
+                    ticks: {
+                        beginAtZero: true,
+                    },
+                },
+            ],
+        },
+    };
 
     return (
         <Authenticated>
@@ -27,7 +176,7 @@ export default function Dashboard({ courses_count, locked_user_gpas_count }) {
                     Nilaiku
                 </h2>
                 <span className="text-sm text-gray-700">
-                    Kamu bisa klik kotak untuk lihat detailnya.
+                    Perhitungan nilai akhir berdasarkan 60% IPK dan 40% SKD.
                 </span>
             </div>
 
@@ -49,13 +198,27 @@ export default function Dashboard({ courses_count, locked_user_gpas_count }) {
                     </div>
                     <div className="flex flex-col">
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                            Indeks Prestasi Kumulatif
+                            Nilai IPK
                         </p>
-                        <p className="text-lg md:text-xl font-semibold text-gray-700 dark:text-gray-200">
-                            {courses_count === locked_user_gpas_count
-                                ? "4.00"
-                                : "Belum Diisi"}
-                        </p>
+
+                        {!user_gpas_count && (
+                            <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
+                                Belum Diisi
+                            </p>
+                        )}
+
+                        {user_gpas_count &&
+                            locked_user_gpas_count !== courses_count && (
+                                <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
+                                    Belum Lengkap
+                                </p>
+                            )}
+
+                        {locked_user_gpas_count === courses_count && (
+                            <p className="text-xl font-bold text-gray-700 dark:text-gray-200">
+                                {cummulative_gpa()}
+                            </p>
+                        )}
                     </div>
                 </Link>
 
@@ -68,9 +231,9 @@ export default function Dashboard({ courses_count, locked_user_gpas_count }) {
                     </div>
                     <div className="flex flex-col">
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                            Seleksi Kompetensi Dasar
+                            Nilai SKD
                         </p>
-                        <p className="text-lg md:text-xl font-semibold text-gray-700 dark:text-gray-200">
+                        <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
                             Belum Diisi
                         </p>
                     </div>
@@ -85,9 +248,9 @@ export default function Dashboard({ courses_count, locked_user_gpas_count }) {
                     </div>
                     <div className="flex flex-col">
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                            Nilai Perhitungan Akhir
+                            Nilai Akhir
                         </p>
-                        <p className="text-lg md:text-xl font-semibold text-gray-700 dark:text-gray-200">
+                        <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
                             Belum Diisi
                         </p>
                     </div>
@@ -96,14 +259,44 @@ export default function Dashboard({ courses_count, locked_user_gpas_count }) {
 
             <div className="mt-2">
                 <h2 className="text-xl font-bold text-gray-700 dark:text-gray-200">
-                    Pilihan Instansiku
+                    Grafik Nilaiku
                 </h2>
                 <span className="text-sm text-gray-700">
-                    Kamu bisa klik kotak untuk lihat detailnya.
+                    Data indeks prestasi per semester.
                 </span>
             </div>
 
-            <div className="grid gap-4 mb-4 lg:grid-cols-2">
+            <div className="grid gap-4 mb-4 grid-cols-1 lg:grid-cols-4">
+                <div className="flex lg:col-span-3 items-center p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
+                    {!user_gpas_count && (
+                        <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
+                            Data Belum Diisi
+                        </p>
+                    )}
+
+                    {user_gpas_count &&
+                        locked_user_gpas_count !== courses_count && (
+                            <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
+                                Data Belum Lengkap
+                            </p>
+                        )}
+
+                    {locked_user_gpas_count === courses_count && (
+                        <Line data={data} options={options} />
+                    )}
+                </div>
+            </div>
+
+            <div className="mt-2">
+                <h2 className="text-xl font-bold text-gray-700 dark:text-gray-200">
+                    Pilihan Instansiku
+                </h2>
+                <span className="text-sm text-gray-700">
+                    Silakan tunggu informasi selanjutnya!
+                </span>
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-2">
                 <div className="flex items-center p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
                     <div className="p-3 mr-4 text-red-800 bg-red-200 rounded-full dark:text-red-100 dark:bg-red-500">
                         <FaBuilding className="h-6 w-6" />
@@ -112,8 +305,8 @@ export default function Dashboard({ courses_count, locked_user_gpas_count }) {
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
                             Pilihan 1
                         </p>
-                        <p className="text-lg md:text-xl font-semibold text-gray-700 dark:text-gray-200">
-                            Belum Diisi
+                        <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
+                            Coming Soon
                         </p>
                     </div>
                 </div>
@@ -126,8 +319,8 @@ export default function Dashboard({ courses_count, locked_user_gpas_count }) {
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
                             Pilihan 2
                         </p>
-                        <p className="text-lg md:text-xl font-semibold text-gray-700 dark:text-gray-200">
-                            Belum Diisi
+                        <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
+                            Coming Soon
                         </p>
                     </div>
                 </div>
@@ -140,8 +333,8 @@ export default function Dashboard({ courses_count, locked_user_gpas_count }) {
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
                             Pilihan 3
                         </p>
-                        <p className="text-lg md:text-xl font-semibold text-gray-700 dark:text-gray-200">
-                            Belum Diisi
+                        <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
+                            Coming Soon
                         </p>
                     </div>
                 </div>

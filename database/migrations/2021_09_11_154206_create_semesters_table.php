@@ -18,6 +18,7 @@ class CreateSemestersTable extends Migration
             $table->id();
             $table->foreignId('major_id')->constrained();
             $table->string('name');
+            $table->boolean('showed')->default(true);
             $table->timestamps();
         });
     }

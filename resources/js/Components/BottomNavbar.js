@@ -1,6 +1,12 @@
 import React from "react";
 import { Link, usePage } from "@inertiajs/inertia-react";
-import { FaHome, FaInfoCircle, FaPager, FaSignal } from "react-icons/fa";
+import {
+    FaHome,
+    FaInfoCircle,
+    FaList,
+    FaPager,
+    FaSignal,
+} from "react-icons/fa";
 import ApplicationLogo from "./ApplicationLogo";
 import clsx from "clsx";
 
@@ -9,7 +15,7 @@ export default function BottomNavbar() {
 
     return (
         <nav className="flex md:hidden border-t border-gray-200 bg-white min-w-full text-gray-700 fixed bottom-0 rounded-t-2xl shadow-lg z-50">
-            <div className="max-w-5xl px-5 mx-auto grid gap-4 grid-cols-4">
+            <div className="max-w-5xl px-5 mx-auto grid gap-3 grid-cols-5">
                 <Link href={route("dashboard")}>
                     <div
                         className={clsx(
@@ -19,6 +25,18 @@ export default function BottomNavbar() {
                     >
                         <FaHome className="text-xl" />
                         <span className="text-xs">Beranda</span>
+                    </div>
+                </Link>
+
+                <Link href={route("user_gpa")}>
+                    <div
+                        className={clsx(
+                            "flex flex-col gap-1 items-center justify-center p-3",
+                            route().current("user_gpa") && "text-red-900"
+                        )}
+                    >
+                        <FaList className="text-xl" />
+                        <span className="text-xs">Nilai</span>
                     </div>
                 </Link>
 

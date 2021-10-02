@@ -1,7 +1,13 @@
 import React from "react";
 import { Link } from "@inertiajs/inertia-react";
 import clsx from "clsx";
-import { FaHome, FaInfoCircle, FaPager, FaSignal } from "react-icons/fa";
+import {
+    FaHome,
+    FaInfoCircle,
+    FaList,
+    FaPager,
+    FaSignal,
+} from "react-icons/fa";
 
 export default function NavLink() {
     return (
@@ -23,6 +29,25 @@ export default function NavLink() {
                 >
                     <FaHome className="text-xl" />
                     <span className="ml-4">Beranda</span>
+                </Link>
+            </li>
+            <li className="relative px-6 py-3">
+                {route().current("info") && (
+                    <span
+                        className="absolute inset-y-0 left-0 w-2 bg-red-800 dark:bg-red-500 rounded-tr-lg rounded-br-lg"
+                        aria-hidden="true"
+                    />
+                )}
+                <Link
+                    href={route("user_gpa")}
+                    className={clsx(
+                        "inline-flex items-center w-full font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200",
+                        route().current("user_gpa") &&
+                            "text-red-800 dark:text-red-100"
+                    )}
+                >
+                    <FaList className="text-xl" />
+                    <span className="ml-4">Nilai</span>
                 </Link>
             </li>
             <li className="relative px-6 py-3">

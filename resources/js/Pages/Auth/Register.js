@@ -53,7 +53,8 @@ export default function Register({ majors, user_types }) {
             <div className="mb-3">
                 <h1 className="text-2xl font-bold">Daftar Akun</h1>
                 <h2>
-                    Dapatkan banyak manfaat dengan mendaftar akun STA18, Garuda.
+                    Dapatkan banyak manfaat dengan mendaftar akun STA18,
+                    Garuda-Garudi.
                 </h2>
             </div>
 
