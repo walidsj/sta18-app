@@ -16,6 +16,7 @@ class CreateCoursesTable extends Migration
     {
         Schema::create('courses', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('major_id')->constrained();
             $table->foreignId('semester_id')->constrained();
             $table->string('name');
             $table->float('credit')->unsigned();

@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Course;
+use App\Models\Gpa;
 use App\Models\Semester;
+use App\Models\UserGpa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
@@ -12,16 +15,72 @@ class UserGpaController extends Controller
     public function index()
     {
         return Inertia::render('UserGpa', [
-            'semesters' => Semester::withCount('courses')->where('major_id', Auth::user()->major_id)->get()
+            'semesters' => Semester::withCount(['courses', 'locked_user_gpas'])->where('major_id', Auth::user()->major_id)->get()
         ]);
     }
 
     public function show($semester)
     {
         return Inertia::render('UserGpaShow', [
-            'semester' => Semester::with('courses')
-                ->where('major_id', Auth::user()->major_id)
-                ->findOrFail($semester)
+            'semester' => Semester::withCount('user_gpas', 'courses', 'locked_user_gpas')->where('major_id', Auth::user()->major_id)->findOrFail($semester),
+            'courses' => Course::with('user_gpa.gpa')->where('semester_id', $semester)->get(),
+            'gpas' => Gpa::orderBy('score', 'desc')->get()
         ]);
+    }
+
+    public function edit($user_gpa)
+    {
+        return Inertia::render('UserGpaEdit', [
+            'user_gpa' => UserGpa::with('course', 'gpa')
+                ->where('user_id', Auth::user()->id)
+                ->findOrFail($user_gpa),
+            'gpas' => Gpa::orderBy('score', 'desc')->get()
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            '*.user_id' => ['required', 'numeric'],
+            '*.course_id' => ['required', 'numeric'],
+            '*.semester_id' => ['required', 'numeric'],
+            '*.gpa_id' => ['required', ' numeric'],
+        ]);
+
+        foreach ($data as $d) {
+            $gpa = UserGpa::where('user_id', $d['user_id'])
+                ->where('gpa_id', $d['gpa_id'])
+                ->where('semester_id', $d['semester_id'])
+                ->where('course_id', $d['course_id'])
+                ->first();
+
+            if (!empty($gpa)) {
+                $gpa->update($d);
+            } else {
+                UserGpa::create($d);
+            }
+        }
+
+        return redirect()->back();
+    }
+
+    public function update(Request $request, UserGpa $user_gpa)
+    {
+        $data = $request->validate([
+            'gpa_id' => ['required', ' numeric'],
+        ]);
+
+        $user_gpa->update($data);
+
+        return redirect()->route('user_gpa.show', ['semester' => $user_gpa->semester_id]);
+    }
+
+    public function lock($semester)
+    {
+        UserGpa::where('user_id', Auth::user()->id)
+            ->where('semester_id', $semester)
+            ->update(['locked' => true]);
+
+        return redirect()->back();
     }
 }

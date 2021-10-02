@@ -17,8 +17,9 @@ class CreateUserGpasTable extends Migration
         Schema::create('user_gpas', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained();
-            $table->foreignId('gpa_id')->constrained();
+            $table->foreignId('semester_id')->constrained();
             $table->foreignId('course_id')->constrained();
+            $table->foreignId('gpa_id')->constrained();
             $table->boolean('locked')->default(false);
             $table->timestamps();
         });

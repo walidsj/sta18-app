@@ -8,4 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class Major extends Model
 {
     use HasFactory;
+
+    public function semesters()
+    {
+        return $this->hasMany(Semester::class);
+    }
 }

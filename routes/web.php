@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserGpaController;
 use Illuminate\Foundation\Application;
@@ -29,14 +30,16 @@ Route::get('/', function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
 
-    Route::get('/dashboard', function () {
-        return Inertia::render('Dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/profile', [UserController::class, 'index'])->name('profile');
 
-    Route::get('/my-ip', [UserGpaController::class, 'index'])->name('user_gpa');
-    Route::get('/my-ip/{semester}', [UserGpaController::class, 'show'])->name('user_gpa.show');
+    Route::get('/my-gpa', [UserGpaController::class, 'index'])->name('user_gpa');
+    Route::get('/my-gpa/{semester}', [UserGpaController::class, 'show'])->where('semester', '[0-9]+')->name('user_gpa.show');
+    Route::post('/my-gpa', [UserGpaController::class, 'store'])->name('user_gpa.store');
+    Route::get('/gpa/{user_gpa}', [UserGpaController::class, 'edit'])->name('user_gpa.edit');
+    Route::put('/gpa/{user_gpa}', [UserGpaController::class, 'update'])->name('user_gpa.update');
+    Route::post('/my-gpa/{semester}/lock', [UserGpaController::class, 'lock'])->where('semester', '[0-9]+')->name('user_gpa.lock');
 
     Route::get('/ranking', function () {
         return Inertia::render('Dashboard');

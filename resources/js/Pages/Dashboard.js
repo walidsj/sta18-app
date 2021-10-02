@@ -1,14 +1,17 @@
 import React from "react";
 import Authenticated from "@/Layouts/Authenticated";
-import { Head, Link } from "@inertiajs/inertia-react";
+import { Head, Link, usePage } from "@inertiajs/inertia-react";
 import {
     FaBuilding,
     FaDesktop,
     FaFlagCheckered,
     FaGraduationCap,
 } from "react-icons/fa";
+import clsx from "clsx";
 
-export default function Dashboard() {
+export default function Dashboard({ courses_count, locked_user_gpas_count }) {
+    console.log(usePage().props);
+
     return (
         <Authenticated>
             <Head title="Beranda" />
@@ -31,9 +34,17 @@ export default function Dashboard() {
             <div className="grid gap-4 grid-cols-2 xl:grid-cols-3">
                 <Link
                     href={route("user_gpa")}
-                    className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800"
+                    className={clsx(
+                        "flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800"
+                    )}
                 >
-                    <div className="flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 text-red-800 bg-red-200 rounded-full dark:text-red-100 dark:bg-red-500">
+                    <div
+                        className={clsx(
+                            "flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 text-red-800 bg-red-200 rounded-full dark:text-red-100 dark:bg-red-500",
+                            courses_count === locked_user_gpas_count &&
+                                "text-green-800 bg-green-200"
+                        )}
+                    >
                         <FaGraduationCap className="h-6 w-6" />
                     </div>
                     <div className="flex flex-col">
@@ -41,7 +52,9 @@ export default function Dashboard() {
                             Indeks Prestasi Kumulatif
                         </p>
                         <p className="text-lg md:text-xl font-semibold text-gray-700 dark:text-gray-200">
-                            4.00
+                            {courses_count === locked_user_gpas_count
+                                ? "4.00"
+                                : "Belum Diisi"}
                         </p>
                     </div>
                 </Link>
