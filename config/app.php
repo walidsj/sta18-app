@@ -238,6 +238,7 @@ return [
          * 3rd party facades... 
          */
         'Clockwork' => Clockwork\Support\Laravel\Facade::class,
+        'HTMLMin' => HTMLMin\HTMLMin\Facades\HTMLMin::class,
     ],
 
 ];
