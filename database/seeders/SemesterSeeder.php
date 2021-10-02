@@ -23,6 +23,8 @@ class SemesterSeeder extends Seeder
             ['id' => 114, 'major_id' => 11, 'name' => 'Semester IV', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
             ['id' => 115, 'major_id' => 11, 'name' => 'Semester V', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
             ['id' => 116, 'major_id' => 11, 'name' => 'Semester VI', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['id' => 117, 'major_id' => 11, 'name' => 'Praktik Kerja Lapangan', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['id' => 118, 'major_id' => 11, 'name' => 'Karya Tulis Tugas Akhir', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
 
             /** ['id' => 13, 'name' => 'D IV AKUNTANSI'], */
             ['id' => 131, 'major_id' => 13, 'name' => 'Semester I', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
@@ -41,6 +43,8 @@ class SemesterSeeder extends Seeder
             ['id' => 214, 'major_id' => 21, 'name' => 'Semester IV', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
             ['id' => 215, 'major_id' => 21, 'name' => 'Semester V', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
             ['id' => 216, 'major_id' => 21, 'name' => 'Semester VI', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['id' => 217, 'major_id' => 21, 'name' => 'Praktik Kerja Lapangan', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['id' => 218, 'major_id' => 21, 'name' => 'Karya Tulis Tugas Akhir', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
 
             /** ['id' => 23, 'name' => 'D III PBB/PENILAI'], */
             ['id' => 231, 'major_id' => 23, 'name' => 'Semester I', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
@@ -49,6 +53,8 @@ class SemesterSeeder extends Seeder
             ['id' => 234, 'major_id' => 23, 'name' => 'Semester IV', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
             ['id' => 235, 'major_id' => 23, 'name' => 'Semester V', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
             ['id' => 236, 'major_id' => 23, 'name' => 'Semester VI', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['id' => 237, 'major_id' => 23, 'name' => 'Praktik Kerja Lapangan', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['id' => 238, 'major_id' => 23, 'name' => 'Karya Tulis Tugas Akhir', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
 
             /** ['id' => 31, 'name' => 'D III KEPABEANAN DAN CUKAI'], */
             ['id' => 311, 'major_id' => 31, 'name' => 'Semester I', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
@@ -57,6 +63,8 @@ class SemesterSeeder extends Seeder
             ['id' => 314, 'major_id' => 31, 'name' => 'Semester IV', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
             ['id' => 315, 'major_id' => 31, 'name' => 'Semester V', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
             ['id' => 316, 'major_id' => 31, 'name' => 'Semester VI', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['id' => 317, 'major_id' => 31, 'name' => 'Praktik Kerja Lapangan', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['id' => 318, 'major_id' => 31, 'name' => 'Karya Tulis Tugas Akhir', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
 
             /** ['id' => 41, 'name' => 'D III KEBENDAHARAAN NEGARA'], */
             ['id' => 411, 'major_id' => 41, 'name' => 'Semester I', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
@@ -65,6 +73,8 @@ class SemesterSeeder extends Seeder
             ['id' => 414, 'major_id' => 41, 'name' => 'Semester IV', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
             ['id' => 415, 'major_id' => 41, 'name' => 'Semester V', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
             ['id' => 416, 'major_id' => 41, 'name' => 'Semester VI', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['id' => 417, 'major_id' => 41, 'name' => 'Praktik Kerja Lapangan', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['id' => 418, 'major_id' => 41, 'name' => 'Karya Tulis Tugas Akhir', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
 
             /** ['id' => 43, 'name' => 'D III MANAJEMEN ASET'] */
             ['id' => 431, 'major_id' => 43, 'name' => 'Semester I', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
@@ -73,6 +83,8 @@ class SemesterSeeder extends Seeder
             ['id' => 434, 'major_id' => 43, 'name' => 'Semester IV', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
             ['id' => 435, 'major_id' => 43, 'name' => 'Semester V', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
             ['id' => 436, 'major_id' => 43, 'name' => 'Semester VI', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['id' => 437, 'major_id' => 43, 'name' => 'Praktik Kerja Lapangan', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
+            ['id' => 438, 'major_id' => 43, 'name' => 'Karya Tulis Tugas Akhir', 'created_at' => Carbon::now(), 'updated_at' => Carbon::now()],
         ]);
     }
 }
