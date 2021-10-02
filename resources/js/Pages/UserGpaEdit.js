@@ -1,11 +1,10 @@
-import React, { useEffect } from "react";
+import React from "react";
 import Authenticated from "@/Layouts/Authenticated";
-import { Head, Link, useForm } from "@inertiajs/inertia-react";
-import { FaBook, FaEdit, FaLock, FaSave } from "react-icons/fa";
+import { Head, useForm } from "@inertiajs/inertia-react";
+import { FaSave } from "react-icons/fa";
 import BackButton from "@/Components/BackButton";
 import Select from "@/Components/Select";
 import Button from "@/Components/Button";
-import clsx from "clsx";
 
 export default function UserGpaEdit({ user_gpa, gpas }) {
     const { data, setData, post, processing, errors, reset } = useForm({

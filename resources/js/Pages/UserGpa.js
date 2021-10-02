@@ -63,7 +63,7 @@ export default function UserGpa({ semesters }) {
 
             <div className="grid gap-4 grid-cols-1 md:grid-cols-2">
                 <Link
-                    href={route("user_gpa")}
+                    href={route("user_skd")}
                     className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800"
                 >
                     <div

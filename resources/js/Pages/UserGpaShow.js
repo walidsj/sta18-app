@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import Authenticated from "@/Layouts/Authenticated";
 import { Head, Link, useForm } from "@inertiajs/inertia-react";
 import { FaBook, FaEdit, FaLock, FaSave } from "react-icons/fa";

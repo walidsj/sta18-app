@@ -32,7 +32,7 @@ export default function NavLink() {
                 </Link>
             </li>
             <li className="relative px-6 py-3">
-                {route().current("info") && (
+                {route().current("user_gpa") && (
                     <span
                         className="absolute inset-y-0 left-0 w-2 bg-red-800 dark:bg-red-500 rounded-tr-lg rounded-br-lg"
                         aria-hidden="true"

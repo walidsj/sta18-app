@@ -1,7 +1,6 @@
 import React from "react";
 import Authenticated from "@/Layouts/Authenticated";
-import { Head, Link } from "@inertiajs/inertia-react";
-import { FaArrowCircleRight } from "react-icons/fa";
+import { Head } from "@inertiajs/inertia-react";
 import BackButton from "@/Components/BackButton";
 
 export default function Profile({ user }) {
