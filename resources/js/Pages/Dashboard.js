@@ -165,7 +165,6 @@ export default function Dashboard({ user_gpas, user_skd }) {
     };
 
     const options = {
-        maintainAspectRatio: false,
         responsive: true,
         scales: {
             yAxes: [
@@ -323,10 +322,7 @@ export default function Dashboard({ user_gpas, user_skd }) {
             </div>
 
             <div className="grid gap-4 mb-4 grid-cols-1 lg:grid-cols-4">
-                <div
-                    className="flex lg:col-span-3 items-center p-4 bg-white rounded-xl shadow-md dark:bg-gray-800"
-                    style={{ minHeight: "18rem" }}
-                >
+                <div className="flex lg:col-span-3 items-center p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
                     {!user_gpas_count && !user_skd && (
                         <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
                             Data Belum Diisi

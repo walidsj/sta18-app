@@ -3818,7 +3818,6 @@ function Dashboard(_ref) {
     }]
   };
   var options = {
-    maintainAspectRatio: false,
     responsive: true,
     scales: {
       yAxes: [{
@@ -3925,9 +3924,6 @@ function Dashboard(_ref) {
       className: "grid gap-4 mb-4 grid-cols-1 lg:grid-cols-4",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
         className: "flex lg:col-span-3 items-center p-4 bg-white rounded-xl shadow-md dark:bg-gray-800",
-        style: {
-          minHeight: "18rem"
-        },
         children: [!user_gpas_count && !user_skd && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
           className: "text-sm font-bold text-gray-700 dark:text-gray-200",
           children: "Data Belum Diisi"
