@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\UserGpaController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -33,6 +34,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('dashboard');
 
     Route::get('/profile', [UserController::class, 'index'])->name('profile');
+
+    Route::get('/my-ip', [UserGpaController::class, 'index'])->name('user_gpa');
+    Route::get('/my-ip/{semester}', [UserGpaController::class, 'show'])->name('user_gpa.show');
 
     Route::get('/ranking', function () {
         return Inertia::render('Dashboard');

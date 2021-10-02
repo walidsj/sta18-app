@@ -10,7 +10,7 @@ export default function Navbar() {
         <nav
             className="bg-red-900 min-w-full fixed text-white rounded-b-2xl py-4 shadow-lg z-50"
             style={{
-                background: "url(images/bg.jpg)",
+                background: "url('/images/bg.jpg')",
                 backgroundSize: "cover",
             }}
         >

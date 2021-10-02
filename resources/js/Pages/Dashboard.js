@@ -2,14 +2,13 @@ import React from "react";
 import Authenticated from "@/Layouts/Authenticated";
 import { Head, Link } from "@inertiajs/inertia-react";
 import {
-    FaArrowCircleRight,
     FaBuilding,
     FaDesktop,
     FaFlagCheckered,
     FaGraduationCap,
 } from "react-icons/fa";
 
-export default function Dashboard(props) {
+export default function Dashboard() {
     return (
         <Authenticated>
             <Head title="Beranda" />
@@ -30,8 +29,11 @@ export default function Dashboard(props) {
             </div>
 
             <div className="grid gap-4 grid-cols-2 xl:grid-cols-3">
-                <div className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
-                    <div className="flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 text-green-800 bg-green-200 rounded-full dark:text-green-100 dark:bg-green-500">
+                <Link
+                    href={route("user_gpa")}
+                    className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800"
+                >
+                    <div className="flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 text-red-800 bg-red-200 rounded-full dark:text-red-100 dark:bg-red-500">
                         <FaGraduationCap className="h-6 w-6" />
                     </div>
                     <div className="flex flex-col">
@@ -42,9 +44,12 @@ export default function Dashboard(props) {
                             4.00
                         </p>
                     </div>
-                </div>
+                </Link>
 
-                <div className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
+                <Link
+                    href={route("user_gpa")}
+                    className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800"
+                >
                     <div className="flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 text-red-800 bg-red-200 rounded-full dark:text-red-100 dark:bg-red-500">
                         <FaDesktop className="h-6 w-6" />
                     </div>
@@ -56,9 +61,12 @@ export default function Dashboard(props) {
                             Belum Diisi
                         </p>
                     </div>
-                </div>
+                </Link>
 
-                <div className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
+                <Link
+                    href={route("user_gpa")}
+                    className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800"
+                >
                     <div className="flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 text-red-800 bg-red-200 rounded-full dark:text-red-100 dark:bg-red-500">
                         <FaFlagCheckered className="h-6 w-6" />
                     </div>
@@ -70,7 +78,7 @@ export default function Dashboard(props) {
                             Belum Diisi
                         </p>
                     </div>
-                </div>
+                </Link>
             </div>
 
             <div className="mt-2">

@@ -27,7 +27,7 @@ export default function Authenticated({ auth, header, children }) {
             <footer
                 className="bg-red-900 text-white rounded-t-2xl"
                 style={{
-                    background: "url(images/bg.jpg)",
+                    background: "url('/images/bg.jpg')",
                     backgroundSize: "cover",
                 }}
             >
