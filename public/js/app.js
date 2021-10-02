@@ -2650,7 +2650,7 @@ __webpack_require__.r(__webpack_exports__);
 function Sidebar(_ref) {
   var children = _ref.children;
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("aside", {
-    className: "z-20 hidden overflow-y-auto bg-white rounded-xl shadow-md dark:bg-gray-800 md:block flex-shrink-0",
+    className: "z-20 hidden overflow-y-auto bg-white rounded-xl shadow-md dark:bg-gray-800 md:block md:sticky top-24 flex-shrink-0",
     children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
       className: "py-2 text-gray-700 dark:text-gray-400",
       children: children
@@ -3288,24 +3288,6 @@ function Register(_ref) {
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
         className: "mt-4",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_Components_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
-          forInput: "npm",
-          value: "NPM"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_Components_Input__WEBPACK_IMPORTED_MODULE_3__["default"], {
-          id: "npm",
-          type: "text",
-          name: "npm",
-          value: data.npm,
-          className: "mt-1 block w-full",
-          autoComplete: "npm",
-          isFocused: true,
-          isError: errors === null || errors === void 0 ? void 0 : errors.npm,
-          handleChange: onHandleChange,
-          required: true,
-          placeholder: "NPM"
-        })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
-        className: "mt-4",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_Components_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
           forInput: "email",
           value: "Alamat Email"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_Components_Input__WEBPACK_IMPORTED_MODULE_3__["default"], {
@@ -3352,6 +3334,23 @@ function Register(_ref) {
           handleChange: onHandleChange,
           required: true,
           placeholder: "Ulangi Kata Sandi"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
+        className: "mt-4",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_Components_Label__WEBPACK_IMPORTED_MODULE_4__["default"], {
+          forInput: "npm",
+          value: "NPM"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_Components_Input__WEBPACK_IMPORTED_MODULE_3__["default"], {
+          id: "npm",
+          type: "text",
+          name: "npm",
+          value: data.npm,
+          className: "mt-1 block w-full",
+          autoComplete: "npm",
+          isError: errors === null || errors === void 0 ? void 0 : errors.npm,
+          handleChange: onHandleChange,
+          required: true,
+          placeholder: "NPM"
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
         className: "mt-4",
