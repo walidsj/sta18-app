@@ -2,72 +2,49 @@ import React from "react";
 import Authenticated from "@/Layouts/Authenticated";
 import { Head } from "@inertiajs/inertia-react";
 import BackButton from "@/Components/BackButton";
+import _ from "lodash";
 
-export default function Ranking({ user, user_gpas, user_skd, users }) {
+export default function Ranking({ auth, users, users_paginate }) {
     console.log(users);
+    console.log(users_paginate);
 
     /**
-     * menghitung properti kursus, yg sudah diisi, dan yg sudah di lock
+     * hitung masing-masing score
      *
-     * @returns array
      */
-    const courses_count = user_gpas
-        .map(({ courses }) => {
-            return courses.map(({ name }) => {
-                return name;
-            }).length;
-        })
-        .reduce((a, b) => a + b, 0);
 
-    const locked_user_gpas_count = user_gpas
-        .map(({ user_gpas }) => {
-            return user_gpas.filter(({ locked }) => {
-                return locked;
-            }).length;
-        })
-        .reduce((a, b) => a + b, 0);
+    const skd_scores = users.map(({ skd_score }) => {
+        return skd_score;
+    });
 
-    const user_gpas_count = user_gpas
-        .map(({ user_gpas }) => {
-            return user_gpas.length;
-        })
-        .reduce((a, b) => a + b, 0);
+    const cum_scores = users.map(({ cum_score }) => {
+        return cum_score;
+    });
+
+    const final_scores = users.map(({ final_score }) => {
+        return final_score;
+    });
 
     /**
-     * menghitung ip kumulatif
+     * mencari data user (saya)
      *
-     * @returns number
+     * @returns var
      */
-    const cummulative_gpa = () => {
-        const score_user_sum = user_gpas
-            .map(({ user_gpas, courses }) => {
-                return user_gpas
-                    .map(({ gpa, course_id }) => {
-                        return (
-                            Number(gpa.score) *
-                            Number(
-                                courses.find(({ id }) => {
-                                    return id === course_id;
-                                }).credit
-                            )
-                        );
-                    })
-                    .reduce((a, b) => a + b, 0);
-            })
-            .reduce((a, b) => a + b, 0);
+    const user_data = users.find(({ id }) => {
+        return id === auth.user.id;
+    });
 
-        const credit_user_sum = user_gpas
-            .map(({ courses }) => {
-                return courses
-                    .map(({ credit }) => {
-                        return credit;
-                    })
-                    .reduce((a, b) => a + b, 0);
+    /**
+     * menghitung ranking user (saya)
+     *
+     * @returns var
+     */
+    const user_rank =
+        Number(
+            users.findIndex(function (user) {
+                return user.id == auth.user.id;
             })
-            .reduce((a, b) => a + b, 0);
-
-        return Number(score_user_sum / credit_user_sum).toFixed(2);
-    };
+        ) + 1;
 
     return (
         <Authenticated>
@@ -87,19 +64,16 @@ export default function Ranking({ user, user_gpas, user_skd, users }) {
             <div className="flex flex-row gap-3 items-center justify-between p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
                 <div className="flex flex-row gap-3 items-center">
                     <img
-                        src={`https://ui-avatars.com/api/?name=${user.name}&color=7F9CF5&background=EBF4FF`}
-                        alt={user.name}
+                        src={`https://ui-avatars.com/api/?name=${auth.user.name}&color=7F9CF5&background=EBF4FF`}
+                        alt={auth.user.name}
                         className="object-cover w-16 h-16 rounded-full"
                     />
                     <div className="flex flex-col">
                         <p className="text-xs font-medium text-gray-600 dark:text-gray-400">
-                            {user.name}
+                            {auth.user.name}
                         </p>
                         <p className="text-lg font-bold text-gray-700 dark:text-gray-200">
-                            {user.npm}
-                        </p>
-                        <p className="text-xs font-medium text-gray-600 dark:text-gray-400">
-                            {user.major.name}
+                            {auth.user.npm}
                         </p>
                     </div>
                 </div>
@@ -108,10 +82,10 @@ export default function Ranking({ user, user_gpas, user_skd, users }) {
                         Peringkat
                     </p>
                     <p className="text-2xl font-bold text-gray-700 dark:text-gray-200">
-                        120
+                        {user_rank}
                     </p>
                     <p className="text-xs font-medium text-gray-600 dark:text-gray-400">
-                        dari 242
+                        dari {users.length}
                     </p>
                 </div>
             </div>
@@ -120,23 +94,19 @@ export default function Ranking({ user, user_gpas, user_skd, users }) {
                 <div className="flex flex-col gap-1 text-left">
                     <h5 className="text-xs">Indeks Prestasi Kumulatif</h5>
                     <span className="text-2xl font-bold text-gray-700">
-                        {cummulative_gpa()}
+                        {user_data?.cum_score}
                     </span>
                 </div>
                 <div className="flex flex-col gap-1 text-left">
                     <h5 className="text-xs">Seleksi Kompetensi Dasar</h5>
                     <span className="text-2xl font-bold text-gray-700">
-                        {Number(user_skd?.score)}
+                        {Number(user_data?.skd_score)}
                     </span>
                 </div>
                 <div className="flex flex-col gap-1 text-left">
                     <h5 className="text-xs">Nilai Akhir</h5>
                     <span className="text-2xl font-bold text-gray-700">
-                        {Number(
-                            ((Number(user_skd?.score) / 500) * (40 / 100) +
-                                (Number(cummulative_gpa()) / 4) * (60 / 100)) *
-                                100
-                        ).toFixed(2)}
+                        {Number(user_data?.final_score).toFixed(2)}
                     </span>
                 </div>
             </div>
@@ -151,90 +121,84 @@ export default function Ranking({ user, user_gpas, user_skd, users }) {
             </div>
 
             <div className="flex flex-col gap-3 p-4 text-gray-800 bg-white rounded-xl shadow-md dark:bg-gray-800">
-                Indeks Prestasi Kumulatif
+                <span className="font-bold">Indeks Prestasi Kumulatif</span>
                 <div className="grid gap-4 grid-cols-3 items-center">
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Nilai Minimal</h5>
-                        <span className="text-2xl font-bold text-gray-700">
-                            {cummulative_gpa()}
+                        <span className="text-xl font-bold text-gray-700">
+                            {Number(_.min(cum_scores)).toFixed(2)}
                         </span>
                     </div>
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Nilai Maksimal</h5>
-                        <span className="text-2xl font-bold text-gray-700">
-                            {Number(user_skd?.score)}
+                        <span className="text-xl font-bold text-gray-700">
+                            {Number(_.max(cum_scores)).toFixed(2)}
                         </span>
                     </div>
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Rata-rata</h5>
-                        <span className="text-2xl font-bold text-gray-700">
-                            {Number(
-                                ((Number(user_skd?.score) / 500) * (40 / 100) +
-                                    (Number(cummulative_gpa()) / 4) *
-                                        (60 / 100)) *
-                                    100
-                            ).toFixed(2)}
+                        <span className="text-xl font-bold text-gray-700">
+                            {Number(_.mean(cum_scores)).toFixed(2)}
                         </span>
                     </div>
                 </div>
             </div>
 
             <div className="flex flex-col gap-3 p-4 text-gray-800 bg-white rounded-xl shadow-md dark:bg-gray-800">
-                Seleksi Kompetensi Dasar
+                <span className="font-bold">Seleksi Kompetensi Dasar</span>
                 <div className="grid gap-4 grid-cols-3 items-center">
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Nilai Minimal</h5>
-                        <span className="text-2xl font-bold text-gray-700">
-                            {cummulative_gpa()}
+                        <span className="text-xl font-bold text-gray-700">
+                            {Number(_.min(skd_scores)).toFixed(0)}
                         </span>
                     </div>
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Nilai Maksimal</h5>
-                        <span className="text-2xl font-bold text-gray-700">
-                            {Number(user_skd?.score)}
+                        <span className="text-xl font-bold text-gray-700">
+                            {Number(_.max(skd_scores)).toFixed(0)}
                         </span>
                     </div>
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Rata-rata</h5>
-                        <span className="text-2xl font-bold text-gray-700">
-                            {Number(
-                                ((Number(user_skd?.score) / 500) * (40 / 100) +
-                                    (Number(cummulative_gpa()) / 4) *
-                                        (60 / 100)) *
-                                    100
-                            ).toFixed(2)}
+                        <span className="text-xl font-bold text-gray-700">
+                            {Number(_.mean(skd_scores)).toFixed(0)}
                         </span>
                     </div>
                 </div>
             </div>
 
             <div className="flex flex-col gap-3 p-4 text-gray-800 bg-white rounded-xl shadow-md dark:bg-gray-800">
-                Nilai Akhir
+                <span className="font-bold">Nilai Akhir</span>
                 <div className="grid gap-4 grid-cols-3 items-center">
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Nilai Minimal</h5>
-                        <span className="text-2xl font-bold text-gray-700">
-                            {cummulative_gpa()}
+                        <span className="text-xl font-bold text-gray-700">
+                            {Number(_.min(final_scores)).toFixed(2)}
                         </span>
                     </div>
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Nilai Maksimal</h5>
-                        <span className="text-2xl font-bold text-gray-700">
-                            {Number(user_skd?.score)}
+                        <span className="text-xl font-bold text-gray-700">
+                            {Number(_.max(final_scores)).toFixed(2)}
                         </span>
                     </div>
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Rata-rata</h5>
-                        <span className="text-2xl font-bold text-gray-700">
-                            {Number(
-                                ((Number(user_skd?.score) / 500) * (40 / 100) +
-                                    (Number(cummulative_gpa()) / 4) *
-                                        (60 / 100)) *
-                                    100
-                            ).toFixed(2)}
+                        <span className="text-xl font-bold text-gray-700">
+                            {Number(_.mean(final_scores)).toFixed(2)}
                         </span>
                     </div>
                 </div>
+            </div>
+
+            <div>
+                <h2 className="text-xl font-bold text-gray-700 dark:text-gray-200">
+                    Daftar Peringkat
+                </h2>
+                <span className="text-sm text-gray-700">
+                    Data pemeringkatan teman-teman kita.
+                </span>
             </div>
         </Authenticated>
     );
