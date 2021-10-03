@@ -18,8 +18,8 @@ class RankingController extends Controller
             'user_gpas' => Semester::with(['user_gpas' => function ($q) {
                 $q->where('user_id', Auth::user()->id);
             }, 'courses', 'user_gpas.gpa'])->where('major_id', Auth::user()->major_id)->get(),
-            'user_skd' => UserSkd::where('user_id', Auth::user()->id)->first()
-
+            'user_skd' => UserSkd::where('user_id', Auth::user()->id)->first(),
+            'users' => User::with('user_skd')->where('major_id', Auth::user()->major_id)->get()
         ]);
     }
 }

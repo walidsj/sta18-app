@@ -3868,13 +3868,13 @@ function Dashboard(_ref) {
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
             className: "text-sm font-medium text-gray-600 dark:text-gray-400",
             children: "Nilai IPK"
-          }), !user_gpas_count && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
+          }), !user_gpas_count && user_gpas_count === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
             className: "text-sm font-bold text-gray-700 dark:text-gray-200",
             children: "Belum Diisi"
-          }), user_gpas_count && locked_user_gpas_count !== courses_count && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
+          }), user_gpas_count > 0 && locked_user_gpas_count !== courses_count && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
             className: "text-sm font-bold text-gray-700 dark:text-gray-200",
             children: "Belum Dikunci"
-          }), locked_user_gpas_count === courses_count && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
+          }), locked_user_gpas_count === courses_count && locked_user_gpas_count !== 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
             className: "text-xl font-bold text-gray-700 dark:text-gray-200",
             children: cummulative_gpa()
           })]
@@ -3933,13 +3933,13 @@ function Dashboard(_ref) {
         children: "Data indeks prestasi per semester dan nilai SKD."
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
-      className: "grid gap-4 mb-4 grid-cols-1 lg:grid-cols-4",
+      className: "grid gap-4 grid-cols-1 lg:grid-cols-4",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
         className: "flex lg:col-span-3 items-center p-4 bg-white rounded-xl shadow-md dark:bg-gray-800",
         children: [!user_gpas_count && !user_skd && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
           className: "text-sm font-bold text-gray-700 dark:text-gray-200",
           children: "Data Belum Diisi"
-        }), user_gpas_count && locked_user_gpas_count !== courses_count || !user_skd && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
+        }), user_gpas_count > 0 && locked_user_gpas_count !== courses_count && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
           className: "text-sm font-bold text-gray-700 dark:text-gray-200",
           children: "Data Belum Lengkap"
         }), locked_user_gpas_count === courses_count && user_skd && user_skd.locked !== 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(react_chartjs_2__WEBPACK_IMPORTED_MODULE_4__.Line, {
@@ -4126,13 +4126,15 @@ __webpack_require__.r(__webpack_exports__);
 function Ranking(_ref) {
   var user = _ref.user,
       user_gpas = _ref.user_gpas,
-      user_skd = _ref.user_skd;
-
+      user_skd = _ref.user_skd,
+      users = _ref.users;
+  console.log(users);
   /**
    * menghitung properti kursus, yg sudah diisi, dan yg sudah di lock
    *
    * @returns array
    */
+
   var courses_count = user_gpas.map(function (_ref2) {
     var courses = _ref2.courses;
     return courses.map(function (_ref3) {
@@ -4206,7 +4208,7 @@ function Ranking(_ref) {
         children: "Data Peringkatku"
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
         className: "text-sm text-gray-700",
-        children: "Isi nilai Seleksi Kompetensi Dasar kamu di bawah ini."
+        children: "Peringkat berdasarkan data yang kamu isi."
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
       className: "flex flex-row gap-3 items-center justify-between p-4 bg-white rounded-xl shadow-md dark:bg-gray-800",
@@ -4275,10 +4277,109 @@ function Ranking(_ref) {
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h2", {
         className: "text-xl font-bold text-gray-700 dark:text-gray-200",
-        children: "Peringkat Program Studi"
+        children: "Statistik Program Studi"
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
         className: "text-sm text-gray-700",
-        children: "Isi nilai Seleksi Kompetensi Dasar kamu di bawah ini."
+        children: "Data berdasarkan yang diisi mahasiswa."
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      className: "flex flex-col gap-3 p-4 text-gray-800 bg-white rounded-xl shadow-md dark:bg-gray-800",
+      children: ["Indeks Prestasi Kumulatif", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        className: "grid gap-4 grid-cols-3 items-center",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+          className: "flex flex-col gap-1 text-left",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h5", {
+            className: "text-xs",
+            children: "Nilai Minimal"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+            className: "text-2xl font-bold text-gray-700",
+            children: cummulative_gpa()
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+          className: "flex flex-col gap-1 text-left",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h5", {
+            className: "text-xs",
+            children: "Nilai Maksimal"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+            className: "text-2xl font-bold text-gray-700",
+            children: Number(user_skd === null || user_skd === void 0 ? void 0 : user_skd.score)
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+          className: "flex flex-col gap-1 text-left",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h5", {
+            className: "text-xs",
+            children: "Rata-rata"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+            className: "text-2xl font-bold text-gray-700",
+            children: Number((Number(user_skd === null || user_skd === void 0 ? void 0 : user_skd.score) / 500 * (40 / 100) + Number(cummulative_gpa()) / 4 * (60 / 100)) * 100).toFixed(2)
+          })]
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      className: "flex flex-col gap-3 p-4 text-gray-800 bg-white rounded-xl shadow-md dark:bg-gray-800",
+      children: ["Seleksi Kompetensi Dasar", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        className: "grid gap-4 grid-cols-3 items-center",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+          className: "flex flex-col gap-1 text-left",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h5", {
+            className: "text-xs",
+            children: "Nilai Minimal"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+            className: "text-2xl font-bold text-gray-700",
+            children: cummulative_gpa()
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+          className: "flex flex-col gap-1 text-left",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h5", {
+            className: "text-xs",
+            children: "Nilai Maksimal"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+            className: "text-2xl font-bold text-gray-700",
+            children: Number(user_skd === null || user_skd === void 0 ? void 0 : user_skd.score)
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+          className: "flex flex-col gap-1 text-left",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h5", {
+            className: "text-xs",
+            children: "Rata-rata"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+            className: "text-2xl font-bold text-gray-700",
+            children: Number((Number(user_skd === null || user_skd === void 0 ? void 0 : user_skd.score) / 500 * (40 / 100) + Number(cummulative_gpa()) / 4 * (60 / 100)) * 100).toFixed(2)
+          })]
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      className: "flex flex-col gap-3 p-4 text-gray-800 bg-white rounded-xl shadow-md dark:bg-gray-800",
+      children: ["Nilai Akhir", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        className: "grid gap-4 grid-cols-3 items-center",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+          className: "flex flex-col gap-1 text-left",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h5", {
+            className: "text-xs",
+            children: "Nilai Minimal"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+            className: "text-2xl font-bold text-gray-700",
+            children: cummulative_gpa()
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+          className: "flex flex-col gap-1 text-left",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h5", {
+            className: "text-xs",
+            children: "Nilai Maksimal"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+            className: "text-2xl font-bold text-gray-700",
+            children: Number(user_skd === null || user_skd === void 0 ? void 0 : user_skd.score)
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+          className: "flex flex-col gap-1 text-left",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h5", {
+            className: "text-xs",
+            children: "Rata-rata"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+            className: "text-2xl font-bold text-gray-700",
+            children: Number((Number(user_skd === null || user_skd === void 0 ? void 0 : user_skd.score) / 500 * (40 / 100) + Number(cummulative_gpa()) / 4 * (60 / 100)) * 100).toFixed(2)
+          })]
+        })]
       })]
     })]
   });

@@ -3,7 +3,9 @@ import Authenticated from "@/Layouts/Authenticated";
 import { Head } from "@inertiajs/inertia-react";
 import BackButton from "@/Components/BackButton";
 
-export default function Ranking({ user, user_gpas, user_skd }) {
+export default function Ranking({ user, user_gpas, user_skd, users }) {
+    console.log(users);
+
     /**
      * menghitung properti kursus, yg sudah diisi, dan yg sudah di lock
      *
@@ -78,7 +80,7 @@ export default function Ranking({ user, user_gpas, user_skd }) {
                     Data Peringkatku
                 </h2>
                 <span className="text-sm text-gray-700">
-                    Isi nilai Seleksi Kompetensi Dasar kamu di bawah ini.
+                    Peringkat berdasarkan data yang kamu isi.
                 </span>
             </div>
 
@@ -141,11 +143,98 @@ export default function Ranking({ user, user_gpas, user_skd }) {
 
             <div>
                 <h2 className="text-xl font-bold text-gray-700 dark:text-gray-200">
-                    Peringkat Program Studi
+                    Statistik Program Studi
                 </h2>
                 <span className="text-sm text-gray-700">
-                    Isi nilai Seleksi Kompetensi Dasar kamu di bawah ini.
+                    Data berdasarkan yang diisi mahasiswa.
                 </span>
+            </div>
+
+            <div className="flex flex-col gap-3 p-4 text-gray-800 bg-white rounded-xl shadow-md dark:bg-gray-800">
+                Indeks Prestasi Kumulatif
+                <div className="grid gap-4 grid-cols-3 items-center">
+                    <div className="flex flex-col gap-1 text-left">
+                        <h5 className="text-xs">Nilai Minimal</h5>
+                        <span className="text-2xl font-bold text-gray-700">
+                            {cummulative_gpa()}
+                        </span>
+                    </div>
+                    <div className="flex flex-col gap-1 text-left">
+                        <h5 className="text-xs">Nilai Maksimal</h5>
+                        <span className="text-2xl font-bold text-gray-700">
+                            {Number(user_skd?.score)}
+                        </span>
+                    </div>
+                    <div className="flex flex-col gap-1 text-left">
+                        <h5 className="text-xs">Rata-rata</h5>
+                        <span className="text-2xl font-bold text-gray-700">
+                            {Number(
+                                ((Number(user_skd?.score) / 500) * (40 / 100) +
+                                    (Number(cummulative_gpa()) / 4) *
+                                        (60 / 100)) *
+                                    100
+                            ).toFixed(2)}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div className="flex flex-col gap-3 p-4 text-gray-800 bg-white rounded-xl shadow-md dark:bg-gray-800">
+                Seleksi Kompetensi Dasar
+                <div className="grid gap-4 grid-cols-3 items-center">
+                    <div className="flex flex-col gap-1 text-left">
+                        <h5 className="text-xs">Nilai Minimal</h5>
+                        <span className="text-2xl font-bold text-gray-700">
+                            {cummulative_gpa()}
+                        </span>
+                    </div>
+                    <div className="flex flex-col gap-1 text-left">
+                        <h5 className="text-xs">Nilai Maksimal</h5>
+                        <span className="text-2xl font-bold text-gray-700">
+                            {Number(user_skd?.score)}
+                        </span>
+                    </div>
+                    <div className="flex flex-col gap-1 text-left">
+                        <h5 className="text-xs">Rata-rata</h5>
+                        <span className="text-2xl font-bold text-gray-700">
+                            {Number(
+                                ((Number(user_skd?.score) / 500) * (40 / 100) +
+                                    (Number(cummulative_gpa()) / 4) *
+                                        (60 / 100)) *
+                                    100
+                            ).toFixed(2)}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div className="flex flex-col gap-3 p-4 text-gray-800 bg-white rounded-xl shadow-md dark:bg-gray-800">
+                Nilai Akhir
+                <div className="grid gap-4 grid-cols-3 items-center">
+                    <div className="flex flex-col gap-1 text-left">
+                        <h5 className="text-xs">Nilai Minimal</h5>
+                        <span className="text-2xl font-bold text-gray-700">
+                            {cummulative_gpa()}
+                        </span>
+                    </div>
+                    <div className="flex flex-col gap-1 text-left">
+                        <h5 className="text-xs">Nilai Maksimal</h5>
+                        <span className="text-2xl font-bold text-gray-700">
+                            {Number(user_skd?.score)}
+                        </span>
+                    </div>
+                    <div className="flex flex-col gap-1 text-left">
+                        <h5 className="text-xs">Rata-rata</h5>
+                        <span className="text-2xl font-bold text-gray-700">
+                            {Number(
+                                ((Number(user_skd?.score) / 500) * (40 / 100) +
+                                    (Number(cummulative_gpa()) / 4) *
+                                        (60 / 100)) *
+                                    100
+                            ).toFixed(2)}
+                        </span>
+                    </div>
+                </div>
             </div>
         </Authenticated>
     );

@@ -216,24 +216,25 @@ export default function Dashboard({ user_gpas, user_skd }) {
                             Nilai IPK
                         </p>
 
-                        {!user_gpas_count && (
+                        {!user_gpas_count && user_gpas_count === 0 && (
                             <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
                                 Belum Diisi
                             </p>
                         )}
 
-                        {user_gpas_count &&
+                        {user_gpas_count > 0 &&
                             locked_user_gpas_count !== courses_count && (
                                 <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
                                     Belum Dikunci
                                 </p>
                             )}
 
-                        {locked_user_gpas_count === courses_count && (
-                            <p className="text-xl font-bold text-gray-700 dark:text-gray-200">
-                                {cummulative_gpa()}
-                            </p>
-                        )}
+                        {locked_user_gpas_count === courses_count &&
+                            locked_user_gpas_count !== 0 && (
+                                <p className="text-xl font-bold text-gray-700 dark:text-gray-200">
+                                    {cummulative_gpa()}
+                                </p>
+                            )}
                     </div>
                 </div>
 
@@ -321,7 +322,7 @@ export default function Dashboard({ user_gpas, user_skd }) {
                 </span>
             </div>
 
-            <div className="grid gap-4 mb-4 grid-cols-1 lg:grid-cols-4">
+            <div className="grid gap-4 grid-cols-1 lg:grid-cols-4">
                 <div className="flex lg:col-span-3 items-center p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
                     {!user_gpas_count && !user_skd && (
                         <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
@@ -329,13 +330,12 @@ export default function Dashboard({ user_gpas, user_skd }) {
                         </p>
                     )}
 
-                    {(user_gpas_count &&
-                        locked_user_gpas_count !== courses_count) ||
-                        (!user_skd && (
+                    {user_gpas_count > 0 &&
+                        locked_user_gpas_count !== courses_count && (
                             <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
                                 Data Belum Lengkap
                             </p>
-                        ))}
+                        )}
 
                     {locked_user_gpas_count === courses_count &&
                         user_skd &&

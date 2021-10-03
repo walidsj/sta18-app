@@ -24,7 +24,9 @@ class UserGpaController extends Controller
     public function show($semester)
     {
         return Inertia::render('UserGpaShow', [
-            'semester' => Semester::withCount('user_gpas', 'courses', 'locked_user_gpas')->where('major_id', Auth::user()->major_id)->findOrFail($semester),
+            'semester' => Semester::withCount(['user_gpas' => function ($q) {
+                $q->where('user_id', Auth::user()->id);
+            }, 'courses', 'locked_user_gpas'])->where('major_id', Auth::user()->major_id)->findOrFail($semester),
             'courses' => Course::with('user_gpa.gpa')->where('semester_id', $semester)->get(),
             'gpas' => Gpa::orderBy('score', 'desc')->get()
         ]);

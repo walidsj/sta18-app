@@ -56,4 +56,9 @@ class User extends Authenticatable
     {
         return $this->belongsTo(UserType::class);
     }
+
+    public function user_skd()
+    {
+        return $this->hasOne(UserSkd::class);
+    }
 }
