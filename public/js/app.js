@@ -2303,42 +2303,6 @@ function Button(_ref) {
 
 /***/ }),
 
-/***/ "./resources/js/Components/ButtonLink.js":
-/*!***********************************************!*\
-  !*** ./resources/js/Components/ButtonLink.js ***!
-  \***********************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* binding */ ButtonLink)
-/* harmony export */ });
-/* harmony import */ var _inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @inertiajs/inertia-react */ "./node_modules/@inertiajs/inertia-react/dist/index.js");
-/* harmony import */ var clsx__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! clsx */ "./node_modules/clsx/dist/clsx.m.js");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
-
-
-
-
-function ButtonLink(_ref) {
-  var _ref$className = _ref.className,
-      className = _ref$className === void 0 ? "" : _ref$className,
-      href = _ref.href,
-      method = _ref.method,
-      children = _ref.children;
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_0__.Link, {
-    as: "button",
-    href: href,
-    method: method,
-    className: (0,clsx__WEBPACK_IMPORTED_MODULE_1__["default"])("inline-flex items-center px-4 py-2 bg-red-900 border border-transparent rounded-xl text-md font-bold text-white uppercase active:bg-gray-900 shadow-lg transition ease-in-out duration-150", className),
-    children: children
-  });
-}
-
-/***/ }),
-
 /***/ "./resources/js/Components/Checkbox.js":
 /*!*********************************************!*\
   !*** ./resources/js/Components/Checkbox.js ***!
@@ -4544,22 +4508,23 @@ function UserGpa(_ref) {
         children: "Data Indeks Prestasi per Semester"
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
-      className: "grid gap-4 grid-cols-2 xl:grid-cols-2",
+      className: "grid gap-4 grid-cols-1 sm:grid-cols-2",
       children: semesters.map(function (_ref2) {
         var id = _ref2.id,
             name = _ref2.name,
             courses_count = _ref2.courses_count,
-            locked_user_gpas_count = _ref2.locked_user_gpas_count;
+            locked_user_gpas_count = _ref2.locked_user_gpas_count,
+            user_gpas_count = _ref2.user_gpas_count;
         return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_2__.Link, {
           href: route("user_gpa.show", id),
-          className: "flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800",
+          className: "flex flex-row gap-3 items-center text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
-            className: (0,clsx__WEBPACK_IMPORTED_MODULE_4__["default"])("flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0  rounded-full dark:text-red-100 dark:bg-red-500", locked_user_gpas_count === courses_count ? "text-green-800 bg-green-200" : "text-red-800 bg-red-200"),
+            className: (0,clsx__WEBPACK_IMPORTED_MODULE_4__["default"])("flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 rounded-full dark:text-red-100 dark:bg-red-500", Number(locked_user_gpas_count) === Number(courses_count) ? "text-green-800 bg-green-200" : Number(locked_user_gpas_count) !== Number(courses_count) && Number(user_gpas_count) === Number(courses_count) ? "text-yellow-800 bg-yellow-200" : "text-red-800 bg-red-200"),
             children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_6__.FaBook, {
               className: "h-6 w-6"
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-            className: "flex flex-col",
+            className: "flex flex-col w-full",
             children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {
               className: "text-sm font-medium text-gray-600 dark:text-gray-400",
               children: name
@@ -4567,6 +4532,9 @@ function UserGpa(_ref) {
               className: "text-sm font-bold text-gray-700 dark:text-gray-200",
               children: [courses_count, " Mata Kuliah"]
             })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+            className: "self-end justify-self-end text-xs text-gray-400 dark:text-gray-700 text-right",
+            children: [Number(user_gpas_count) === 0 && "Belum Diisi", Number(user_gpas_count) !== 0 && Number(user_gpas_count) < Number(courses_count) && "Belum Lengkap", Number(locked_user_gpas_count) !== Number(courses_count) && Number(user_gpas_count) === Number(courses_count) && "Belum Kunci", Number(locked_user_gpas_count) === Number(courses_count) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_6__.FaLock, {})]
           })]
         }, id);
       })
@@ -4582,14 +4550,14 @@ function UserGpa(_ref) {
       className: "grid gap-4 grid-cols-1 md:grid-cols-2",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_2__.Link, {
         href: route("user_skd"),
-        className: "flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800",
+        className: "flex flex-row gap-3 items-center text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
-          className: (0,clsx__WEBPACK_IMPORTED_MODULE_4__["default"])("flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 rounded-full dark:text-red-100 dark:bg-red-500", user_skd !== null && user_skd !== void 0 && user_skd.locked ? " text-green-800 bg-green-200" : "text-red-800 bg-red-200"),
+          className: (0,clsx__WEBPACK_IMPORTED_MODULE_4__["default"])("flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 rounded-full dark:text-red-100 dark:bg-red-500", user_skd && user_skd.locked === 1 ? "text-green-800 bg-green-200" : user_skd && !user_skd.locked ? "text-yellow-800 bg-yellow-200" : "text-red-800 bg-red-200"),
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_6__.FaDesktop, {
             className: "h-6 w-6"
           })
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
-          className: "flex flex-col",
+          className: "flex flex-col w-full",
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {
             className: "text-sm font-medium text-gray-600 dark:text-gray-400",
             children: "Seleksi Kompetensi Dasar"
@@ -4597,6 +4565,9 @@ function UserGpa(_ref) {
             className: "text-sm font-bold text-gray-700 dark:text-gray-200",
             children: "Nilai SKD"
           })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          className: "self-end justify-self-end text-xs text-gray-400 dark:text-gray-700 text-right",
+          children: [!user_skd && "Belum Diisi", user_skd && !user_skd.locked && "Belum Kunci", user_skd && user_skd.locked === 1 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_6__.FaLock, {})]
         })]
       })
     })]
@@ -4984,17 +4955,20 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
 /* harmony import */ var _Layouts_Authenticated__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/Layouts/Authenticated */ "./resources/js/Layouts/Authenticated.js");
 /* harmony import */ var _inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @inertiajs/inertia-react */ "./node_modules/@inertiajs/inertia-react/dist/index.js");
-/* harmony import */ var react_icons_fa__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react-icons/fa */ "./node_modules/react-icons/fa/index.esm.js");
+/* harmony import */ var react_icons_fa__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react-icons/fa */ "./node_modules/react-icons/fa/index.esm.js");
 /* harmony import */ var _Components_BackButton__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @/Components/BackButton */ "./resources/js/Components/BackButton.js");
 /* harmony import */ var _Components_Button__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @/Components/Button */ "./resources/js/Components/Button.js");
 /* harmony import */ var _Components_Input__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @/Components/Input */ "./resources/js/Components/Input.js");
-/* harmony import */ var _Components_ButtonLink__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @/Components/ButtonLink */ "./resources/js/Components/ButtonLink.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var sweetalert__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! sweetalert */ "./node_modules/sweetalert/dist/sweetalert.min.js");
+/* harmony import */ var sweetalert__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(sweetalert__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @inertiajs/inertia */ "./node_modules/@inertiajs/inertia/dist/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 
 
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
 
 
 
@@ -5030,17 +5004,19 @@ function UserSkd(_ref) {
           switch (_context.prev = _context.next) {
             case 0:
               _context.next = 2;
-              return swal({
+              return sweetalert__WEBPACK_IMPORTED_MODULE_7___default()({
                 title: "Yakin akan kunci data?",
                 text: "Data yang sudah dikunci tidak bisa diubah lagi.",
-                icon: "warning"
+                icon: "warning",
+                dangerMode: true,
+                buttons: true
               });
 
             case 2:
               confirm = _context.sent;
 
               if (confirm) {
-                Inertia.visit(route("user_skd.lock", user_skd.id), {
+                _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_8__.Inertia.visit(route("user_skd.lock", user_skd.id), {
                   method: "post"
                 });
               }
@@ -5063,50 +5039,50 @@ function UserSkd(_ref) {
     post(route("user_skd.store"));
   };
 
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_Layouts_Authenticated__WEBPACK_IMPORTED_MODULE_2__["default"], {
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_3__.Head, {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_Layouts_Authenticated__WEBPACK_IMPORTED_MODULE_2__["default"], {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_3__.Head, {
       title: "Indeks Prestasiku"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_Components_BackButton__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_Components_BackButton__WEBPACK_IMPORTED_MODULE_4__["default"], {
       href: route("user_gpa"),
       title: "Nilai SKD-ku"
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("h2", {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("h2", {
         className: "text-xl font-bold text-gray-700 dark:text-gray-200",
         children: "Seleksi Kompetensi Dasar"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("span", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("span", {
         className: "text-sm text-gray-700",
         children: "Isi nilai Seleksi Kompetensi Dasar kamu di bawah ini."
       })]
-    }), !user_skd && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
+    }), !user_skd && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("div", {
       className: "px-6 py-3 bg-yellow-200 text-xs rounded-lg border border-yellow-400",
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("ol", {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("ol", {
         className: "list-decimal",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("li", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("li", {
           className: "list-item",
-          children: ["Pengisian nilai SKD", " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("strong", {
+          children: ["Pengisian nilai SKD", " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("strong", {
             children: "tidak bisa diubah jika sudah dikunci data"
-          }), ", sehingga pastikan data SKD yang kamu isi", " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("strong", {
+          }), ", sehingga pastikan data SKD yang kamu isi", " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("strong", {
             children: "sudah benar dan final"
           }), "."]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("li", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("li", {
           className: "list-item",
           children: "Tombol \"Kunci Data\" akan muncul jika nilai SKD telah diisi."
         })]
       })
-    }), user_skd && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.Fragment, {
-      children: user_skd.locked ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
+    }), user_skd && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.Fragment, {
+      children: user_skd.locked ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
         className: "p-3 flex flex-row gap-2 items-center bg-green-200 text-xs rounded-lg border border-green-400",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_9__.FaLock, {}), "Data nilai Seleksi Kompetensi Dasar kamu sudah dikunci."]
-      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_10__.FaLock, {}), "Data nilai Seleksi Kompetensi Dasar kamu sudah dikunci."]
+      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("div", {
         className: "p-3 bg-yellow-200 text-xs rounded-lg border border-yellow-400",
         children: "Tekan tombol \"Kunci Data\" jika kamu yakin bahwa data sudah benar."
       })
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("form", {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("form", {
       className: "flex flex-col gap-4",
       onSubmit: submit,
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("div", {
         className: "flex justify-between items-center gap-4 p-4 bg-white rounded-xl shadow-md dark:bg-gray-800 ",
-        children: !user_skd ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_Components_Input__WEBPACK_IMPORTED_MODULE_6__["default"], {
+        children: !user_skd ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_Components_Input__WEBPACK_IMPORTED_MODULE_6__["default"], {
           id: "score",
           type: "number",
           name: "score",
@@ -5119,33 +5095,33 @@ function UserSkd(_ref) {
           },
           placeholder: "Nilai SKD",
           required: true
-        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.Fragment, {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("span", {
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.Fragment, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("span", {
             className: "text-2xl text-gray-600 font-bold opacity-70",
             children: user_skd.score
-          }), !user_skd.locked && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_3__.Link, {
+          }), !user_skd.locked && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_3__.Link, {
             as: "button",
             href: route("user_skd.edit", user_skd.id),
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_9__.FaEdit, {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_10__.FaEdit, {
               className: "text-yellow-500"
             })
           })]
         })
-      }), !user_skd && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_Components_Button__WEBPACK_IMPORTED_MODULE_5__["default"], {
+      }), !user_skd && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("div", {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_Components_Button__WEBPACK_IMPORTED_MODULE_5__["default"], {
           type: "submit",
           processing: processing,
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_9__.FaSave, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_10__.FaSave, {
             className: "mr-2"
           }), " Simpan Data"]
         })
-      }), user_skd && !user_skd.locked && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)(_Components_Button__WEBPACK_IMPORTED_MODULE_5__["default"], {
+      }), user_skd && !user_skd.locked && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("div", {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_Components_Button__WEBPACK_IMPORTED_MODULE_5__["default"], {
           type: "button",
           onClick: function onClick() {
             return handleLockData();
           },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_9__.FaLock, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_10__.FaLock, {
             className: "mr-2"
           }), " Kunci Data"]
         })

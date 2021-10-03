@@ -9,15 +9,34 @@ use App\Models\UserGpa;
 use App\Models\UserSkd;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
 class UserGpaController extends Controller
 {
     public function index()
     {
+        $user_gpas = UserGpa::select(DB::raw("SUM(locked) as locked_user_gpas_count, COUNT(id) as user_gpas_count, semester_id"))
+            ->where('user_id', Auth::user()->id)
+            ->groupBy('semester_id');
+
+        $courses = Course::select(DB::raw("COUNT(id) as courses_count, semester_id"))
+            ->where('major_id', Auth::user()->major_id)
+            ->groupBy('semester_id');
+
+        $semesters = Semester::select(DB::raw("*"))
+            ->where('major_id', Auth::user()->major_id)
+            ->leftJoinSub($user_gpas, 'user_gpas', function ($join) {
+                $join->on('semesters.id', '=', 'user_gpas.semester_id');
+            })
+            ->leftJoinSub($courses, 'courses', function ($join) {
+                $join->on('semesters.id', '=', 'courses.semester_id');
+            })
+            ->get();
+
         return Inertia::render('UserGpa', [
-            'semesters' => Semester::withCount(['courses', 'locked_user_gpas'])->where('major_id', Auth::user()->major_id)->get(),
-            'user_skd' => UserSkd::where('user_id', Auth::user()->id)->first()
+            'semesters' => $semesters,
+            'user_skd' => UserSkd::where('user_id', Auth::user()->id)->first(),
         ]);
     }
 

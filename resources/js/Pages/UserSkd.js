@@ -5,7 +5,8 @@ import { FaEdit, FaLock, FaSave } from "react-icons/fa";
 import BackButton from "@/Components/BackButton";
 import Button from "@/Components/Button";
 import Input from "@/Components/Input";
-import ButtonLink from "@/Components/ButtonLink";
+import swal from "sweetalert";
+import { Inertia } from "@inertiajs/inertia";
 
 export default function UserSkd({ auth, user_skd }) {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -18,6 +19,8 @@ export default function UserSkd({ auth, user_skd }) {
             title: "Yakin akan kunci data?",
             text: "Data yang sudah dikunci tidak bisa diubah lagi.",
             icon: "warning",
+            dangerMode: true,
+            buttons: true,
         });
 
         if (confirm) {
