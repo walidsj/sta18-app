@@ -3,11 +3,11 @@ import Authenticated from "@/Layouts/Authenticated";
 import { Head } from "@inertiajs/inertia-react";
 import BackButton from "@/Components/BackButton";
 import _ from "lodash";
+import Pagination from "@/Components/Pagination";
+import clsx from "clsx";
+import { useEffect } from "react";
 
 export default function Ranking({ auth, users, users_paginate }) {
-    console.log(users);
-    console.log(users_paginate);
-
     /**
      * hitung masing-masing score
      *
@@ -39,12 +39,23 @@ export default function Ranking({ auth, users, users_paginate }) {
      *
      * @returns var
      */
-    const user_rank =
-        Number(
-            users.findIndex(function (user) {
-                return user.id == auth.user.id;
-            })
-        ) + 1;
+    const user_rank = (id) => {
+        return (
+            Number(
+                users.findIndex(function (user) {
+                    return user.id == id;
+                })
+            ) + 1
+        );
+    };
+
+    useEffect(() => {
+        const redirectIfTherIsNoUser = () => {
+            if (!user_data) return window.location.replace(route("user_gpa"));
+        };
+
+        redirectIfTherIsNoUser();
+    }, []);
 
     return (
         <Authenticated>
@@ -82,7 +93,7 @@ export default function Ranking({ auth, users, users_paginate }) {
                         Peringkat
                     </p>
                     <p className="text-2xl font-bold text-gray-700 dark:text-gray-200">
-                        {user_rank}
+                        {user_rank(auth.user.id)}
                     </p>
                     <p className="text-xs font-medium text-gray-600 dark:text-gray-400">
                         dari {users.length}
@@ -197,9 +208,57 @@ export default function Ranking({ auth, users, users_paginate }) {
                     Daftar Peringkat
                 </h2>
                 <span className="text-sm text-gray-700">
-                    Data pemeringkatan teman-teman kita.
+                    Data pemeringkatan teman-teman kamu.
                 </span>
             </div>
+
+            <div className="p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
+                <div className="overflow-auto lg:overflow-visible ">
+                    <table className="table text-sm w-full">
+                        <thead className="border-b border-gray-200">
+                            <tr>
+                                <th className="p-3">No.</th>
+                                <th className="p-3 text-left">NPM</th>
+                                <th className="p-3 text-left">IPK</th>
+                                <th className="p-3 text-left">SKD</th>
+                                <th className="p-3 text-left">Nilai Akhir</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {users_paginate.data.map((user) => {
+                                return (
+                                    <tr
+                                        key={user.id}
+                                        className={clsx(
+                                            "rounded-lg",
+                                            user.id === auth.user.id &&
+                                                "bg-yellow-100"
+                                        )}
+                                    >
+                                        <td className="p-3 text-center font-bold">
+                                            {user_rank(user.id)}
+                                        </td>
+                                        <td className="p-3">{user.npm}</td>
+                                        <td className="p-3">
+                                            {Number(user.cum_score).toFixed(2)}
+                                        </td>
+                                        <td className="p-3">
+                                            {Number(user.skd_score).toFixed(0)}
+                                        </td>
+                                        <td className="p-3 font-bold">
+                                            {Number(user.final_score).toFixed(
+                                                2
+                                            )}
+                                        </td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <Pagination links={users_paginate.links} />
         </Authenticated>
     );
 }
