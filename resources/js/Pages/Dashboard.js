@@ -18,24 +18,24 @@ export default function Dashboard({ user_gpas, user_skd }) {
      * @returns array
      */
     const courses_count = user_gpas
-        .map((semester) => {
-            return semester.courses.map((course) => {
-                return course.name;
+        .map(({ courses }) => {
+            return courses.map(({ name }) => {
+                return name;
             }).length;
         })
         .reduce((a, b) => a + b, 0);
 
     const locked_user_gpas_count = user_gpas
-        .map((semester) => {
-            return semester.user_gpas.filter(({ locked }) => {
+        .map(({ user_gpas }) => {
+            return user_gpas.filter(({ locked }) => {
                 return locked;
             }).length;
         })
         .reduce((a, b) => a + b, 0);
 
     const user_gpas_count = user_gpas
-        .map((semester) => {
-            return semester.user_gpas.length;
+        .map(({ user_gpas }) => {
+            return user_gpas.length;
         })
         .reduce((a, b) => a + b, 0);
 
@@ -57,7 +57,7 @@ export default function Dashboard({ user_gpas, user_skd }) {
      *
      * @returns array
      */
-    const semester_skd = semester_names.map((semester) => {
+    const semester_skd = semester_names.map((a) => {
         return Number((Number(user_skd?.score) * 4) / 500).toFixed(2);
     });
 
@@ -71,10 +71,10 @@ export default function Dashboard({ user_gpas, user_skd }) {
             .filter((semester) => {
                 return semester.showed;
             })
-            .map((semester) => {
-                return semester.courses
-                    .map((course) => {
-                        return course.credit;
+            .map(({ courses }) => {
+                return courses
+                    .map(({ credit }) => {
+                        return credit;
                     })
                     .reduce((a, b) => a + b, 0);
             });
@@ -83,14 +83,14 @@ export default function Dashboard({ user_gpas, user_skd }) {
             .filter((semester) => {
                 return semester.showed;
             })
-            .map((semester) => {
-                return semester.user_gpas
-                    .map((user_gpas) => {
+            .map(({ user_gpas, courses }) => {
+                return user_gpas
+                    .map(({ gpa, course_id }) => {
                         return (
-                            Number(user_gpas.gpa.score) *
+                            Number(gpa.score) *
                             Number(
-                                semester.courses.find(({ id }) => {
-                                    return id === user_gpas.course_id;
+                                courses.find(({ id }) => {
+                                    return id === course_id;
                                 }).credit
                             )
                         );
@@ -111,14 +111,14 @@ export default function Dashboard({ user_gpas, user_skd }) {
      */
     const cummulative_gpa = () => {
         const score_user_sum = user_gpas
-            .map((semester) => {
-                return semester.user_gpas
-                    .map((user_gpas) => {
+            .map(({ user_gpas, courses }) => {
+                return user_gpas
+                    .map(({ gpa, course_id }) => {
                         return (
-                            Number(user_gpas.gpa.score) *
+                            Number(gpa.score) *
                             Number(
-                                semester.courses.find(({ id }) => {
-                                    return id === user_gpas.course_id;
+                                courses.find(({ id }) => {
+                                    return id === course_id;
                                 }).credit
                             )
                         );
@@ -128,10 +128,10 @@ export default function Dashboard({ user_gpas, user_skd }) {
             .reduce((a, b) => a + b, 0);
 
         const credit_user_sum = user_gpas
-            .map((semester) => {
-                return semester.courses
-                    .map((course) => {
-                        return course.credit;
+            .map(({ courses }) => {
+                return courses
+                    .map(({ credit }) => {
+                        return credit;
                     })
                     .reduce((a, b) => a + b, 0);
             })
@@ -155,7 +155,7 @@ export default function Dashboard({ user_gpas, user_skd }) {
                 borderColor: "#991b1b",
             },
             {
-                label: "SKD (Proporsi)",
+                label: "SKD (Konversi)",
                 data: semester_skd,
                 fill: false,
                 borderColor: "#f87171",

@@ -52,7 +52,7 @@ export default function Profile({ user }) {
 
             <div>
                 <span className="text-sm text-gray-700">
-                    Hubungi admin kalau kamu ingin ganti data profilmu.
+                    Hubungi admin jika kamu ingin ganti data profilmu.
                 </span>
             </div>
         </Authenticated>

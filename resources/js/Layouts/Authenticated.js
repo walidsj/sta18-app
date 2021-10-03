@@ -1,12 +1,11 @@
-import React, { useState } from "react";
-import { Link } from "@inertiajs/inertia-react";
+import React from "react";
 import Sidebar from "@/Components/Sidebar";
 import NavLink from "@/Components/NavLink";
 import Navbar from "@/Components/Navbar";
 import { FaInstagram, FaTelegram } from "react-icons/fa";
 import BottomNavbar from "@/Components/BottomNavbar";
 
-export default function Authenticated({ auth, header, children }) {
+export default function Authenticated({ children }) {
     return (
         <div className="min-h-screen bg-gray-100">
             <Navbar />

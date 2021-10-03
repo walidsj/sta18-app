@@ -27,7 +27,7 @@ class Semester extends Model
 
     public function user_gpas()
     {
-        return $this->hasManyThrough(UserGpa::class, Course::class)->where('user_id', Auth::user()->id);
+        return $this->hasManyThrough(UserGpa::class, Course::class);
     }
 
     public function locked_user_gpas()

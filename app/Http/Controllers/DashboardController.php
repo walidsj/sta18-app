@@ -13,7 +13,9 @@ class DashboardController extends Controller
     public function index()
     {
         return Inertia::render('Dashboard', [
-            'user_gpas' => Semester::with('user_gpas.gpa', 'courses')->where('major_id', Auth::user()->major_id)->get(),
+            'user_gpas' => Semester::with(['user_gpas' => function ($q) {
+                $q->where('user_id', Auth::user()->id);
+            }, 'courses', 'user_gpas.gpa'])->where('major_id', Auth::user()->major_id)->get(),
             'user_skd' => UserSkd::where('user_id', Auth::user()->id)->first()
         ]);
     }

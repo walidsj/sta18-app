@@ -1,10 +1,10 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\RankingController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserGpaController;
 use App\Http\Controllers\UserSkdController;
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -21,12 +21,6 @@ use Inertia\Inertia;
 
 Route::get('/', function () {
     return redirect()->route('login');
-    // return Inertia::render('Welcome', [
-    //     'canLogin' => Route::has('login'),
-    //     'canRegister' => Route::has('register'),
-    //     'laravelVersion' => Application::VERSION,
-    //     'phpVersion' => PHP_VERSION,
-    // ]);
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -49,16 +43,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::put('/skd/{user_skd}', [UserSkdController::class, 'update'])->name('user_skd.update');
     Route::post('/my-skd/{user_skd}/lock', [UserSkdController::class, 'lock'])->where('user_skd', '[0-9]+')->name('user_skd.lock');
 
-    Route::get('/ranking', function () {
-        return Inertia::render('Dashboard');
-    })->name('ranking');
+    Route::get('/ranking', [RankingController::class, 'index'])->name('ranking');
 
     Route::get('/info', function () {
-        return Inertia::render('Dashboard');
+        return Inertia::render('Welcome');
     })->name('info');
 
     Route::get('/simulation', function () {
-        return Inertia::render('Dashboard');
+        return Inertia::render('Welcome');
     })->name('simulation');
 });
 
