@@ -14,6 +14,7 @@ export default function Input({
     id,
     isError,
     disabled,
+    children,
 }) {
     const input = useRef();
 
@@ -24,7 +25,7 @@ export default function Input({
     }, []);
 
     return (
-        <div className="flex flex-col items-start">
+        <div className="flex flex-col items-start relative">
             <input
                 id={id}
                 type={type}
@@ -42,6 +43,7 @@ export default function Input({
                 placeholder={placeholder}
                 disabled={disabled}
             />
+            {children}
             {isError && (
                 <span className="text-xs text-red-700 mt-2">{isError}</span>
             )}

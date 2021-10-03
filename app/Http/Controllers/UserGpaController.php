@@ -16,14 +16,17 @@ class UserGpaController extends Controller
 {
     public function index()
     {
+        // Mengumpulkan data ip (user_gpa)
         $user_gpas = UserGpa::select(DB::raw("SUM(locked) as locked_user_gpas_count, COUNT(id) as user_gpas_count, semester_id"))
             ->where('user_id', Auth::user()->id)
             ->groupBy('semester_id');
 
+        // Mengumpulkan data mata kuliah
         $courses = Course::select(DB::raw("COUNT(id) as courses_count, semester_id"))
             ->where('major_id', Auth::user()->major_id)
             ->groupBy('semester_id');
 
+        // Menyatukan data ip dan mata kuliah ke semester
         $semesters = Semester::select(DB::raw("*"))
             ->where('major_id', Auth::user()->major_id)
             ->leftJoinSub($user_gpas, 'user_gpas', function ($join) {
@@ -34,6 +37,7 @@ class UserGpaController extends Controller
             })
             ->get();
 
+        // Return view
         return Inertia::render('UserGpa', [
             'semesters' => $semesters,
             'user_skd' => UserSkd::where('user_id', Auth::user()->id)->first(),

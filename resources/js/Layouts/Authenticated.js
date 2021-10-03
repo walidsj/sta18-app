@@ -1,11 +1,36 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Sidebar from "@/Components/Sidebar";
 import NavLink from "@/Components/NavLink";
 import Navbar from "@/Components/Navbar";
 import { FaInstagram, FaTelegram } from "react-icons/fa";
 import BottomNavbar from "@/Components/BottomNavbar";
+import swal from "sweetalert";
+import { usePage } from "@inertiajs/inertia-react";
 
 export default function Authenticated({ children }) {
+    const { flash } = usePage().props;
+
+    useEffect(() => {
+        const { success, error } = flash;
+
+        if (success) {
+            swal({
+                title: "Berhasil",
+                text: success,
+                icon: "success",
+                dangerMode: true,
+            });
+        }
+        if (error) {
+            swal({
+                title: "Gagal",
+                text: error,
+                icon: "error",
+                dangerMode: true,
+            });
+        }
+    }, [flash]);
+
     return (
         <div className="min-h-screen bg-gray-100">
             <Navbar />

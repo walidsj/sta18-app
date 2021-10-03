@@ -1,10 +1,11 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Button from "@/Components/Button";
 import Checkbox from "@/Components/Checkbox";
 import Guest from "@/Layouts/Guest";
 import Input from "@/Components/Input";
 import Label from "@/Components/Label";
 import { Head, Link, useForm } from "@inertiajs/inertia-react";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 export default function Login({ status, canResetPassword }) {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -12,6 +13,8 @@ export default function Login({ status, canResetPassword }) {
         password: "",
         remember: "",
     });
+
+    const [passwordShow, setPasswordShow] = useState(false);
 
     useEffect(() => {
         return () => {
@@ -80,7 +83,7 @@ export default function Login({ status, canResetPassword }) {
 
                     <Input
                         id="password"
-                        type="password"
+                        type={passwordShow ? "text" : "password"}
                         name="password"
                         value={data.password}
                         className="mt-1 block w-full"
@@ -89,7 +92,15 @@ export default function Login({ status, canResetPassword }) {
                         handleChange={onHandleChange}
                         placeholder="Kata Sandi"
                         required
-                    />
+                    >
+                        <button
+                            onClick={() => setPasswordShow(!passwordShow)}
+                            type="button"
+                            className="absolute h-full pt-1 inset-y-0 right-0 pr-3 flex items-center leading-5 text-xl text-gray-400"
+                        >
+                            {passwordShow ? <FaEyeSlash /> : <FaEye />}
+                        </button>
+                    </Input>
                 </div>
 
                 <div className="flex items-center justify-between mt-4">

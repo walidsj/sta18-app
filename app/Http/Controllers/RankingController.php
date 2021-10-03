@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Course;
 use App\Models\Semester;
 use App\Models\User;
 use App\Models\UserGpa;
@@ -18,10 +19,9 @@ class RankingController extends Controller
         /** 
          * Grouping nilai user_gpas per user.
          */
-        $user_gpas = DB::table('user_gpas')
-            ->where('users.major_id', Auth::user()->major_id)
+        $user_gpas = UserGpa::select(DB::raw('users.id, SUM(courses.credit*gpas.score) as acc_score, SUM(courses.credit) as acc_credit'))
             ->where('user_gpas.locked', true)
-            ->select(DB::raw('users.id, SUM(courses.credit*gpas.score) as acc_score, SUM(courses.credit) as acc_credit'))
+            ->where('users.major_id', Auth::user()->major_id)
             ->join('users', 'users.id', '=', 'user_gpas.user_id')
             ->join('courses', 'courses.id', '=', 'user_gpas.course_id')
             ->join('gpas', 'gpas.id', '=', 'user_gpas.gpa_id')
@@ -30,8 +30,7 @@ class RankingController extends Controller
         /**
          * Joining group dari user yg berisi user_gpas ditambah dengan skd.
          */
-        $users = DB::table('users')
-            ->select(DB::raw("users.id as id, CONCAT(LEFT(users.npm,LENGTH(users.npm) -4),'XXXX') as npm, ROUND((user_gpas.acc_score / user_gpas.acc_credit), 2) as cum_score, user_skds.score as skd_score, ROUND((ROUND((user_gpas.acc_score / user_gpas.acc_credit), 2) * 60 / 4 + user_skds.score * 40 / 500), 2) as final_score"))
+        $users = User::select(DB::raw("users.id as id, CONCAT(LEFT(users.npm,LENGTH(users.npm) -4),'XXXX') as npm, ROUND((user_gpas.acc_score / user_gpas.acc_credit), 2) as cum_score, user_skds.score as skd_score, ROUND((ROUND((user_gpas.acc_score / user_gpas.acc_credit), 2) * 60 / 4 + user_skds.score * 40 / 500), 2) as final_score"))
             ->joinSub($user_gpas, 'user_gpas', function ($join) {
                 $join->on('users.id', '=', 'user_gpas.id');
             })
@@ -41,6 +40,19 @@ class RankingController extends Controller
             ->orderBy('cum_score', 'desc')
             ->orderBy('skd_score', 'desc')
             ->orderBy('users.name', 'asc');
+
+
+        $locked_user_gpas_count = UserGpa::where('user_id', Auth::user()->id)
+            ->where('user_gpas.locked', true)
+            ->count();
+
+        $courses_count = Course::where('major_id', Auth::user()->major_id)
+            ->count();
+
+        $user_skd_count = UserSkd::where('user_id', Auth::user()->id)->count();
+
+        if ($locked_user_gpas_count != $courses_count || $user_skd_count < 1) return redirect()->route('dashboard')->with('error', 'Peringkat bisa diakses jika data nilai lengkap.');
+
 
         return Inertia::render('Ranking', [
             'users' => $users->get(),

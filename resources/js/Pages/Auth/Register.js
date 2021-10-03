@@ -1,10 +1,11 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Button from "@/Components/Button";
 import Guest from "@/Layouts/Guest";
 import Input from "@/Components/Input";
 import Label from "@/Components/Label";
 import { Head, Link, useForm } from "@inertiajs/inertia-react";
 import Select from "@/Components/Select";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 export default function Register({ user_types }) {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -13,6 +14,9 @@ export default function Register({ user_types }) {
         password_confirmation: "",
         user_type_id: "",
     });
+
+    const [passwordShow, setPasswordShow] = useState(false);
+    const [passwordConShow, setPasswordConShow] = useState(false);
 
     useEffect(() => {
         return () => {
@@ -56,9 +60,9 @@ export default function Register({ user_types }) {
             <div className="px-6 py-3 bg-yellow-200 text-xs rounded-lg border border-yellow-400">
                 <ol className="list-decimal">
                     <li className="list-item">
-                        Registrasi akun STA '18 telah{" "}
-                        <strong>terintegrasi</strong> dengan database mahasiswa
-                        PKN STAN lulusan tahun 2021 berdasarkan alamat{" "}
+                        Registrasi akun STA '18 <strong>terintegrasi</strong>{" "}
+                        dengan database mahasiswa PKN STAN lulusan tahun 2021
+                        berdasarkan alamat{" "}
                         <strong>email domain @pknstan.ac.id</strong>.
                     </li>
                     <li className="list-item">
@@ -101,7 +105,7 @@ export default function Register({ user_types }) {
 
                     <Input
                         id="password"
-                        type="password"
+                        type={passwordShow ? "text" : "password"}
                         name="password"
                         value={data.password}
                         className="mt-1 block w-full"
@@ -110,7 +114,15 @@ export default function Register({ user_types }) {
                         handleChange={onHandleChange}
                         required
                         placeholder="Kata Sandi"
-                    />
+                    >
+                        <button
+                            onClick={() => setPasswordShow(!passwordShow)}
+                            type="button"
+                            className="absolute h-full pt-1 inset-y-0 right-0 pr-3 flex items-center leading-5 text-xl text-gray-400"
+                        >
+                            {passwordShow ? <FaEyeSlash /> : <FaEye />}
+                        </button>
+                    </Input>
                 </div>
 
                 <div className="mt-4">
@@ -121,7 +133,7 @@ export default function Register({ user_types }) {
 
                     <Input
                         id="password_confirmation"
-                        type="password"
+                        type={passwordConShow ? "text" : "password"}
                         name="password_confirmation"
                         value={data.password_confirmation}
                         className="mt-1 block w-full"
@@ -129,7 +141,15 @@ export default function Register({ user_types }) {
                         handleChange={onHandleChange}
                         required
                         placeholder="Ulangi Kata Sandi"
-                    />
+                    >
+                        <button
+                            onClick={() => setPasswordConShow(!passwordConShow)}
+                            type="button"
+                            className="absolute h-full pt-1 inset-y-0 right-0 pr-3 flex items-center leading-5 text-xl text-gray-400"
+                        >
+                            {passwordConShow ? <FaEyeSlash /> : <FaEye />}
+                        </button>
+                    </Input>
                 </div>
 
                 <div className="mt-4">
