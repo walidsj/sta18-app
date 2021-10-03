@@ -6,14 +6,11 @@ import Label from "@/Components/Label";
 import { Head, Link, useForm } from "@inertiajs/inertia-react";
 import Select from "@/Components/Select";
 
-export default function Register({ majors, user_types }) {
+export default function Register({ user_types }) {
     const { data, setData, post, processing, errors, reset } = useForm({
-        name: "",
-        npm: "",
         email: "",
         password: "",
         password_confirmation: "",
-        major_id: "",
         user_type_id: "",
     });
 
@@ -38,10 +35,6 @@ export default function Register({ majors, user_types }) {
         post(route("register"));
     };
 
-    const major_options = majors.map(({ id, name }) => {
-        return { value: id, label: name };
-    });
-
     const utype_options = user_types.map(({ id, name }) => {
         return { value: id, label: name };
     });
@@ -53,34 +46,41 @@ export default function Register({ majors, user_types }) {
             <div className="mb-3">
                 <h1 className="text-2xl font-bold">Daftar Akun</h1>
                 <h2>
-                    Dapatkan banyak manfaat dengan mendaftar akun STA18,
+                    Dapatkan banyak manfaat dengan mendaftar akun STA '18,
                     Garuda-Garudi.
                 </h2>
             </div>
 
             <hr className="border-gray-200 mb-5" />
 
+            <div className="px-6 py-3 bg-yellow-200 text-xs rounded-lg border border-yellow-400">
+                <ol className="list-decimal">
+                    <li className="list-item">
+                        Registrasi akun STA '18 telah{" "}
+                        <strong>terintegrasi</strong> dengan database mahasiswa
+                        PKN STAN lulusan tahun 2021 berdasarkan alamat{" "}
+                        <strong>email domain @pknstan.ac.id</strong>.
+                    </li>
+                    <li className="list-item">
+                        Pendaftaran hanya bisa dilakukan{" "}
+                        <strong>satu kali</strong>, jadi pastikan alamat email
+                        yang kamu masukkan <strong>benar</strong>.
+                    </li>
+                    <li className="list-item">
+                        Link <strong>verifikasi email</strong> akan dikirim oleh
+                        sistem.
+                    </li>
+                </ol>
+            </div>
+
             <form onSubmit={submit}>
-                <div>
-                    <Label forInput="name" value="Nama Lengkap" />
-
-                    <Input
-                        id="name"
-                        type="text"
-                        name="name"
-                        value={data.name}
-                        className="mt-1 block w-full"
-                        autoComplete="name"
-                        isFocused={true}
-                        isError={errors?.name}
-                        handleChange={onHandleChange}
-                        required
-                        placeholder="Nama Lengkap"
-                    />
-                </div>
-
                 <div className="mt-4">
-                    <Label forInput="email" value="Alamat Email" />
+                    <Label forInput="email">
+                        Alamat Email{" "}
+                        <span className="text-red-700">
+                            Domain @pknstan.ac.id
+                        </span>
+                    </Label>
 
                     <Input
                         id="email"
@@ -129,40 +129,6 @@ export default function Register({ majors, user_types }) {
                         handleChange={onHandleChange}
                         required
                         placeholder="Ulangi Kata Sandi"
-                    />
-                </div>
-
-                <div className="mt-4">
-                    <Label forInput="npm" value="NPM" />
-
-                    <Input
-                        id="npm"
-                        type="text"
-                        name="npm"
-                        value={data.npm}
-                        className="mt-1 block w-full"
-                        autoComplete="npm"
-                        isError={errors?.npm}
-                        handleChange={onHandleChange}
-                        required
-                        placeholder="NPM"
-                    />
-                </div>
-
-                <div className="mt-4">
-                    <Label forInput="major_id" value="Program Studi" />
-
-                    <Select
-                        id="major_id"
-                        name="major_id"
-                        value={data.major_id}
-                        className="mt-1 block w-full"
-                        autoComplete="major_id"
-                        handleChange={onHandleChange}
-                        required
-                        isError={errors?.major_id}
-                        placeholder="Pilih Program Studi..."
-                        options={major_options}
                     />
                 </div>
 

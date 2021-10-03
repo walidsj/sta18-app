@@ -5,7 +5,7 @@ import Authenticated from "@/Layouts/Authenticated";
 export default function Welcome() {
     return (
         <Authenticated>
-            <Head title="Welcome" />
+            <Head title="Coming Soon" />
             <div className="flex flex-col gap-3 justify-center items-center h-72">
                 <img
                     src="/images/coming-soon.png"

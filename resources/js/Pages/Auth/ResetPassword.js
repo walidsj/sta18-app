@@ -35,7 +35,12 @@ export default function ResetPassword({ token, email }) {
 
             <form onSubmit={submit}>
                 <div>
-                    <Label forInput="email" value="Alamat Email" />
+                    <Label forInput="email">
+                        Alamat Email{" "}
+                        <span className="text-red-700">
+                            Domain @pknstan.ac.id
+                        </span>
+                    </Label>
 
                     <Input
                         id="email"
@@ -47,6 +52,7 @@ export default function ResetPassword({ token, email }) {
                         handleChange={onHandleChange}
                         placeholder="Alamat Email"
                         isError={errors?.email}
+                        disabled="disabled"
                     />
                 </div>
 

@@ -105,13 +105,13 @@ export default function Ranking({ auth, users, users_paginate }) {
                 <div className="flex flex-col gap-1 text-left">
                     <h5 className="text-xs">Indeks Prestasi Kumulatif</h5>
                     <span className="text-2xl font-bold text-gray-700">
-                        {user_data?.cum_score}
+                        {Number(user_data?.cum_score).toFixed(2)}
                     </span>
                 </div>
                 <div className="flex flex-col gap-1 text-left">
                     <h5 className="text-xs">Seleksi Kompetensi Dasar</h5>
                     <span className="text-2xl font-bold text-gray-700">
-                        {Number(user_data?.skd_score)}
+                        {Number(user_data?.skd_score).toFixed(0)}
                     </span>
                 </div>
                 <div className="flex flex-col gap-1 text-left">

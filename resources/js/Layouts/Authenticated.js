@@ -46,7 +46,7 @@ export default function Authenticated({ children }) {
                         </a>
                         <a
                             className="flex items-center flex-shrink-0"
-                            href="https://tg.me/sta18pknstan"
+                            href="https://t.me/sta18pknstan"
                             target="_blank"
                         >
                             <FaTelegram className="mr-1" /> Portal Informasi STA

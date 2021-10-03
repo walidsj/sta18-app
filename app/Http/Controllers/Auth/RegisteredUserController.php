@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\Major;
 use App\Models\User;
+use App\Models\UserBio;
 use App\Models\UserType;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Auth\Events\Registered;
@@ -24,7 +25,6 @@ class RegisteredUserController extends Controller
     public function create()
     {
         return Inertia::render('Auth/Register', [
-            'majors' => Major::orderBy('name')->get(),
             'user_types' => UserType::orderBy('name')->get()
         ]);
     }
@@ -40,20 +40,20 @@ class RegisteredUserController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'npm' => 'required|numeric|digits:10',
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users', 'exists:user_bios'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'major_id' => 'required|numeric',
             'user_type_id' => 'required|numeric'
         ]);
 
+        $user_bio = UserBio::where('email', $request->email)->first();
+
         $user = User::create([
-            'name' => $request->name,
-            'npm' => $request->npm,
+            'name' => $user_bio->name,
+            'npm' => $user_bio->npm,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'major_id' => $request->major_id,
+            'user_bio_id' => $user_bio->id,
+            'major_id' => $user_bio->major_id,
             'user_type_id' => $request->user_type_id,
         ]);
 

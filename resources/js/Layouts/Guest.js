@@ -8,7 +8,7 @@ export default function Guest({ children }) {
         <div
             className="min-h-screen bg-red-900 flex flex-col sm:justify-center items-center py-6"
             style={{
-                background: "url(images/bg.jpg)",
+                background: "url('/images/bg.jpg')",
                 backgroundSize: "cover",
             }}
         >
@@ -16,7 +16,9 @@ export default function Guest({ children }) {
                 <Link href="/" className="flex items-center gap-2 text-white">
                     <ApplicationLogo className="fill-current text-white w-16 h-16 rounded-full" />
                     <div>
-                        <h1 className="text-xl font-extrabold">STA '18</h1>
+                        <h1 className="text-xl font-serif font-extrabold">
+                            STA '18
+                        </h1>
                         <h2 className="text-xs">STAN Tahun Angkatan 2018</h2>
                     </div>
                 </Link>
@@ -36,7 +38,7 @@ export default function Guest({ children }) {
                 </a>
                 <a
                     className="flex items-center"
-                    href="https://tg.me/sta18pknstan"
+                    href="https://t.me/sta18pknstan"
                     target="_blank"
                 >
                     <FaTelegram className="mr-1" /> Portal Informasi STA 2018

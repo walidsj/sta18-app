@@ -13,6 +13,20 @@ export default function UserSkd({ auth, user_skd }) {
         score: user_skd?.score || "",
     });
 
+    const handleLockData = async () => {
+        const confirm = await swal({
+            title: "Yakin akan kunci data?",
+            text: "Data yang sudah dikunci tidak bisa diubah lagi.",
+            icon: "warning",
+        });
+
+        if (confirm) {
+            Inertia.visit(route("user_skd.lock", user_skd.id), {
+                method: "post",
+            });
+        }
+    };
+
     const submit = (e) => {
         e.preventDefault();
 
@@ -114,12 +128,9 @@ export default function UserSkd({ auth, user_skd }) {
 
                 {user_skd && !user_skd.locked && (
                     <div>
-                        <ButtonLink
-                            href={route("user_skd.lock", user_skd.id)}
-                            method="post"
-                        >
+                        <Button type="button" onClick={() => handleLockData()}>
                             <FaLock className="mr-2" /> Kunci Data
-                        </ButtonLink>
+                        </Button>
                     </div>
                 )}
             </form>

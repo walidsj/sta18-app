@@ -40,7 +40,7 @@ export default function Login({ status, canResetPassword }) {
 
             <div className="mb-3">
                 <h1 className="text-2xl font-bold">Login Akun</h1>
-                <h2>Yuk login untuk mengakses fitur kami, Garuda.</h2>
+                <h2>Yuk login untuk mengakses fitur kami, Garuda-Garudi.</h2>
             </div>
 
             <hr className="border-gray-200 mb-5" />
@@ -53,7 +53,12 @@ export default function Login({ status, canResetPassword }) {
 
             <form onSubmit={submit}>
                 <div>
-                    <Label forInput="email" value="Alamat Email" />
+                    <Label forInput="email">
+                        Alamat Email{" "}
+                        <span className="text-red-700">
+                            Domain @pknstan.ac.id
+                        </span>
+                    </Label>
 
                     <Input
                         id="email"

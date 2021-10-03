@@ -22,22 +22,25 @@ export default function ForgotPassword({ status }) {
 
     return (
         <Guest>
-            <Head title="Forgot Password" />
+            <Head title="Lupa Kata Sandi" />
 
             <div className="mb-4 text-sm text-gray-500 leading-normal">
-                Halo, Garuda! Kamu lupa kata sandimu? Tidak masalah. Hanya perlu
-                beritahu kami alamat email terdaftar kamu dan kami akan segera
-                kirim link pembuatan kata sandi baru.
+                Halo, Garuda-Garudi! Kamu lupa kata sandimu? Tidak masalah.
+                Hanya perlu beritahu kami alamat email terdaftar kamu dan kami
+                akan segera kirim link pembuatan kata sandi baru.
             </div>
 
             {status && (
-                <div className="mb-4 font-medium text-sm text-green-600">
+                <div className="mb-4 font-medium text-sm bg-green-200 p-2 rounded-xl">
                     {status}
                 </div>
             )}
 
             <form onSubmit={submit}>
-                <Label forInput="email" value="Alamat Email" />
+                <Label forInput="email">
+                    Alamat Email{" "}
+                    <span className="text-red-700">Domain @pknstan.ac.id</span>
+                </Label>
 
                 <Input
                     type="text"

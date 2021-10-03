@@ -7,6 +7,7 @@ use App\Http\Controllers\UserGpaController;
 use App\Http\Controllers\UserSkdController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use Illuminate\Support\Str;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,6 +19,10 @@ use Inertia\Inertia;
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+Route::get('/tes', function () {
+    return Str::plural('user_data');
+});
 
 Route::get('/', function () {
     return redirect()->route('login');

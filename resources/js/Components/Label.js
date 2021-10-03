@@ -4,12 +4,9 @@ export default function Label({ forInput, value, className, children }) {
     return (
         <label
             htmlFor={forInput}
-            className={
-                `block font-medium font-semibold text-sm text-gray-700 ` +
-                className
-            }
+            className={`block font-semibold text-sm text-gray-700 ` + className}
         >
-            {value ? value : { children }}
+            {value ? value : children}
         </label>
     );
 }

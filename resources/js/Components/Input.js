@@ -13,6 +13,7 @@ export default function Input({
     placeholder,
     id,
     isError,
+    disabled,
 }) {
     const input = useRef();
 
@@ -39,6 +40,7 @@ export default function Input({
                 required={required}
                 onChange={(e) => handleChange(e)}
                 placeholder={placeholder}
+                disabled={disabled}
             />
             {isError && (
                 <span className="text-xs text-red-700 mt-2">{isError}</span>

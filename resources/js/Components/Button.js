@@ -7,6 +7,7 @@ export default function Button({
     className = "",
     processing,
     children,
+    onClick,
 }) {
     return (
         <button
@@ -17,6 +18,7 @@ export default function Button({
                 className
             )}
             disabled={processing}
+            onClick={onClick}
         >
             {processing && <ImSpinner className="mr-2 animate-spin" />}
             {children}

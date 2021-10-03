@@ -21,7 +21,9 @@ export default function Navbar() {
                 >
                     <ApplicationLogo className="fill-current text-white w-10 h-10 rounded-full" />
                     <div>
-                        <h1 className="text-xl font-extrabold">STA '18</h1>
+                        <h1 className="text-xl font-serif font-extrabold">
+                            STA '18
+                        </h1>
                         <h2 className="text-xs">STAN Tahun Angkatan 2018</h2>
                     </div>
                 </Link>

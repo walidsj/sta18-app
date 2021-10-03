@@ -1,3 +1,16 @@
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
+
+/* Font sans: Fontastique */
+@font-face {
+  font-family: Fontastique;
+  src: url(../fonts/fontastique.ttf);
+}
+
+/* Custom CSS */
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+}

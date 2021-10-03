@@ -741,6 +741,10 @@ select {
   outline: 1px auto -webkit-focus-ring-color;
 }
 
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .container {
   width: 100%;
 }
@@ -22514,7 +22518,7 @@ select {
 }
 
 .font-serif {
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-family: Fontastique, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
 .font-mono {
@@ -32104,6 +32108,16 @@ select {
 .ease-in-out {
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+/* Font sans: Fontastique */
+
+@font-face {
+  font-family: Fontastique;
+
+  src: url(/fonts/fontastique.ttf?232d6947bdc1481f8296d863793c1c84);
+}
+
+/* Custom CSS */
 
 @media (min-width: 640px) {
   .sm\:container {
@@ -53813,7 +53827,7 @@ select {
   }
 
   .sm\:font-serif {
-    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    font-family: Fontastique, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   }
 
   .sm\:font-mono {
@@ -85100,7 +85114,7 @@ select {
   }
 
   .md\:font-serif {
-    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    font-family: Fontastique, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   }
 
   .md\:font-mono {
@@ -116387,7 +116401,7 @@ select {
   }
 
   .lg\:font-serif {
-    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    font-family: Fontastique, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   }
 
   .lg\:font-mono {
@@ -147674,7 +147688,7 @@ select {
   }
 
   .xl\:font-serif {
-    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    font-family: Fontastique, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   }
 
   .xl\:font-mono {
@@ -178961,7 +178975,7 @@ select {
   }
 
   .\32xl\:font-serif {
-    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    font-family: Fontastique, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   }
 
   .\32xl\:font-mono {
@@ -188539,4 +188553,3 @@ select {
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
-

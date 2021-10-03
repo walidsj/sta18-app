@@ -19,7 +19,6 @@ class DatabaseSeeder extends Seeder
             UserTypeSeeder::class,
             GpaSeeder::class,
             SemesterSeeder::class,
-            UserSeeder::class,
             CourseSeeder::class,
         ]);
     }

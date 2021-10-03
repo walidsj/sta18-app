@@ -19,6 +19,7 @@ class CreateUsersTable extends Migration
             $table->string('npm');
             $table->string('email')->unique();
             $table->foreignId('major_id')->constrained();
+            $table->foreignId('user_bio_id')->constrained();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->enum('role', ['user', 'verificator', 'admin'])->default('user');
