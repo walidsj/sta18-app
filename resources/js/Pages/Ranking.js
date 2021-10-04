@@ -5,50 +5,9 @@ import BackButton from "@/Components/BackButton";
 import _ from "lodash";
 import Pagination from "@/Components/Pagination";
 import clsx from "clsx";
-import { useEffect } from "react";
 
-export default function Ranking({ auth, users, users_paginate }) {
-    /**
-     * hitung masing-masing score
-     *
-     */
-
-    const skd_scores = users.map(({ skd_score }) => {
-        return skd_score;
-    });
-
-    const cum_scores = users.map(({ cum_score }) => {
-        return cum_score;
-    });
-
-    const final_scores = users.map(({ final_score }) => {
-        return final_score;
-    });
-
-    /**
-     * mencari data user (saya)
-     *
-     * @returns var
-     */
-    const user_data = users.find(({ id }) => {
-        return id === auth.user.id;
-    });
-
-    /**
-     * menghitung ranking user (saya)
-     *
-     * @returns var
-     */
-    const user_rank = (id) => {
-        return (
-            Number(
-                users.findIndex(function (user) {
-                    return user.id == id;
-                })
-            ) + 1
-        );
-    };
-
+export default function Ranking({ auth, pagination, user_info, major_info }) {
+    let first_item = Number(pagination.first_item) - 1;
     return (
         <Authenticated>
             <Head title="Peringkatku" />
@@ -85,10 +44,10 @@ export default function Ranking({ auth, users, users_paginate }) {
                         Peringkat
                     </p>
                     <p className="text-2xl font-bold text-gray-700 dark:text-gray-200">
-                        {user_rank(auth.user.id)}
+                        {user_info.rank}
                     </p>
                     <p className="text-xs font-medium text-gray-600 dark:text-gray-400">
-                        dari {users.length}
+                        dari {pagination.list.total}
                     </p>
                 </div>
             </div>
@@ -97,19 +56,19 @@ export default function Ranking({ auth, users, users_paginate }) {
                 <div className="flex flex-col gap-1 text-left">
                     <h5 className="text-xs">Indeks Prestasi Kumulatif</h5>
                     <span className="text-2xl font-bold text-gray-700">
-                        {Number(user_data?.cum_score).toFixed(2)}
+                        {Number(user_info.data.cum_score).toFixed(2)}
                     </span>
                 </div>
                 <div className="flex flex-col gap-1 text-left">
                     <h5 className="text-xs">Seleksi Kompetensi Dasar</h5>
                     <span className="text-2xl font-bold text-gray-700">
-                        {Number(user_data?.skd_score).toFixed(0)}
+                        {Number(user_info.data.skd_score).toFixed(0)}
                     </span>
                 </div>
                 <div className="flex flex-col gap-1 text-left">
                     <h5 className="text-xs">Nilai Akhir</h5>
                     <span className="text-2xl font-bold text-gray-700">
-                        {Number(user_data?.final_score).toFixed(2)}
+                        {Number(user_info.data.final_score).toFixed(2)}
                     </span>
                 </div>
             </div>
@@ -129,19 +88,19 @@ export default function Ranking({ auth, users, users_paginate }) {
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Nilai Minimal</h5>
                         <span className="text-xl font-bold text-gray-700">
-                            {Number(_.min(cum_scores)).toFixed(2)}
+                            {Number(major_info.cum_scores.min).toFixed(2)}
                         </span>
                     </div>
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Nilai Maksimal</h5>
                         <span className="text-xl font-bold text-gray-700">
-                            {Number(_.max(cum_scores)).toFixed(2)}
+                            {Number(major_info.cum_scores.max).toFixed(2)}
                         </span>
                     </div>
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Rata-rata</h5>
                         <span className="text-xl font-bold text-gray-700">
-                            {Number(_.mean(cum_scores)).toFixed(2)}
+                            {Number(major_info.cum_scores.avg).toFixed(2)}
                         </span>
                     </div>
                 </div>
@@ -153,19 +112,19 @@ export default function Ranking({ auth, users, users_paginate }) {
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Nilai Minimal</h5>
                         <span className="text-xl font-bold text-gray-700">
-                            {Number(_.min(skd_scores)).toFixed(0)}
+                            {Number(major_info.skd_scores.min).toFixed(0)}
                         </span>
                     </div>
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Nilai Maksimal</h5>
                         <span className="text-xl font-bold text-gray-700">
-                            {Number(_.max(skd_scores)).toFixed(0)}
+                            {Number(major_info.skd_scores.max).toFixed(0)}
                         </span>
                     </div>
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Rata-rata</h5>
                         <span className="text-xl font-bold text-gray-700">
-                            {Number(_.mean(skd_scores)).toFixed(0)}
+                            {Number(major_info.skd_scores.avg).toFixed(0)}
                         </span>
                     </div>
                 </div>
@@ -177,19 +136,19 @@ export default function Ranking({ auth, users, users_paginate }) {
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Nilai Minimal</h5>
                         <span className="text-xl font-bold text-gray-700">
-                            {Number(_.min(final_scores)).toFixed(2)}
+                            {Number(major_info.final_scores.min).toFixed(2)}
                         </span>
                     </div>
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Nilai Maksimal</h5>
                         <span className="text-xl font-bold text-gray-700">
-                            {Number(_.max(final_scores)).toFixed(2)}
+                            {Number(major_info.final_scores.max).toFixed(2)}
                         </span>
                     </div>
                     <div className="flex flex-col gap-1 text-left">
                         <h5 className="text-xs">Rata-rata</h5>
                         <span className="text-xl font-bold text-gray-700">
-                            {Number(_.mean(final_scores)).toFixed(2)}
+                            {Number(major_info.final_scores.avg).toFixed(2)}
                         </span>
                     </div>
                 </div>
@@ -217,7 +176,8 @@ export default function Ranking({ auth, users, users_paginate }) {
                             </tr>
                         </thead>
                         <tbody>
-                            {users_paginate.data.map((user) => {
+                            {pagination.list.data.map((user) => {
+                                first_item++;
                                 return (
                                     <tr
                                         key={user.id}
@@ -228,7 +188,7 @@ export default function Ranking({ auth, users, users_paginate }) {
                                         )}
                                     >
                                         <td className="p-3 text-center font-bold">
-                                            {user_rank(user.id)}
+                                            {first_item}
                                         </td>
                                         <td className="p-3">{user.npm}</td>
                                         <td className="p-3">
@@ -250,7 +210,7 @@ export default function Ranking({ auth, users, users_paginate }) {
                 </div>
             </div>
 
-            <Pagination links={users_paginate.links} />
+            <Pagination links={pagination.list.links} />
         </Authenticated>
     );
 }

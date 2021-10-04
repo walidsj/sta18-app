@@ -4264,50 +4264,12 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
 function Ranking(_ref) {
   var auth = _ref.auth,
-      users = _ref.users,
-      users_paginate = _ref.users_paginate;
-
-  /**
-   * hitung masing-masing score
-   *
-   */
-  var skd_scores = users.map(function (_ref2) {
-    var skd_score = _ref2.skd_score;
-    return skd_score;
-  });
-  var cum_scores = users.map(function (_ref3) {
-    var cum_score = _ref3.cum_score;
-    return cum_score;
-  });
-  var final_scores = users.map(function (_ref4) {
-    var final_score = _ref4.final_score;
-    return final_score;
-  });
-  /**
-   * mencari data user (saya)
-   *
-   * @returns var
-   */
-
-  var user_data = users.find(function (_ref5) {
-    var id = _ref5.id;
-    return id === auth.user.id;
-  });
-  /**
-   * menghitung ranking user (saya)
-   *
-   * @returns var
-   */
-
-  var user_rank = function user_rank(id) {
-    return Number(users.findIndex(function (user) {
-      return user.id == id;
-    })) + 1;
-  };
-
+      pagination = _ref.pagination,
+      user_info = _ref.user_info,
+      major_info = _ref.major_info;
+  var first_item = Number(pagination.first_item) - 1;
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)(_Layouts_Authenticated__WEBPACK_IMPORTED_MODULE_1__["default"], {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_2__.Head, {
       title: "Peringkatku"
@@ -4347,10 +4309,10 @@ function Ranking(_ref) {
           children: "Peringkat"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("p", {
           className: "text-2xl font-bold text-gray-700 dark:text-gray-200",
-          children: user_rank(auth.user.id)
+          children: user_info.rank
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("p", {
           className: "text-xs font-medium text-gray-600 dark:text-gray-400",
-          children: ["dari ", users.length]
+          children: ["dari ", pagination.list.total]
         })]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
@@ -4362,7 +4324,7 @@ function Ranking(_ref) {
           children: "Indeks Prestasi Kumulatif"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
           className: "text-2xl font-bold text-gray-700",
-          children: Number(user_data === null || user_data === void 0 ? void 0 : user_data.cum_score).toFixed(2)
+          children: Number(user_info.data.cum_score).toFixed(2)
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
         className: "flex flex-col gap-1 text-left",
@@ -4371,7 +4333,7 @@ function Ranking(_ref) {
           children: "Seleksi Kompetensi Dasar"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
           className: "text-2xl font-bold text-gray-700",
-          children: Number(user_data === null || user_data === void 0 ? void 0 : user_data.skd_score).toFixed(0)
+          children: Number(user_info.data.skd_score).toFixed(0)
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
         className: "flex flex-col gap-1 text-left",
@@ -4380,7 +4342,7 @@ function Ranking(_ref) {
           children: "Nilai Akhir"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
           className: "text-2xl font-bold text-gray-700",
-          children: Number(user_data === null || user_data === void 0 ? void 0 : user_data.final_score).toFixed(2)
+          children: Number(user_info.data.final_score).toFixed(2)
         })]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
@@ -4405,7 +4367,7 @@ function Ranking(_ref) {
             children: "Nilai Minimal"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
             className: "text-xl font-bold text-gray-700",
-            children: Number(lodash__WEBPACK_IMPORTED_MODULE_4___default().min(cum_scores)).toFixed(2)
+            children: Number(major_info.cum_scores.min).toFixed(2)
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
           className: "flex flex-col gap-1 text-left",
@@ -4414,7 +4376,7 @@ function Ranking(_ref) {
             children: "Nilai Maksimal"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
             className: "text-xl font-bold text-gray-700",
-            children: Number(lodash__WEBPACK_IMPORTED_MODULE_4___default().max(cum_scores)).toFixed(2)
+            children: Number(major_info.cum_scores.max).toFixed(2)
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
           className: "flex flex-col gap-1 text-left",
@@ -4423,7 +4385,7 @@ function Ranking(_ref) {
             children: "Rata-rata"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
             className: "text-xl font-bold text-gray-700",
-            children: Number(lodash__WEBPACK_IMPORTED_MODULE_4___default().mean(cum_scores)).toFixed(2)
+            children: Number(major_info.cum_scores.avg).toFixed(2)
           })]
         })]
       })]
@@ -4441,7 +4403,7 @@ function Ranking(_ref) {
             children: "Nilai Minimal"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
             className: "text-xl font-bold text-gray-700",
-            children: Number(lodash__WEBPACK_IMPORTED_MODULE_4___default().min(skd_scores)).toFixed(0)
+            children: Number(major_info.skd_scores.min).toFixed(0)
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
           className: "flex flex-col gap-1 text-left",
@@ -4450,7 +4412,7 @@ function Ranking(_ref) {
             children: "Nilai Maksimal"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
             className: "text-xl font-bold text-gray-700",
-            children: Number(lodash__WEBPACK_IMPORTED_MODULE_4___default().max(skd_scores)).toFixed(0)
+            children: Number(major_info.skd_scores.max).toFixed(0)
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
           className: "flex flex-col gap-1 text-left",
@@ -4459,7 +4421,7 @@ function Ranking(_ref) {
             children: "Rata-rata"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
             className: "text-xl font-bold text-gray-700",
-            children: Number(lodash__WEBPACK_IMPORTED_MODULE_4___default().mean(skd_scores)).toFixed(0)
+            children: Number(major_info.skd_scores.avg).toFixed(0)
           })]
         })]
       })]
@@ -4477,7 +4439,7 @@ function Ranking(_ref) {
             children: "Nilai Minimal"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
             className: "text-xl font-bold text-gray-700",
-            children: Number(lodash__WEBPACK_IMPORTED_MODULE_4___default().min(final_scores)).toFixed(2)
+            children: Number(major_info.final_scores.min).toFixed(2)
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
           className: "flex flex-col gap-1 text-left",
@@ -4486,7 +4448,7 @@ function Ranking(_ref) {
             children: "Nilai Maksimal"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
             className: "text-xl font-bold text-gray-700",
-            children: Number(lodash__WEBPACK_IMPORTED_MODULE_4___default().max(final_scores)).toFixed(2)
+            children: Number(major_info.final_scores.max).toFixed(2)
           })]
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("div", {
           className: "flex flex-col gap-1 text-left",
@@ -4495,7 +4457,7 @@ function Ranking(_ref) {
             children: "Rata-rata"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("span", {
             className: "text-xl font-bold text-gray-700",
-            children: Number(lodash__WEBPACK_IMPORTED_MODULE_4___default().mean(final_scores)).toFixed(2)
+            children: Number(major_info.final_scores.avg).toFixed(2)
           })]
         })]
       })]
@@ -4534,12 +4496,13 @@ function Ranking(_ref) {
               })]
             })
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("tbody", {
-            children: users_paginate.data.map(function (user) {
+            children: pagination.list.data.map(function (user) {
+              first_item++;
               return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsxs)("tr", {
                 className: (0,clsx__WEBPACK_IMPORTED_MODULE_6__["default"])("rounded-lg", user.id === auth.user.id && "bg-yellow-100"),
                 children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("td", {
                   className: "p-3 text-center font-bold",
-                  children: user_rank(user.id)
+                  children: first_item
                 }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)("td", {
                   className: "p-3",
                   children: user.npm
@@ -4559,7 +4522,7 @@ function Ranking(_ref) {
         })
       })
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_7__.jsx)(_Components_Pagination__WEBPACK_IMPORTED_MODULE_5__["default"], {
-      links: users_paginate.links
+      links: pagination.list.links
     })]
   });
 }

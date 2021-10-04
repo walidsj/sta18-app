@@ -48,7 +48,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::put('/skd/{user_skd}', [UserSkdController::class, 'update'])->name('user_skd.update');
     Route::post('/my-skd/{user_skd}/lock', [UserSkdController::class, 'lock'])->where('user_skd', '[0-9]+')->name('user_skd.lock');
 
-    Route::get('/ranking', [RankingController::class, 'index'])->name('ranking');
+    Route::get('/ranking', [RankingController::class, 'index'])->name('ranking')->middleware(['gpaskd']);
 
     Route::get('/info', function () {
         return Inertia::render('Welcome');

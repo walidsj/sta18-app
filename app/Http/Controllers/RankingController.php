@@ -3,10 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
-use App\Models\Semester;
 use App\Models\User;
 use App\Models\UserGpa;
-use App\Models\UserSkd;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -16,18 +14,8 @@ class RankingController extends Controller
 {
     public function index()
     {
-
-        $locked_user_gpas_count = UserGpa::where('user_id', Auth::user()->id)
-            ->where('user_gpas.locked', true)
-            ->count();
-
         $courses_count = Course::where('major_id', Auth::user()->major_id)
             ->count();
-
-        $user_skd_count = UserSkd::where('user_id', Auth::user()->id)->count();
-
-        if ($locked_user_gpas_count != $courses_count || $user_skd_count < 1) return redirect()->route('user_gpa')->with('error', 'Peringkat bisa diakses jika data nilai lengkap.');
-
 
         /** 
          * Grouping nilai user_gpas per user.
@@ -54,10 +42,65 @@ class RankingController extends Controller
             ->orderBy('cum_score', 'desc')
             ->orderBy('skd_score', 'desc')
             ->orderBy('users.name', 'asc');
+        $users_get = $users->get();
+
+        /**
+         * get personal info
+         */
+        $user_info = $users_get->filter(function ($user) {
+            return $user->id == Auth::user()->id;
+        })->first();
+        $user_rank = $users_get->search(function ($user) {
+            return $user->id === Auth::user()->id;
+        });
+
+        /**
+         * get major info
+         */
+        $major_skds = $users_get->map(function ($item, $key) {
+            return $item->skd_score;
+        });
+
+        $major_cums = $users_get->map(function ($item, $key) {
+            return $item->cum_score;
+        });
+
+        $major_finals = $users_get->map(function ($item, $key) {
+            return $item->final_score;
+        });
+
+        /**
+         * get user pagination
+         */
+        $user_page = $users->paginate(20);
+        $first_item = $user_page->firstItem();
 
         return Inertia::render('Ranking', [
-            'users' => $users->get(),
-            'users_paginate' => $users->paginate(20)
+            'pagination' => [
+                'list' => $user_page,
+                'first_item' => $first_item
+            ],
+            'user_info' => [
+                'data' => $user_info,
+                'rank' => $user_rank + 1
+            ],
+            'major_info' => [
+                'skd_scores' => [
+                    'min' => $major_skds->min(),
+                    'max' => $major_skds->max(),
+                    'avg' => $major_skds->avg()
+                ],
+                'cum_scores' => [
+                    'min' => $major_cums->min(),
+                    'max' => $major_cums->max(),
+                    'avg' => $major_cums->avg()
+                ],
+                'final_scores' => [
+                    'min' => $major_finals->min(),
+                    'max' => $major_finals->max(),
+                    'avg' => $major_finals->avg()
+                ]
+            ]
         ]);
     }
 }
