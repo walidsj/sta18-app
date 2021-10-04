@@ -18,12 +18,12 @@ class CreateUsersTable extends Migration
             $table->string('name');
             $table->string('npm');
             $table->string('email')->unique();
-            $table->foreignId('major_id')->constrained();
-            $table->foreignId('user_bio_id')->constrained();
+            $table->foreignId('major_id')->constrained('majors')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('user_bio_id')->constrained('user_bios')->onDelete('cascade')->onUpdate('cascade');
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->enum('role', ['user', 'verificator', 'admin'])->default('user');
-            $table->foreignId('user_type_id')->constrained();
+            $table->foreignId('user_type_id')->constrained('user_types')->onDelete('cascade')->onUpdate('cascade');
             $table->rememberToken();
             $table->timestamps();
         });

@@ -16,8 +16,8 @@ class CreateCoursesTable extends Migration
     {
         Schema::create('courses', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('major_id')->constrained();
-            $table->foreignId('semester_id')->constrained();
+            $table->foreignId('major_id')->constrained('majors')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('semester_id')->constrained('semesters')->onDelete('cascade')->onUpdate('cascade');
             $table->string('name');
             $table->float('credit')->unsigned();
             $table->timestamps();

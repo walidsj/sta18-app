@@ -16,7 +16,7 @@ class CreateUserSkdsTable extends Migration
     {
         Schema::create('user_skds', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained();
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade')->onUpdate('cascade');
             $table->float('score')->unsigned();
             $table->boolean('locked')->default(false);
             $table->timestamps();

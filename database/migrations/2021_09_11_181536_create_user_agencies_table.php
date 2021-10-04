@@ -16,8 +16,8 @@ class CreateUserAgenciesTable extends Migration
     {
         Schema::create('user_agencies', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained();
-            $table->foreignId('major_agency_id')->constrained();
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('major_agency_id')->constrained('major_agencies')->onDelete('cascade')->onUpdate('cascade');
             $table->enum('option', [1, 2, 3])->default(1);
             $table->timestamps();
         });

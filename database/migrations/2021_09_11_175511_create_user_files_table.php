@@ -16,7 +16,7 @@ class CreateUserFilesTable extends Migration
     {
         Schema::create('user_files', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained();
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade')->onUpdate('cascade');
             $table->string('name');
             $table->string('description');
             $table->string('file');

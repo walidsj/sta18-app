@@ -18,7 +18,7 @@ class CreateUserBiosTable extends Migration
             $table->string('npm');
             $table->string('name');
             $table->string('email')->unique();
-            $table->foreignId('major_id')->constrained();
+            $table->foreignId('major_id')->constrained('majors')->onDelete('cascade')->onUpdate('cascade');
             $table->timestamps();
         });
     }

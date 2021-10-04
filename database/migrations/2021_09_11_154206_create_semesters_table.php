@@ -16,7 +16,7 @@ class CreateSemestersTable extends Migration
     {
         Schema::create('semesters', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('major_id')->constrained();
+            $table->foreignId('major_id')->constrained('majors')->onDelete('cascade')->onUpdate('cascade');
             $table->string('name');
             $table->boolean('showed')->default(true);
             $table->timestamps();

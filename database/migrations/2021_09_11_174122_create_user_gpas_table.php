@@ -16,10 +16,10 @@ class CreateUserGpasTable extends Migration
     {
         Schema::create('user_gpas', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained();
-            $table->foreignId('semester_id')->constrained();
-            $table->foreignId('course_id')->constrained();
-            $table->foreignId('gpa_id')->constrained();
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('semester_id')->constrained('semesters')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('course_id')->constrained('courses')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('gpa_id')->constrained('gpas')->onDelete('cascade')->onUpdate('cascade');
             $table->boolean('locked')->default(false);
             $table->timestamps();
         });

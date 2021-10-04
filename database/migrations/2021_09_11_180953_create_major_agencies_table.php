@@ -16,8 +16,8 @@ class CreateMajorAgenciesTable extends Migration
     {
         Schema::create('major_agencies', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('major_id')->constrained();
-            $table->foreignId('agency_id')->constrained();
+            $table->foreignId('major_id')->constrained('majors')->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('agency_id')->constrained('agencies')->onDelete('cascade')->onUpdate('cascade');
             $table->timestamps();
         });
     }
