@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\User;
+use App\Models\UserBio;
 use App\Models\UserGpa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,7 +21,10 @@ class RankingController extends Controller
         /** 
          * Grouping nilai user_gpas per user.
          */
-        $user_gpas = UserGpa::select(DB::raw('users.id, COUNT(user_gpas.locked) as locked_user_gpas_count, SUM(courses.credit*gpas.score) as acc_score, SUM(courses.credit) as acc_credit'))
+        $user_gpas = UserGpa::select(DB::raw('users.id, 
+        COUNT(user_gpas.locked) as locked_user_gpas_count, 
+        SUM(courses.credit*gpas.score) as acc_score, 
+        SUM(courses.credit) as acc_credit'))
             ->where('user_gpas.locked', true)
             ->where('users.major_id', Auth::user()->major_id)
             ->join('users', 'users.id', '=', 'user_gpas.user_id')
@@ -31,7 +35,11 @@ class RankingController extends Controller
         /**
          * Joining group dari user yg berisi user_gpas ditambah dengan skd.
          */
-        $users = User::select(DB::raw("users.id as id, CONCAT(LEFT(users.npm,LENGTH(users.npm) -4),'XXXX') as npm, ROUND((user_gpas.acc_score / user_gpas.acc_credit), 2) as cum_score, user_skds.score as skd_score, ROUND((ROUND((user_gpas.acc_score / user_gpas.acc_credit), 2) * 60 / 4 + user_skds.score * 40 / 500), 2) as final_score"))
+        $users = User::select(DB::raw("users.id as id,
+        CONCAT(LEFT(users.npm,LENGTH(users.npm) -4),'XXXX') as npm,
+        ROUND((user_gpas.acc_score / user_gpas.acc_credit), 2) as cum_score,
+        user_skds.score as skd_score,
+        ROUND((ROUND((user_gpas.acc_score / user_gpas.acc_credit), 2) * 60 / 4 + user_skds.score * 40 / 500), 2) as final_score"))
             ->joinSub($user_gpas, 'user_gpas', function ($join) {
                 $join->on('users.id', '=', 'user_gpas.id');
             })
@@ -69,6 +77,12 @@ class RankingController extends Controller
             return $item->final_score;
         });
 
+        $major_all_data_count = UserBio::where('major_id', Auth::user()->major_id)->count();
+
+        $major_registered_data_count = User::where('major_id', Auth::user()->major_id)->count();
+
+        $major_locked_data_count = $users_get->count();
+
         /**
          * get user pagination
          */
@@ -85,6 +99,11 @@ class RankingController extends Controller
                 'rank' => $user_rank + 1
             ],
             'major_info' => [
+                'count' => [
+                    'locked' => $major_locked_data_count,
+                    'registered' => $major_registered_data_count,
+                    'all' => $major_all_data_count
+                ],
                 'skd_scores' => [
                     'min' => $major_skds->min(),
                     'max' => $major_skds->max(),

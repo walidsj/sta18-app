@@ -5,9 +5,12 @@ import BackButton from "@/Components/BackButton";
 import _ from "lodash";
 import Pagination from "@/Components/Pagination";
 import clsx from "clsx";
+import { FaCircle } from "react-icons/fa";
 
 export default function Ranking({ auth, pagination, user_info, major_info }) {
     let first_item = Number(pagination.first_item) - 1;
+
+    console.log(major_info);
     return (
         <Authenticated>
             <Head title="Peringkatku" />
@@ -47,7 +50,7 @@ export default function Ranking({ auth, pagination, user_info, major_info }) {
                         {user_info.rank}
                     </p>
                     <p className="text-xs font-medium text-gray-600 dark:text-gray-400">
-                        dari {pagination.list.total}
+                        dari {major_info.count.locked}
                     </p>
                 </div>
             </div>
@@ -80,6 +83,73 @@ export default function Ranking({ auth, pagination, user_info, major_info }) {
                 <span className="text-sm text-gray-700">
                     Data berdasarkan yang diisi mahasiswa.
                 </span>
+            </div>
+
+            <div className="relative">
+                <div className="flex mb-2 items-center justify-between">
+                    <div>
+                        <span className="font-bold">Data Masuk</span>
+                    </div>
+                    <div className="text-right">
+                        <span className="text-xs font-semibold inline-block">
+                            {Number(
+                                (major_info.count.locked /
+                                    major_info.count.all) *
+                                    100
+                            ).toFixed(0)}
+                            %
+                        </span>
+                    </div>
+                </div>
+                <div className="overflow-hidden h-2 mb-2 text-xs flex rounded bg-red-200">
+                    <div
+                        style={{
+                            width: `${Number(
+                                (major_info.count.locked /
+                                    major_info.count.all) *
+                                    100
+                            )}%`,
+                        }}
+                        className="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-red-900"
+                    />
+                    <div
+                        style={{
+                            width: `${Number(
+                                (major_info.count.registered /
+                                    major_info.count.all -
+                                    major_info.count.locked /
+                                        major_info.count.all) *
+                                    100
+                            )}%`,
+                        }}
+                        className="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-red-600"
+                    />
+                </div>
+                <div className="flex gap-2 items-center text-xs text-gray-400">
+                    <span className="flex items-center">
+                        <FaCircle className="text-red-900 mr-1" />
+                        Data Terkunci ({major_info.count.locked} /{" "}
+                        {Number(
+                            (major_info.count.locked / major_info.count.all) *
+                                100
+                        ).toFixed(0)}
+                        %)
+                    </span>
+                    <span className="flex items-center">
+                        <FaCircle className="text-red-600 mr-1" />
+                        Data Terdaftar ({major_info.count.registered} /{" "}
+                        {Number(
+                            (major_info.count.registered /
+                                major_info.count.all) *
+                                100
+                        ).toFixed(0)}
+                        %)
+                    </span>
+                    <span className="flex items-center">
+                        <FaCircle className="text-red-200 mr-1" />
+                        Total Mahasiswa ({major_info.count.all})
+                    </span>
+                </div>
             </div>
 
             <div className="flex flex-col gap-3 p-4 text-gray-800 bg-white rounded-xl shadow-md dark:bg-gray-800">
