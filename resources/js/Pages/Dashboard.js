@@ -6,6 +6,7 @@ import {
     FaDesktop,
     FaFlagCheckered,
     FaGraduationCap,
+    FaLock,
 } from "react-icons/fa";
 import clsx from "clsx";
 import { Line } from "react-chartjs-2";
@@ -197,7 +198,8 @@ export default function Dashboard({ user_gpas, user_skd }) {
             </div>
 
             <div className="grid gap-4 grid-cols-2 xl:grid-cols-3">
-                <div
+                <Link
+                    href={route("user_gpa")}
                     className={clsx(
                         "flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800"
                     )}
@@ -211,7 +213,7 @@ export default function Dashboard({ user_gpas, user_skd }) {
                     >
                         <FaGraduationCap className="h-6 w-6" />
                     </div>
-                    <div className="flex flex-col">
+                    <div className="flex flex-col w-full">
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
                             Nilai IPK
                         </p>
@@ -236,9 +238,19 @@ export default function Dashboard({ user_gpas, user_skd }) {
                                 </p>
                             )}
                     </div>
-                </div>
 
-                <div className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
+                    {locked_user_gpas_count === courses_count &&
+                        locked_user_gpas_count !== 0 && (
+                            <div className="self-end justify-self-end text-xs text-gray-400 dark:text-gray-700 text-right">
+                                <FaLock />
+                            </div>
+                        )}
+                </Link>
+
+                <Link
+                    href={route("user_gpa")}
+                    className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800"
+                >
                     <div
                         className={clsx(
                             "flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 rounded-full dark:text-red-100 dark:bg-red-500",
@@ -249,7 +261,7 @@ export default function Dashboard({ user_gpas, user_skd }) {
                     >
                         <FaDesktop className="h-6 w-6" />
                     </div>
-                    <div className="flex flex-col">
+                    <div className="flex flex-col w-full">
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
                             Nilai SKD
                         </p>
@@ -272,9 +284,18 @@ export default function Dashboard({ user_gpas, user_skd }) {
                             </p>
                         )}
                     </div>
-                </div>
 
-                <div className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
+                    {user_skd && user_skd.locked !== 0 && (
+                        <div className="self-end justify-self-end text-xs text-gray-400 dark:text-gray-700 text-right">
+                            <FaLock />
+                        </div>
+                    )}
+                </Link>
+
+                <Link
+                    href={route("user_gpa")}
+                    className="flex flex-col gap-3 md:flex-row md:items-center text-center md:text-left p-4 bg-white rounded-xl shadow-md dark:bg-gray-800"
+                >
                     <div
                         className={clsx(
                             "flex p-3 w-12 h-12 justify-center items-center mx-auto md:mx-0 rounded-full dark:text-red-100 dark:bg-red-500",
@@ -287,7 +308,7 @@ export default function Dashboard({ user_gpas, user_skd }) {
                     >
                         <FaFlagCheckered className="h-6 w-6" />
                     </div>
-                    <div className="flex flex-col">
+                    <div className="flex flex-col w-full">
                         <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
                             Nilai Akhir
                         </p>
@@ -310,7 +331,15 @@ export default function Dashboard({ user_gpas, user_skd }) {
                             </p>
                         )}
                     </div>
-                </div>
+
+                    {locked_user_gpas_count === courses_count &&
+                        user_skd &&
+                        user_skd.locked !== 0 && (
+                            <div className="self-end justify-self-end text-xs text-gray-400 dark:text-gray-700 text-right">
+                                <FaLock />
+                            </div>
+                        )}
+                </Link>
             </div>
 
             <div className="mt-2">

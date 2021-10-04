@@ -39,7 +39,7 @@ class UserSkdController extends Controller
             UserSkd::create($data);
         }
 
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Data berhasil disimpan.');
     }
 
     public function update(Request $request, UserSkd $user_skd)
@@ -50,7 +50,7 @@ class UserSkdController extends Controller
 
         $user_skd->update($data);
 
-        return redirect()->route('user_skd');
+        return redirect()->route('user_skd')->with('success', 'Data berhasil diubah.');
     }
 
     public function lock($user_skd)
@@ -59,6 +59,6 @@ class UserSkdController extends Controller
             ->where('id', $user_skd)
             ->update(['locked' => true]);
 
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Data nilai SKD berhasil dikunci.');
     }
 }

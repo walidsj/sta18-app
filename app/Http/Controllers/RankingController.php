@@ -16,10 +16,23 @@ class RankingController extends Controller
 {
     public function index()
     {
+
+        $locked_user_gpas_count = UserGpa::where('user_id', Auth::user()->id)
+            ->where('user_gpas.locked', true)
+            ->count();
+
+        $courses_count = Course::where('major_id', Auth::user()->major_id)
+            ->count();
+
+        $user_skd_count = UserSkd::where('user_id', Auth::user()->id)->count();
+
+        if ($locked_user_gpas_count != $courses_count || $user_skd_count < 1) return redirect()->route('user_gpa')->with('error', 'Peringkat bisa diakses jika data nilai lengkap.');
+
+
         /** 
          * Grouping nilai user_gpas per user.
          */
-        $user_gpas = UserGpa::select(DB::raw('users.id, SUM(courses.credit*gpas.score) as acc_score, SUM(courses.credit) as acc_credit'))
+        $user_gpas = UserGpa::select(DB::raw('users.id, COUNT(user_gpas.locked) as locked_user_gpas_count, SUM(courses.credit*gpas.score) as acc_score, SUM(courses.credit) as acc_credit'))
             ->where('user_gpas.locked', true)
             ->where('users.major_id', Auth::user()->major_id)
             ->join('users', 'users.id', '=', 'user_gpas.user_id')
@@ -36,23 +49,11 @@ class RankingController extends Controller
             })
             ->join('user_skds', 'user_skds.user_id', '=', 'users.id')
             ->where('user_skds.locked', true)
+            ->where('user_gpas.locked_user_gpas_count', $courses_count)
             ->orderBy('final_score', 'desc')
             ->orderBy('cum_score', 'desc')
             ->orderBy('skd_score', 'desc')
             ->orderBy('users.name', 'asc');
-
-
-        $locked_user_gpas_count = UserGpa::where('user_id', Auth::user()->id)
-            ->where('user_gpas.locked', true)
-            ->count();
-
-        $courses_count = Course::where('major_id', Auth::user()->major_id)
-            ->count();
-
-        $user_skd_count = UserSkd::where('user_id', Auth::user()->id)->count();
-
-        if ($locked_user_gpas_count != $courses_count || $user_skd_count < 1) return redirect()->route('dashboard')->with('error', 'Peringkat bisa diakses jika data nilai lengkap.');
-
 
         return Inertia::render('Ranking', [
             'users' => $users->get(),

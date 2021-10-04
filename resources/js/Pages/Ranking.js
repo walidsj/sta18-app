@@ -49,14 +49,6 @@ export default function Ranking({ auth, users, users_paginate }) {
         );
     };
 
-    useEffect(() => {
-        const redirectIfTherIsNoUser = () => {
-            if (!user_data) return window.location.replace(route("user_gpa"));
-        };
-
-        redirectIfTherIsNoUser();
-    }, []);
-
     return (
         <Authenticated>
             <Head title="Peringkatku" />

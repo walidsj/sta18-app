@@ -89,7 +89,7 @@ class UserGpaController extends Controller
             }
         }
 
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Data berhasil disimpan.');
     }
 
     public function update(Request $request, UserGpa $user_gpa)
@@ -100,7 +100,7 @@ class UserGpaController extends Controller
 
         $user_gpa->update($data);
 
-        return redirect()->route('user_gpa.show', ['semester' => $user_gpa->semester_id]);
+        return redirect()->route('user_gpa.show', ['semester' => $user_gpa->semester_id])->with('success', 'Data berhasil diubah.');
     }
 
     public function lock($semester)
@@ -109,6 +109,6 @@ class UserGpaController extends Controller
             ->where('semester_id', $semester)
             ->update(['locked' => true]);
 
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Data semester ini berhasil dikunci.');
     }
 }

@@ -5,7 +5,7 @@
 /* Font sans: Fontastique */
 @font-face {
   font-family: Fontastique;
-  src: url(../fonts/fontastique.ttf);
+  src: url('/fonts/fontastique.ttf');
 }
 
 /* Custom CSS */
