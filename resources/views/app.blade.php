@@ -23,6 +23,10 @@
 </head>
 
 <body class="font-sans antialiased">
+    <noscript>
+        You need to enable JavaScript to run this app.
+    </noscript>
+
     @inertia
 
     @env ('local')

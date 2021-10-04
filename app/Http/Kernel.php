@@ -70,5 +70,6 @@ class Kernel extends HttpKernel
          */
         'role' => \App\Http\Middleware\CheckRole::class,
         'gpaskd' => \App\Http\Middleware\GpaSkdMiddleware::class,
+        'comingsoon' => \App\Http\Middleware\ComingSoonMiddleware::class,
     ];
 }
