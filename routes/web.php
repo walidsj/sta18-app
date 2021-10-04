@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\InformationController;
 use App\Http\Controllers\RankingController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserGpaController;
@@ -50,9 +51,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/ranking', [RankingController::class, 'index'])->name('ranking')->middleware(['gpaskd']);
 
-    Route::get('/info', function () {
-        return Inertia::render('Welcome');
-    })->name('info');
+    Route::get('/info', [InformationController::class, 'index'])->name('info');
 
     Route::get('/simulation', function () {
         return Inertia::render('Welcome');
