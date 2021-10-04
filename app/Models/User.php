@@ -26,7 +26,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'npm',
         'user_bio_id',
         'major_id',
-        'user_type_id'
+        'user_type_id',
+        'email_verified_at'
     ];
 
     /**

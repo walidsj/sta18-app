@@ -1,9 +1,33 @@
-import React from "react";
+import React, { useEffect } from "react";
 import ApplicationLogo from "@/Components/ApplicationLogo";
-import { Link } from "@inertiajs/inertia-react";
+import { Link, usePage } from "@inertiajs/inertia-react";
 import { FaTelegram, FaInstagram } from "react-icons/fa";
+import swal from "sweetalert";
 
 export default function Guest({ children }) {
+    const { flash } = usePage().props;
+
+    useEffect(() => {
+        const { success, error } = flash;
+
+        if (success) {
+            swal({
+                title: "Berhasil",
+                text: success,
+                icon: "success",
+                dangerMode: true,
+            });
+        }
+        if (error) {
+            swal({
+                title: "Gagal",
+                text: error,
+                icon: "error",
+                dangerMode: true,
+            });
+        }
+    }, [flash]);
+
     return (
         <div
             className="min-h-screen bg-red-900 flex flex-col sm:justify-center items-center py-6"

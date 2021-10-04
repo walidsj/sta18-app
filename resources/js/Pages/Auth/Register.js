@@ -3,13 +3,13 @@ import Button from "@/Components/Button";
 import Guest from "@/Layouts/Guest";
 import Input from "@/Components/Input";
 import Label from "@/Components/Label";
-import { Head, Link, useForm } from "@inertiajs/inertia-react";
+import { Head, Link, useForm, usePage } from "@inertiajs/inertia-react";
 import Select from "@/Components/Select";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 
-export default function Register({ user_types }) {
+export default function Register({ user_types, user_bios }) {
     const { data, setData, post, processing, errors, reset } = useForm({
-        email: "",
+        token: user_bios.token || "",
         password: "",
         password_confirmation: "",
         user_type_id: "",
@@ -36,7 +36,7 @@ export default function Register({ user_types }) {
     const submit = (e) => {
         e.preventDefault();
 
-        post(route("register"));
+        post(route("register.identity.store"));
     };
 
     const utype_options = user_types.map(({ id, name }) => {
@@ -49,55 +49,35 @@ export default function Register({ user_types }) {
 
             <div className="mb-3">
                 <h1 className="text-2xl font-bold">Daftar Akun</h1>
-                <h2>
-                    Dapatkan banyak manfaat dengan mendaftar akun STA '18,
-                    Garuda-Garudi.
-                </h2>
+                <h2>Lanjutkan proses pendaftaran kamu, ya!</h2>
             </div>
 
             <hr className="border-gray-200 mb-5" />
 
-            <div className="px-6 py-3 bg-yellow-200 text-xs rounded-lg border border-yellow-400">
-                <ol className="list-decimal">
-                    <li className="list-item">
-                        Registrasi akun STA '18 <strong>terintegrasi</strong>{" "}
-                        dengan database mahasiswa PKN STAN lulusan tahun 2021
-                        berdasarkan alamat{" "}
-                        <strong>email domain @pknstan.ac.id</strong>.
-                    </li>
-                    <li className="list-item">
-                        Pendaftaran hanya bisa dilakukan{" "}
-                        <strong>satu kali</strong>, jadi pastikan alamat email
-                        yang kamu masukkan <strong>benar</strong>.
-                    </li>
-                    <li className="list-item">
-                        Link <strong>verifikasi email</strong> akan dikirim oleh
-                        sistem.
-                    </li>
-                </ol>
+            <div className="p-3 bg-yellow-200 text-xs rounded-lg border border-yellow-400">
+                Laporkan kepada kami jika terdapat ketidaksesuaian biodata.
             </div>
 
             <form onSubmit={submit}>
                 <div className="mt-4">
-                    <Label forInput="email">
-                        Alamat Email{" "}
-                        <span className="text-red-700">
-                            Domain @pknstan.ac.id
-                        </span>
-                    </Label>
-
-                    <Input
-                        id="email"
-                        type="email"
-                        name="email"
-                        value={data.email}
-                        className="mt-1 block w-full"
-                        autoComplete="email"
-                        isError={errors?.email}
-                        handleChange={onHandleChange}
-                        required
-                        placeholder="Alamat Email"
-                    />
+                    <div className="flex flex-row gap-3 items-center">
+                        <img
+                            src={`https://ui-avatars.com/api/?name=${user_bios.name}&color=7F9CF5&background=EBF4FF`}
+                            alt={user_bios.name}
+                            className="object-cover w-16 h-16 rounded-full"
+                        />
+                        <div className="flex flex-col">
+                            <p className="font-bold dark:text-gray-400">
+                                {user_bios.name}
+                            </p>
+                            <p className="text-sm text-gray-700 dark:text-gray-200">
+                                {user_bios.email}
+                            </p>
+                            <p className="text-xs text-gray-600 dark:text-gray-400">
+                                {user_bios.major_name} - {user_bios.npm}
+                            </p>
+                        </div>
+                    </div>
                 </div>
 
                 <div className="mt-4">
@@ -170,13 +150,9 @@ export default function Register({ user_types }) {
                 </div>
 
                 <div className="flex items-center justify-between mt-5">
-                    <Link
-                        href={route("login")}
-                        className=" text-sm text-red-800 hover:text-red-900"
-                    >
-                        Aku ingin login.
-                    </Link>
-                    <Button processing={processing}>Daftar</Button>
+                    <Button processing={processing}>
+                        Selesaikan Pendaftaran
+                    </Button>
                 </div>
             </form>
         </Guest>
