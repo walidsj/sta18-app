@@ -34,7 +34,7 @@ Route::middleware(['comingsoon'])->group(
 
             Route::get('/profile', [UserController::class, 'index'])->name('profile');
 
-            Route::get('/my-gpa', [UserGpaController::class, 'index'])->name('user_gpa');
+            Route::get('/my-scores', [UserGpaController::class, 'index'])->name('user_gpa');
 
             Route::get('/my-gpa/{semester}', [UserGpaController::class, 'show'])->where('semester', '[0-9]+')->name('user_gpa.show');
             Route::post('/my-gpa', [UserGpaController::class, 'store'])->name('user_gpa.store');
