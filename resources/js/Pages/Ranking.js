@@ -10,7 +10,6 @@ import { FaCircle } from "react-icons/fa";
 export default function Ranking({ auth, pagination, user_info, major_info }) {
     let first_item = Number(pagination.first_item) - 1;
 
-    console.log(major_info);
     return (
         <Authenticated>
             <Head title="Peringkatku" />
