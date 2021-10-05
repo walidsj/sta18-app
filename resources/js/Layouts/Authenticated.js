@@ -56,11 +56,13 @@ export default function Authenticated({ children }) {
                 }}
             >
                 <div className="flex gap-3 flex-col max-w-5xl pt-6 pb-24 md:pt-6 md:pb-6 px-5 mx-auto">
-                    <span className="text-sm">
+                    <p className="text-sm">
                         Website ini dikelola oleh Tim Informasi STA '18, hak
                         cipta beberapa komponen website dimiliki oleh{" "}
                         <a className="font-bold">kontributor</a>.
-                    </span>
+                        <br />
+                        Dibuat menggunakan Reactjs-Preact dan Laravel.
+                    </p>
                     <div className="flex flex-col sm:flex-row gap-2 text-sm font-bold items-center w-full overflow-hidden">
                         <a
                             className="flex items-center flex-shrink-0"

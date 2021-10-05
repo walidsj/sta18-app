@@ -32,7 +32,7 @@ class EmailRegistration extends Mailable
     {
         $address = env('MAIL_FROM_ADDRESS');
         $name = env('MAIL_FROM_NAME');
-        $subject = "Pendaftaran Akun STA'18";
+        $subject = "Pendaftaran Akun STA '18";
         return $this->to($this->user)->subject($subject)->from($address, $name)->markdown('emails.registration', ['url' => $this->registrationUrl, 'user' => $this->user]);
     }
 }
