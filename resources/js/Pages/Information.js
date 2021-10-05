@@ -14,7 +14,7 @@ export default function Information({ informations }) {
             <BackButton title="Informasi" />
 
             {informations.map(({ title, label, text, created_at }) => (
-                <div className="bg-white shadow-md rounded-xl p-4">
+                <div className="bg-white shadow-md rounded-xl p-6">
                     <h3 className="font-bold text-xl">{title}</h3>
                     <div className="flex flex-row mb-4 text-gray-700 items-center text-sm">
                         <FaClock className="mr-2" />
