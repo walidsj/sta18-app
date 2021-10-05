@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "@inertiajs/inertia-react";
 import { FaInstagram, FaTelegram } from "react-icons/fa";
 import ApplicationLogo from "@/Components/ApplicationLogo";
+import { Inertia } from "@inertiajs/inertia";
 
 export default function ComingSoon({ due_date }) {
     const calculateTimeLeft = () => {
@@ -60,6 +61,10 @@ export default function ComingSoon({ due_date }) {
             </span>
         );
     });
+
+    useEffect(() => {
+        if (!timerComponents.length) return Inertia.visit(route("login"));
+    }, [timerComponents]);
 
     return (
         <div
