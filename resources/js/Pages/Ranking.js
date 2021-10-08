@@ -1,14 +1,15 @@
 import React from "react";
 import Authenticated from "@/Layouts/Authenticated";
-import { Head } from "@inertiajs/inertia-react";
+import { Head, Link } from "@inertiajs/inertia-react";
 import BackButton from "@/Components/BackButton";
 import _ from "lodash";
 import Pagination from "@/Components/Pagination";
 import clsx from "clsx";
 import { FaCircle } from "react-icons/fa";
+import Button from "@/Components/Button";
 
 export default function Ranking({ auth, pagination, user_info, major_info }) {
-    let first_item = Number(pagination.first_item) - 1;
+    let first_item = Number(pagination.first_item);
 
     return (
         <Authenticated>
@@ -223,13 +224,18 @@ export default function Ranking({ auth, pagination, user_info, major_info }) {
                 </div>
             </div>
 
-            <div>
-                <h2 className="text-xl font-bold text-gray-700 dark:text-gray-200">
-                    Daftar Peringkat
-                </h2>
-                <span className="text-sm text-gray-700">
-                    Data pemeringkatan teman-teman kamu.
-                </span>
+            <div className="flex flex-row justify-between items-center">
+                <div>
+                    <h2 className="text-xl font-bold text-gray-700 dark:text-gray-200">
+                        Daftar Peringkat
+                    </h2>
+                    <span className="text-sm text-gray-700">
+                        Data pemeringkatan teman-teman kamu.
+                    </span>
+                </div>
+                <Link href={route("ranking.show")}>
+                    <Button className="mx-auto mt-4">Lihat Semua</Button>
+                </Link>
             </div>
 
             <div className="p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
@@ -246,7 +252,6 @@ export default function Ranking({ auth, pagination, user_info, major_info }) {
                         </thead>
                         <tbody>
                             {pagination.list.data.map((user) => {
-                                first_item++;
                                 return (
                                     <tr
                                         key={user.id}
@@ -257,7 +262,7 @@ export default function Ranking({ auth, pagination, user_info, major_info }) {
                                         )}
                                     >
                                         <td className="p-3 text-center font-bold">
-                                            {first_item}
+                                            {first_item++}
                                         </td>
                                         <td className="p-3">{user.npm}</td>
                                         <td className="p-3">

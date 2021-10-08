@@ -68,6 +68,10 @@ export default function Guest({ children }) {
                     <FaTelegram className="mr-1" /> Portal Informasi STA 2018
                 </a>
             </div>
+
+            <div className="text-xs text-center text-white">
+                Versi 1.008 rev 1
+            </div>
         </div>
     );
 }

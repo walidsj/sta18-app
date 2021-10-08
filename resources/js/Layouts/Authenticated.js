@@ -55,7 +55,7 @@ export default function Authenticated({ children }) {
                     backgroundSize: "cover",
                 }}
             >
-                <div className="flex gap-3 flex-col max-w-5xl pt-6 pb-24 md:pt-6 md:pb-6 px-5 mx-auto">
+                <div className="flex gap-3 flex-col max-w-5xl py-6 px-5 mx-auto">
                     <p className="text-sm">
                         Website ini dikelola oleh Tim Informasi STA '18, hak
                         cipta beberapa komponen website dimiliki oleh{" "}
@@ -80,6 +80,9 @@ export default function Authenticated({ children }) {
                             2018
                         </a>
                     </div>
+                </div>
+                <div className="text-xs text-center text-white pb-24 md:pb-6">
+                    Versi 1.008 rev 1
                 </div>
             </footer>
         </div>

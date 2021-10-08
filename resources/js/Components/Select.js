@@ -38,7 +38,7 @@ export default function Select({
                 required={required}
                 onChange={(e) => handleChange(e)}
             >
-                <option>{placeholder}</option>
+                {placeholder && <option>{placeholder}</option>}
                 {options.map(({ value, label }) => (
                     <option key={value} value={value}>
                         {label}

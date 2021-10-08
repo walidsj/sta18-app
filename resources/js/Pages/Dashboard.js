@@ -99,7 +99,9 @@ export default function Dashboard({ user_gpas, user_skd }) {
                     .reduce((a, b) => a + b, 0);
             })
             .map(function (n, i) {
-                return Number(n / credit_user_sum[i]).toFixed(2);
+                return Number(n / credit_user_sum[i])
+                    .toString()
+                    .substring(0, 4);
             });
 
         return score_user_sum;
@@ -138,7 +140,9 @@ export default function Dashboard({ user_gpas, user_skd }) {
             })
             .reduce((a, b) => a + b, 0);
 
-        return Number(score_user_sum / credit_user_sum).toFixed(2);
+        return Number(score_user_sum / credit_user_sum)
+            .toString()
+            .substring(0, 4);
     };
 
     /**
@@ -359,12 +363,12 @@ export default function Dashboard({ user_gpas, user_skd }) {
                         </p>
                     )}
 
-                    {user_gpas_count > 0 &&
-                        locked_user_gpas_count !== courses_count && (
-                            <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
-                                Data Belum Lengkap
-                            </p>
-                        )}
+                    {(locked_user_gpas_count !== courses_count ||
+                        !user_skd) && (
+                        <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
+                            Data Belum Lengkap
+                        </p>
+                    )}
 
                     {locked_user_gpas_count === courses_count &&
                         user_skd &&

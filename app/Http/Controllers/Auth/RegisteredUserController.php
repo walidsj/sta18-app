@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Mail\EmailRegistration;
-use App\Models\Major;
 use App\Models\User;
 use App\Models\UserBio;
 use App\Models\UserType;
@@ -50,17 +49,6 @@ class RegisteredUserController extends Controller
 
         $existed_token = DB::table('register_queues')->where('email', $request->email);
 
-        if ($existed_token->first()) {
-            $existed_token->update(['token' => $token]);
-        } else {
-            DB::table('register_queues')->insert([
-                'email' => $request->email,
-                'token' => $token,
-                'created_at' => Carbon::now()
-            ]);
-        }
-
-
         $registrationUrl = URL::temporarySignedRoute(
             'register.identity',
             Carbon::now()->addDays(1),
@@ -68,6 +56,16 @@ class RegisteredUserController extends Controller
         );
 
         Mail::to($request->email)->send(new EmailRegistration($registrationUrl, $user));
+
+        if ($existed_token->first()) {
+            return redirect()->back()->with('success', 'Kami sudah mengirim email link pendaftaran, silakan cek kotak masuk atau folder spam.');
+        } else {
+            DB::table('register_queues')->insert([
+                'email' => $request->email,
+                'token' => $token,
+                'created_at' => Carbon::now()
+            ]);
+        }
 
         return redirect()->route('login')->with('success', 'Link pendaftaran berhasil dikirim ke alamat email kamu. Silakan cek kotak masuk atau folder spam.');
     }

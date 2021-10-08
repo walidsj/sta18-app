@@ -49,6 +49,7 @@ Route::middleware(['comingsoon'])->group(
             Route::post('/my-skd/{user_skd}/lock', [UserSkdController::class, 'lock'])->where('user_skd', '[0-9]+')->name('user_skd.lock');
 
             Route::get('/ranking', [RankingController::class, 'index'])->name('ranking')->middleware(['gpaskd']);
+            Route::get('/full-ranking', [RankingController::class, 'show'])->name('ranking.show')->middleware(['gpaskd']);
 
             Route::get('/info', [InformationController::class, 'index'])->name('info');
 
