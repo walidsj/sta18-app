@@ -2567,7 +2567,7 @@ function Navbar() {
       className: "max-w-5xl px-5 mx-auto flex flex-row justify-between items-center",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_1__.Link, {
         href: route("dashboard"),
-        className: "flex items-center gap-2",
+        className: "flex items-center",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_ApplicationLogo__WEBPACK_IMPORTED_MODULE_2__["default"], {
           className: "fill-current text-white w-10 h-10 rounded-full"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
@@ -2580,8 +2580,14 @@ function Navbar() {
           })]
         })]
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-        className: "flex gap-4 items-center",
+        className: "flex gap-3 items-center",
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_1__.Link, {
+          href: route("message"),
+          className: "flex justify-center items-center w-8 h-8 rounded-full",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_4__.FaEnvelope, {
+            className: "text-xl"
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_1__.Link, {
           href: route("profile"),
           children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("img", {
             src: "https://ui-avatars.com/api/?name=".concat(auth.user.name, "&color=7F9CF5&background=EBF4FF"),
@@ -2763,6 +2769,73 @@ function Sidebar(_ref) {
       className: "py-2 text-gray-700 dark:text-gray-400",
       children: children
     })
+  });
+}
+
+/***/ }),
+
+/***/ "./resources/js/Components/Textarea.js":
+/*!*********************************************!*\
+  !*** ./resources/js/Components/Textarea.js ***!
+  \*********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Textarea)
+/* harmony export */ });
+/* harmony import */ var clsx__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! clsx */ "./node_modules/clsx/dist/clsx.m.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react */ "./node_modules/preact/compat/dist/compat.module.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/preact/compat/jsx-runtime.mjs");
+
+
+
+
+function Textarea(_ref) {
+  var _ref$type = _ref.type,
+      type = _ref$type === void 0 ? "text" : _ref$type,
+      _ref$rows = _ref.rows,
+      rows = _ref$rows === void 0 ? 2 : _ref$rows,
+      name = _ref.name,
+      value = _ref.value,
+      className = _ref.className,
+      autoComplete = _ref.autoComplete,
+      required = _ref.required,
+      isFocused = _ref.isFocused,
+      handleChange = _ref.handleChange,
+      placeholder = _ref.placeholder,
+      id = _ref.id,
+      isError = _ref.isError,
+      disabled = _ref.disabled,
+      children = _ref.children;
+  var textarea = (0,react__WEBPACK_IMPORTED_MODULE_1__.useRef)();
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(function () {
+    if (isFocused) {
+      textarea.current.focus();
+    }
+  }, []);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+    className: "flex flex-col items-start relative",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("textarea", {
+      id: id,
+      rows: rows,
+      type: type,
+      name: name,
+      value: value,
+      className: (0,clsx__WEBPACK_IMPORTED_MODULE_0__["default"])("border-gray-200 focus:border-red-300 focus:ring focus:ring-red-200 focus:ring-opacity-50 rounded-xl shadow-lg ", className, isError && "border-red-700"),
+      ref: textarea,
+      autoComplete: autoComplete,
+      required: required,
+      onChange: function onChange(e) {
+        return handleChange(e);
+      },
+      placeholder: placeholder,
+      disabled: disabled
+    }), children, isError && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+      className: "text-xs text-red-700 mt-2",
+      children: isError
+    })]
   });
 }
 
@@ -4152,7 +4225,7 @@ function Dashboard(_ref) {
         return a + b;
       }, 0);
     }).map(function (n, i) {
-      return Number(n / credit_user_sum[i]).toString().substring(0, 4);
+      return Number(n / credit_user_sum[i] + 0.000001).toString().substring(0, 4);
     });
     return score_user_sum;
   };
@@ -4191,7 +4264,7 @@ function Dashboard(_ref) {
     }).reduce(function (a, b) {
       return a + b;
     }, 0);
-    return Number(score_user_sum / credit_user_sum).toString().substring(0, 4);
+    return Number(score_user_sum / credit_user_sum + 0.000001).toString().substring(0, 4);
   };
   /**
    * instansiasi chart js
@@ -4565,7 +4638,6 @@ function FullRanking(_ref) {
     });
   }
 
-  console.log(ranking);
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)(_Layouts_Authenticated__WEBPACK_IMPORTED_MODULE_1__["default"], {
     children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_2__.Head, {
       title: "Semua Peringkat"
@@ -4621,7 +4693,7 @@ function FullRanking(_ref) {
         })]
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
-      className: "flex flex-row justify-between items-center",
+      className: "flex flex-row gap-2 justify-between items-center",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_Components_Label__WEBPACK_IMPORTED_MODULE_7__["default"], {
           forInput: "order_by",
@@ -4802,6 +4874,252 @@ function Information(_ref) {
           children: (0,html_react_parser__WEBPACK_IMPORTED_MODULE_4__["default"])(text)
         })]
       });
+    })]
+  });
+}
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Message.js":
+/*!***************************************!*\
+  !*** ./resources/js/Pages/Message.js ***!
+  \***************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Message)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/preact/compat/dist/compat.module.js");
+/* harmony import */ var _Layouts_Authenticated__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/Layouts/Authenticated */ "./resources/js/Layouts/Authenticated.js");
+/* harmony import */ var _inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @inertiajs/inertia-react */ "./node_modules/@inertiajs/inertia-react/dist/index.js");
+/* harmony import */ var _Components_BackButton__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/Components/BackButton */ "./resources/js/Components/BackButton.js");
+/* harmony import */ var _Components_Textarea__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @/Components/Textarea */ "./resources/js/Components/Textarea.js");
+/* harmony import */ var _Components_Label__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @/Components/Label */ "./resources/js/Components/Label.js");
+/* harmony import */ var _Components_Select__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @/Components/Select */ "./resources/js/Components/Select.js");
+/* harmony import */ var _Components_Input__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @/Components/Input */ "./resources/js/Components/Input.js");
+/* harmony import */ var _Components_Button__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @/Components/Button */ "./resources/js/Components/Button.js");
+/* harmony import */ var react_icons_fa__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react-icons/fa */ "./node_modules/react-icons/fa/index.esm.js");
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! dayjs */ "./node_modules/dayjs/dayjs.min.js");
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_9___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_9__);
+/* harmony import */ var clsx__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! clsx */ "./node_modules/clsx/dist/clsx.m.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/preact/compat/jsx-runtime.mjs");
+function _slicedToArray(arr, i) { return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest(); }
+
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
+
+function _iterableToArrayLimit(arr, i) { var _i = arr == null ? null : typeof Symbol !== "undefined" && arr[Symbol.iterator] || arr["@@iterator"]; if (_i == null) return; var _arr = []; var _n = true; var _d = false; var _s, _e; try { for (_i = _i.call(arr); !(_n = (_s = _i.next()).done); _n = true) { _arr.push(_s.value); if (i && _arr.length === i) break; } } catch (err) { _d = true; _e = err; } finally { try { if (!_n && _i["return"] != null) _i["return"](); } finally { if (_d) throw _e; } } return _arr; }
+
+function _arrayWithHoles(arr) { if (Array.isArray(arr)) return arr; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function Message(_ref) {
+  var message_labels = _ref.message_labels,
+      auth = _ref.auth,
+      messages = _ref.messages;
+
+  var _useForm = (0,_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_2__.useForm)({
+    user_id: auth.user.id,
+    title: "",
+    text: "",
+    message_label_id: ""
+  }),
+      data = _useForm.data,
+      setData = _useForm.setData,
+      post = _useForm.post,
+      processing = _useForm.processing,
+      errors = _useForm.errors,
+      reset = _useForm.reset;
+
+  var onHandleChange = function onHandleChange(event) {
+    setData(event.target.name, event.target.type === "checkbox" ? event.target.checked : event.target.value);
+  };
+
+  var submit = function submit(e) {
+    e.preventDefault();
+    post(route("message.store"));
+    setPageOpen(1);
+  };
+
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    return function () {
+      reset("title", "text", "message_label_id");
+    };
+  }, []);
+  var label_options = message_labels.map(function (_ref2) {
+    var id = _ref2.id,
+        name = _ref2.name;
+    return {
+      value: id,
+      label: name
+    };
+  });
+
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
+      _useState2 = _slicedToArray(_useState, 2),
+      pageOpen = _useState2[0],
+      setPageOpen = _useState2[1];
+
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(_Layouts_Authenticated__WEBPACK_IMPORTED_MODULE_1__["default"], {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_2__.Head, {
+      title: "Kontak Kami"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Components_BackButton__WEBPACK_IMPORTED_MODULE_3__["default"], {
+      title: "Kontak Kami"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("ul", {
+      className: "flex items-center gap-1",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("li", {
+        className: (0,clsx__WEBPACK_IMPORTED_MODULE_10__["default"])("cursor-pointer py-2 px-4 border-b-4", pageOpen === 1 ? "text-red-800 border-red-800" : "border-gray-500"),
+        onClick: function onClick() {
+          return setPageOpen(1);
+        },
+        children: "Kotak Pesan"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("li", {
+        className: (0,clsx__WEBPACK_IMPORTED_MODULE_10__["default"])("cursor-pointer py-2 px-4 border-b-4", pageOpen === 2 ? "text-red-800 border-red-800" : "border-gray-500"),
+        onClick: function onClick() {
+          return setPageOpen(2);
+        },
+        children: "Tulis Pesan"
+      })]
+    }), pageOpen === 1 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("div", {
+      className: "flex gap-5 flex-col",
+      children: messages.map(function (_ref3) {
+        var title = _ref3.title,
+            text = _ref3.text,
+            name = _ref3.name,
+            created_at = _ref3.created_at,
+            response = _ref3.response;
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
+          className: "bg-white shadow-md rounded-xl p-3",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("h5", {
+            className: "font-bold",
+            children: title
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
+            className: "flex flex-row mb-4 text-gray-700 items-center text-sm",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_12__.FaClock, {
+              className: "mr-2"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("span", {
+              className: "mr-4",
+              children: dayjs__WEBPACK_IMPORTED_MODULE_9___default()(created_at).format("DD/MM/YYYY")
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_12__.FaFolderOpen, {
+              className: "mr-2"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("span", {
+              className: "mr-4",
+              children: name
+            }), !response ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_12__.FaEnvelope, {
+                className: "mr-2"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("span", {
+                className: "mr-4",
+                children: "Belum Dijawab"
+              })]
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.Fragment, {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_12__.FaEnvelopeOpen, {
+                className: "mr-2"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("span", {
+                className: "mr-4",
+                children: "Sudah Dijawab"
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("p", {
+            className: "text-sm",
+            children: text
+          }), response && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
+            className: "p-3 mt-2 bg-green-200 text-xs rounded-lg border border-green-400",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("strong", {
+              children: "Jawaban:"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("br", {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("p", {
+              children: response
+            })]
+          })]
+        });
+      })
+    }), pageOpen === 2 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("div", {
+      className: "flex gap-5 flex-col",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("form", {
+        onSubmit: submit,
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Components_Label__WEBPACK_IMPORTED_MODULE_5__["default"], {
+            forInput: "label",
+            value: "Jenis Permasalahan"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Components_Select__WEBPACK_IMPORTED_MODULE_6__["default"], {
+            id: "label",
+            name: "message_label_id",
+            value: data.message_label_id,
+            className: "mt-1 block w-full",
+            autoComplete: "label",
+            handleChange: onHandleChange,
+            required: true,
+            isError: errors === null || errors === void 0 ? void 0 : errors.message_label_id,
+            placeholder: "Pilih Jenis...",
+            options: label_options
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
+          className: "mt-4",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Components_Label__WEBPACK_IMPORTED_MODULE_5__["default"], {
+            forInput: "title",
+            children: "Judul Singkat"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Components_Input__WEBPACK_IMPORTED_MODULE_7__["default"], {
+            id: "title",
+            type: "text",
+            name: "title",
+            value: data.title,
+            className: "mt-1 block w-full",
+            autoComplete: "title",
+            isFocused: true,
+            isError: errors === null || errors === void 0 ? void 0 : errors.title,
+            handleChange: onHandleChange,
+            placeholder: "Judul Singkat",
+            required: true
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
+          className: "mt-4",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Components_Label__WEBPACK_IMPORTED_MODULE_5__["default"], {
+            forInput: "message",
+            children: "Isi Permasalahan"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Components_Textarea__WEBPACK_IMPORTED_MODULE_4__["default"], {
+            id: "message",
+            type: "text",
+            name: "text",
+            rows: 3,
+            value: data.text,
+            className: "mt-1 block w-full",
+            autoComplete: "message",
+            isError: errors === null || errors === void 0 ? void 0 : errors.text,
+            handleChange: onHandleChange,
+            required: true,
+            placeholder: "Tulis di sini..."
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
+          className: "mt-4",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Components_Button__WEBPACK_IMPORTED_MODULE_8__["default"], {
+            processing: processing,
+            children: "Kirim Pesan"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Components_Button__WEBPACK_IMPORTED_MODULE_8__["default"], {
+            className: "ml-2",
+            type: "reset",
+            children: "Reset"
+          })]
+        })]
+      })
     })]
   });
 }
@@ -5581,7 +5899,7 @@ function UserGpaShow(_ref) {
     }).reduce(function (a, b) {
       return a + b;
     }, 0);
-    return Number(score_user_sum / credit_user_sum).toString().substring(2, str.indexOf(","));
+    return Number(score_user_sum / credit_user_sum + 0.000001).toString().substring(0, 4);
   };
 
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)(_Layouts_Authenticated__WEBPACK_IMPORTED_MODULE_2__["default"], {
@@ -59683,6 +60001,8 @@ var map = {
 	"./FullRanking.js": "./resources/js/Pages/FullRanking.js",
 	"./Information": "./resources/js/Pages/Information.js",
 	"./Information.js": "./resources/js/Pages/Information.js",
+	"./Message": "./resources/js/Pages/Message.js",
+	"./Message.js": "./resources/js/Pages/Message.js",
 	"./Profile": "./resources/js/Pages/Profile.js",
 	"./Profile.js": "./resources/js/Pages/Profile.js",
 	"./Ranking": "./resources/js/Pages/Ranking.js",

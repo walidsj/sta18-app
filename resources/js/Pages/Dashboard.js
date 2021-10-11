@@ -99,7 +99,7 @@ export default function Dashboard({ user_gpas, user_skd }) {
                     .reduce((a, b) => a + b, 0);
             })
             .map(function (n, i) {
-                return Number(n / credit_user_sum[i])
+                return Number(n / credit_user_sum[i] + 0.000001)
                     .toString()
                     .substring(0, 4);
             });
@@ -140,7 +140,7 @@ export default function Dashboard({ user_gpas, user_skd }) {
             })
             .reduce((a, b) => a + b, 0);
 
-        return Number(score_user_sum / credit_user_sum)
+        return Number(score_user_sum / credit_user_sum + 0.000001)
             .toString()
             .substring(0, 4);
     };

@@ -86,7 +86,7 @@ class RankingController extends Controller
         /**
          * get user pagination
          */
-        $user_page = $users->paginate(25);
+        $user_page = $users->paginate(10);
         $first_item = $user_page->firstItem();
 
         return Inertia::render('Ranking', [

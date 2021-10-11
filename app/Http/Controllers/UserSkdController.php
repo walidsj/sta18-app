@@ -29,7 +29,7 @@ class UserSkdController extends Controller
     {
         $data = $request->validate([
             'user_id' => ['required', 'numeric'],
-            'score' => ['required', 'numeric'],
+            'score' => ['required', 'numeric', 'max:500'],
         ]);
 
         $skd = UserSkd::where('user_id', Auth::user()->id)->first();
@@ -45,7 +45,7 @@ class UserSkdController extends Controller
     public function update(Request $request, UserSkd $user_skd)
     {
         $data = $request->validate([
-            'score' => ['required', ' numeric'],
+            'score' => ['required', ' numeric', 'max:500'],
         ]);
 
         $user_skd->update($data);

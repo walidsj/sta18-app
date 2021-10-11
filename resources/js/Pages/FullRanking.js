@@ -51,8 +51,6 @@ export default function FullRanking({ auth, ranking, major_info, filters }) {
         }));
     }
 
-    console.log(ranking);
-
     return (
         <Authenticated>
             <Head title="Semua Peringkat" />
@@ -126,7 +124,7 @@ export default function FullRanking({ auth, ranking, major_info, filters }) {
                 </div>
             </div>
 
-            <div className="flex flex-row justify-between items-center">
+            <div className="flex flex-row gap-2 justify-between items-center">
                 <div>
                     <Label forInput="order_by" value="Peringkat Berdasarkan:" />
 

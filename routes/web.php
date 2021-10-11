@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InformationController;
+use App\Http\Controllers\MessageController;
 use App\Http\Controllers\RankingController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserGpaController;
@@ -33,6 +34,9 @@ Route::middleware(['comingsoon'])->group(
             Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
             Route::get('/profile', [UserController::class, 'index'])->name('profile');
+
+            Route::get('/messages', [MessageController::class, 'index'])->name('message');
+            Route::post('/messages', [MessageController::class, 'store'])->name('message.store');
 
             Route::get('/my-scores', [UserGpaController::class, 'index'])->name('user_gpa');
 
