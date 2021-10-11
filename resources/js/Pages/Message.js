@@ -126,6 +126,8 @@ export default function Message({ message_labels, auth, messages }) {
                             </div>
                         )
                     )}
+
+                    {!messages && <span>Tidak ada pesan darimu.</span>}
                 </div>
             )}
 

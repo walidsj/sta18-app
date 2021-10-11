@@ -4999,9 +4999,9 @@ function Message(_ref) {
         },
         children: "Tulis Pesan"
       })]
-    }), pageOpen === 1 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("div", {
+    }), pageOpen === 1 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
       className: "flex gap-5 flex-col",
-      children: messages.map(function (_ref3) {
+      children: [messages.map(function (_ref3) {
         var title = _ref3.title,
             text = _ref3.text,
             name = _ref3.name,
@@ -5051,7 +5051,9 @@ function Message(_ref) {
             })]
           })]
         });
-      })
+      }), !messages && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("span", {
+        children: "Tidak ada pesan darimu."
+      })]
     }), pageOpen === 2 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("div", {
       className: "flex gap-5 flex-col",
       children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("form", {
