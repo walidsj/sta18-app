@@ -51,7 +51,8 @@ export default function UserGpaShow({ semester, courses, gpas, auth }) {
             })
             .reduce((a, b) => a + b, 0);
 
-        return Number(score_user_sum / credit_user_sum + 0.000001)
+        return Number(score_user_sum / credit_user_sum)
+            .toFixed(3)
             .toString()
             .substring(0, 4);
     };
