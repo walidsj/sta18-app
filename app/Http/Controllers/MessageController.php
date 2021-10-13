@@ -25,11 +25,12 @@ class MessageController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'user_id' => ['required', 'numeric'],
             'message_label_id' => ['required', 'numeric'],
             'title' => ['required', 'string', 'max:255'],
             'text' => ['required', 'string', 'max:500'],
         ]);
+
+        $data['user_id'] = Auth::user()->id;
 
         Message::create($data);
 

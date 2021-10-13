@@ -33,6 +33,6 @@ class GpaSkdMiddleware
             return $next($request);
         }
 
-        return redirect()->route('user_gpa')->with('error', 'Peringkat bisa diakses jika data nilai lengkap.');
+        return redirect()->route('user_gpa')->with('error', 'Hanya bisa diakses jika data nilai lengkap.');
     }
 }

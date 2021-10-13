@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AgencyController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InformationController;
 use App\Http\Controllers\MessageController;
@@ -57,9 +58,7 @@ Route::middleware(['comingsoon'])->group(
 
             Route::get('/info', [InformationController::class, 'index'])->name('info');
 
-            Route::get('/simulation', function () {
-                return Inertia::render('Welcome');
-            })->name('simulation');
+            Route::get('/simulation', [AgencyController::class, 'index'])->name('simulation')->middleware(['gpaskd']);
         });
 
         require __DIR__ . '/auth.php';

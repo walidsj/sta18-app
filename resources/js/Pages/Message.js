@@ -18,7 +18,6 @@ import clsx from "clsx";
 
 export default function Message({ message_labels, auth, messages }) {
     const { data, setData, post, processing, errors, reset } = useForm({
-        user_id: auth.user.id,
         title: "",
         text: "",
         message_label_id: "",
@@ -66,7 +65,10 @@ export default function Message({ message_labels, auth, messages }) {
                             ? "text-red-800 border-red-800"
                             : "border-gray-500"
                     )}
-                    onClick={() => setPageOpen(1)}
+                    onClick={() => {
+                        setPageOpen(1);
+                        reset("title", "text", "message_label_id");
+                    }}
                 >
                     Kotak Pesan
                 </li>
@@ -77,7 +79,10 @@ export default function Message({ message_labels, auth, messages }) {
                             ? "text-red-800 border-red-800"
                             : "border-gray-500"
                     )}
-                    onClick={() => setPageOpen(2)}
+                    onClick={() => {
+                        setPageOpen(2);
+                        reset("title", "text", "message_label_id");
+                    }}
                 >
                     Tulis Pesan
                 </li>
@@ -85,49 +90,53 @@ export default function Message({ message_labels, auth, messages }) {
 
             {pageOpen === 1 && (
                 <div className="flex gap-5 flex-col">
-                    {messages.map(
-                        ({ title, text, name, created_at, response }) => (
-                            <div className="bg-white shadow-md rounded-xl p-3">
-                                <h5 className="font-bold">{title}</h5>
+                    {messages.length > 0 ? (
+                        messages.map(
+                            ({ title, text, name, created_at, response }) => (
+                                <div className="bg-white shadow-md rounded-xl p-3">
+                                    <h5 className="font-bold">{title}</h5>
 
-                                <div className="flex flex-row mb-4 text-gray-700 items-center text-sm">
-                                    <FaClock className="mr-2" />
-                                    <span className="mr-4">
-                                        {dayjs(created_at).format("DD/MM/YYYY")}
-                                    </span>
-                                    <FaFolderOpen className="mr-2" />
-                                    <span className="mr-4">{name}</span>
-                                    {!response ? (
-                                        <>
-                                            <FaEnvelope className="mr-2" />
-                                            <span className="mr-4">
-                                                Belum Dijawab
-                                            </span>
-                                        </>
-                                    ) : (
-                                        <>
-                                            <FaEnvelopeOpen className="mr-2" />
-                                            <span className="mr-4">
-                                                Sudah Dijawab
-                                            </span>
-                                        </>
+                                    <div className="flex flex-row mb-4 text-gray-700 items-center text-sm">
+                                        <FaClock className="mr-2" />
+                                        <span className="mr-4">
+                                            {dayjs(created_at).format(
+                                                "DD/MM/YYYY"
+                                            )}
+                                        </span>
+                                        <FaFolderOpen className="mr-2" />
+                                        <span className="mr-4">{name}</span>
+                                        {!response ? (
+                                            <>
+                                                <FaEnvelope className="mr-2" />
+                                                <span className="mr-4">
+                                                    Belum Dijawab
+                                                </span>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <FaEnvelopeOpen className="mr-2" />
+                                                <span className="mr-4">
+                                                    Sudah Dijawab
+                                                </span>
+                                            </>
+                                        )}
+                                    </div>
+
+                                    <p className="text-sm">{text}</p>
+
+                                    {response && (
+                                        <div className="p-3 mt-2 bg-green-200 text-xs rounded-lg border border-green-400">
+                                            <strong>Jawaban:</strong>
+                                            <br />
+                                            <p>{response}</p>
+                                        </div>
                                     )}
                                 </div>
-
-                                <p className="text-sm">{text}</p>
-
-                                {response && (
-                                    <div className="p-3 mt-2 bg-green-200 text-xs rounded-lg border border-green-400">
-                                        <strong>Jawaban:</strong>
-                                        <br />
-                                        <p>{response}</p>
-                                    </div>
-                                )}
-                            </div>
+                            )
                         )
+                    ) : (
+                        <span>Tidak ada pesan darimu.</span>
                     )}
-
-                    {!messages && <span>Tidak ada pesan darimu.</span>}
                 </div>
             )}
 
@@ -145,7 +154,6 @@ export default function Message({ message_labels, auth, messages }) {
                                 name="message_label_id"
                                 value={data.message_label_id}
                                 className="mt-1 block w-full"
-                                autoComplete="label"
                                 handleChange={onHandleChange}
                                 required
                                 isError={errors?.message_label_id}
@@ -163,8 +171,6 @@ export default function Message({ message_labels, auth, messages }) {
                                 name="title"
                                 value={data.title}
                                 className="mt-1 block w-full"
-                                autoComplete="title"
-                                isFocused={true}
                                 isError={errors?.title}
                                 handleChange={onHandleChange}
                                 placeholder="Judul Singkat"
@@ -182,7 +188,6 @@ export default function Message({ message_labels, auth, messages }) {
                                 rows={3}
                                 value={data.text}
                                 className="mt-1 block w-full"
-                                autoComplete="message"
                                 isError={errors?.text}
                                 handleChange={onHandleChange}
                                 required
@@ -192,9 +197,6 @@ export default function Message({ message_labels, auth, messages }) {
 
                         <div className="mt-4">
                             <Button processing={processing}>Kirim Pesan</Button>
-                            <Button className="ml-2" type="reset">
-                                Reset
-                            </Button>
                         </div>
                     </form>
                 </div>
