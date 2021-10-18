@@ -89,17 +89,17 @@ export default function NavLink() {
                 </Link>
             </li>
             <li className="relative px-6 py-3">
-                {route().current("simulation") && (
+                {route().current("trial") && (
                     <span
                         className="absolute inset-y-0 left-0 w-2 bg-red-800 dark:bg-red-500 rounded-tr-lg rounded-br-lg"
                         aria-hidden="true"
                     />
                 )}
                 <Link
-                    href={route("simulation")}
+                    href={route("trial")}
                     className={clsx(
                         "inline-flex items-center w-full font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200",
-                        route().current("simulation") &&
+                        route().current("trial") &&
                             "text-red-800 dark:text-red-100"
                     )}
                 >

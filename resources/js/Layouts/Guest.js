@@ -37,13 +37,13 @@ export default function Guest({ children }) {
             }}
         >
             <div>
-                <Link href="/" className="flex items-center gap-2 text-white">
+                <Link href="/" className="flex items-center text-white">
                     <ApplicationLogo className="fill-current text-white w-16 h-16 rounded-full" />
                     <div>
                         <h1 className="text-xl font-serif font-extrabold">
                             STA '18
                         </h1>
-                        <h2 className="text-xs">STAN Tahun Angkatan 2018</h2>
+                        <h2 className="text-xs">Tahun Angkatan 2018</h2>
                     </div>
                 </Link>
             </div>
@@ -70,7 +70,7 @@ export default function Guest({ children }) {
             </div>
 
             <div className="text-xs text-center text-white">
-                Versi 1.008 rev 1
+                Versi 1.18 rev 2
             </div>
         </div>
     );

@@ -48,6 +48,12 @@ export default function Login({ status, canResetPassword }) {
 
             <hr className="border-gray-200 mb-5" />
 
+            <div className="p-3 bg-blue-200 text-xs rounded-lg border border-blue-400">
+                Registrasi akun STA '18 <strong>bersifat wajib</strong> karena
+                tidak hanya digunakan untuk pemeringkatan dan simulasi, namun
+                juga dalam rangka <strong>pemberkasan</strong> lulusan.
+            </div>
+
             {status && (
                 <div className="mb-4 font-medium text-sm text-green-600">
                     {status}
@@ -55,7 +61,7 @@ export default function Login({ status, canResetPassword }) {
             )}
 
             <form onSubmit={submit}>
-                <div>
+                <div className="mt-4">
                     <Label forInput="email">
                         Alamat Email{" "}
                         <span className="text-red-700">

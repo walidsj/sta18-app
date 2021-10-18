@@ -190,8 +190,8 @@ export default function Dashboard({ user_gpas, user_skd }) {
 
             <img
                 className="rounded-xl shadow-md mb-2"
-                src="images/banner.png"
-                alt="img/banner/1.png"
+                src="images/banner.jpg"
+                alt="banner STA 18"
             />
 
             <div>
@@ -380,7 +380,7 @@ export default function Dashboard({ user_gpas, user_skd }) {
                 </div>
             </div>
 
-            <div className="mt-2">
+            {/* <div className="mt-2">
                 <h2 className="text-xl font-bold text-gray-700 dark:text-gray-200">
                     Pilihan Instansiku
                 </h2>
@@ -431,7 +431,7 @@ export default function Dashboard({ user_gpas, user_skd }) {
                         </p>
                     </div>
                 </div>
-            </div>
+            </div> */}
         </Authenticated>
     );
 }

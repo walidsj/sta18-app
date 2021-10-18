@@ -5,6 +5,10 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InformationController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\RankingController;
+use App\Http\Controllers\SimulationController;
+use App\Http\Controllers\TrialController;
+use App\Http\Controllers\TrialOptionController;
+use App\Http\Controllers\UserAgencyController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UserGpaController;
 use App\Http\Controllers\UserSkdController;
@@ -58,7 +62,14 @@ Route::middleware(['comingsoon'])->group(
 
             Route::get('/info', [InformationController::class, 'index'])->name('info');
 
-            Route::get('/simulation', [AgencyController::class, 'index'])->name('simulation')->middleware(['gpaskd']);
+            Route::get('/simulation', [TrialController::class, 'index'])->name('trial')->middleware(['gpaskd']);
+            Route::get('/simulation/{trial}', [TrialController::class, 'show'])->where('trial', '[0-9]+')->name('trial.show');
+            Route::get('/my-simulation/{option}', [TrialOptionController::class, 'show'])->where('option', '[0-9]+')->name('trial_option.show');
+
+            Route::post('/my-simulation', [UserAgencyController::class, 'store'])->name('user_agency.store');
+            Route::post('/my-simulation/{trial}/lock', [UserAgencyController::class, 'lock'])->where('trial', '[0-9]+')->name('user_agency.lock');
+
+            Route::get('/result/{trial}', [SimulationController::class, 'show'])->where('trial', '[0-9]+')->name('simulation.show');
         });
 
         require __DIR__ . '/auth.php';

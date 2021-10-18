@@ -13,6 +13,7 @@ export default function Select({
     id,
     options,
     isError,
+    disabled,
 }) {
     const input = useRef();
 
@@ -37,6 +38,7 @@ export default function Select({
                 autoComplete={autoComplete}
                 required={required}
                 onChange={(e) => handleChange(e)}
+                disabled={disabled}
             >
                 {placeholder && <option>{placeholder}</option>}
                 {options.map(({ value, label }) => (

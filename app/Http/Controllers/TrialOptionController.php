@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Agency;
+use App\Models\TrialOption;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Inertia\Inertia;
+
+class TrialOptionController extends Controller
+{
+    public function show($id)
+    {
+        $option = TrialOption::with(['trial', 'user_type'])
+            ->select('trial_options.*', 'agencies.name as agency_name', 'agencies.id as agency_id', 'user_agencies.locked')
+            ->leftJoin('user_agencies', function ($join) {
+                $join->on('trial_options.id', '=', 'user_agencies.trial_option_id')
+                    ->where('user_agencies.user_id', '=', Auth::user()->id);
+            })
+            ->leftJoin('agencies', 'user_agencies.agency_id', '=', 'agencies.id')
+            ->findOrFail($id);
+
+        if ($option->locked == true) return redirect()->back()->with('error', 'Pilihan sudah dikunci tidak dapat diubah.');
+
+        return Inertia::render('SimulationOptionShow', [
+            'option' => $option,
+            'agencies' => Agency::where('user_type_id', $option->user_type_id)->orderBy('name')->get()
+        ]);
+    }
+}

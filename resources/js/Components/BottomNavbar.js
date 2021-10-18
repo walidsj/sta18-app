@@ -7,7 +7,6 @@ import {
     FaPager,
     FaSignal,
 } from "react-icons/fa";
-import ApplicationLogo from "./ApplicationLogo";
 import clsx from "clsx";
 
 export default function BottomNavbar() {
@@ -64,11 +63,11 @@ export default function BottomNavbar() {
                     </div>
                 </Link>
 
-                <Link href={route("simulation")}>
+                <Link href={route("trial")}>
                     <div
                         className={clsx(
                             "flex flex-col gap-1 items-center justify-center p-3",
-                            route().current("simulation") && "text-red-900"
+                            route().current("trial") && "text-red-900"
                         )}
                     >
                         <FaPager className="text-xl" />

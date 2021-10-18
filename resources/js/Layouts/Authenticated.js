@@ -82,7 +82,7 @@ export default function Authenticated({ children }) {
                     </div>
                 </div>
                 <div className="text-xs text-center text-white pb-24 md:pb-6">
-                    Versi 1.008 rev 1
+                    Versi 1.18 rev 2
                 </div>
             </footer>
         </div>
