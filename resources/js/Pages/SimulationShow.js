@@ -8,6 +8,8 @@ import { Fragment } from "react";
 import Button from "@/Components/Button";
 import { Inertia } from "@inertiajs/inertia";
 import swal from "sweetalert";
+import Countdown from "react-countdown";
+import dayjs from "dayjs";
 
 export default function SimulationShow({
     trial,
@@ -56,6 +58,11 @@ export default function SimulationShow({
                     <div className="p-3 bg-yellow-200 text-xs rounded-lg border border-yellow-400">
                         Tombol "Kunci Data" akan muncul jika semua pilihan telah
                         diisi.
+                        <br />
+                        <strong>
+                            Segera isi dan kunci sebelum{" "}
+                            <Countdown date={dayjs(trial.closed_at)} />
+                        </strong>
                     </div>
                 )}
 
@@ -64,6 +71,11 @@ export default function SimulationShow({
                     <div className="p-3 bg-yellow-200 text-xs rounded-lg border border-yellow-400">
                         Tekan tombol "Kunci Data" jika kamu yakin bahwa data
                         sudah benar.
+                        <br />
+                        <strong>
+                            Segera kunci sebelum{" "}
+                            <Countdown date={dayjs(trial.closed_at)} />
+                        </strong>
                     </div>
                 )}
 
@@ -101,7 +113,7 @@ export default function SimulationShow({
                             {agency_name || "Belum Dipilih"}
                         </p>
                     </div>
-                    {locked !== 0 && (
+                    {locked !== null && locked > 0 && (
                         <div className="self-end justify-self-end text-xs text-gray-400 dark:text-gray-700 text-right">
                             <FaLock />
                         </div>

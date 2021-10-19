@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Agency;
+use App\Models\MajorAgency;
 use App\Models\TrialOption;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -25,7 +26,11 @@ class TrialOptionController extends Controller
 
         return Inertia::render('SimulationOptionShow', [
             'option' => $option,
-            'agencies' => Agency::where('user_type_id', $option->user_type_id)->orderBy('name')->get()
+            'agencies' => MajorAgency::where('major_id', Auth::user()->major_id)
+                ->join('agencies', 'agencies.id', '=', 'major_agencies.agency_id')
+                ->where('user_type_id', $option->user_type_id)
+                ->orderBy('name')
+                ->get()
         ]);
     }
 }

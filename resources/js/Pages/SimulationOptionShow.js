@@ -84,8 +84,8 @@ export default function SimulationOptionShow({ option, agencies, auth }) {
                             required
                             isError={errors?.agency_id}
                             placeholder="Pilih Instansi..."
-                            options={agencies.map(({ id, name }) => {
-                                return { value: id, label: name };
+                            options={agencies.map(({ agency_id, name }) => {
+                                return { value: agency_id, label: name };
                             })}
                         />
                     )}

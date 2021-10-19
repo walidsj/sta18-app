@@ -69,7 +69,7 @@ Route::middleware(['comingsoon'])->group(
             Route::post('/my-simulation', [UserAgencyController::class, 'store'])->name('user_agency.store');
             Route::post('/my-simulation/{trial}/lock', [UserAgencyController::class, 'lock'])->where('trial', '[0-9]+')->name('user_agency.lock');
 
-            Route::get('/result/{trial}', [SimulationController::class, 'show'])->where('trial', '[0-9]+')->name('simulation.show');
+            Route::get('/result/{trial}/option/{trial_option?}', [SimulationController::class, 'show'])->where('trial', '[0-9]+')->where('trial_option', '[0-9]+')->name('simulation.show');
         });
 
         require __DIR__ . '/auth.php';
