@@ -63,17 +63,20 @@ export default function BottomNavbar() {
                     </div>
                 </Link>
 
-                <Link href={route("trial")}>
+                <a
+                    href="https://simul.sta18pknstan.com"
+                    target="_blank"
+                    rel="noreferrer"
+                >
                     <div
                         className={clsx(
-                            "flex flex-col gap-1 items-center justify-center p-3",
-                            route().current("trial") && "text-red-900"
+                            "flex flex-col gap-1 items-center justify-center p-3"
                         )}
                     >
                         <FaPager className="text-xl" />
                         <span className="text-xs">Simulasi</span>
                     </div>
-                </Link>
+                </a>
             </div>
         </nav>
     );

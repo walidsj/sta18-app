@@ -141,10 +141,12 @@ function BottomNavbar() {
             children: "Peringkat"
           })]
         })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_1__.Link, {
-        href: route("trial"),
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("a", {
+        href: "https://simul.sta18pknstan.com",
+        target: "_blank",
+        rel: "noreferrer",
         children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: (0,clsx__WEBPACK_IMPORTED_MODULE_2__["default"])("flex flex-col gap-1 items-center justify-center p-3", route().current("trial") && "text-red-900"),
+          className: (0,clsx__WEBPACK_IMPORTED_MODULE_2__["default"])("flex flex-col gap-1 items-center justify-center p-3"),
           children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_4__.FaPager, {
             className: "text-xl"
           }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
@@ -410,21 +412,20 @@ function NavLink() {
           children: "Peringkat"
         })]
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("li", {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("li", {
       className: "relative px-6 py-3",
-      children: [route().current("trial") && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
-        className: "absolute inset-y-0 left-0 w-2 bg-red-800 dark:bg-red-500 rounded-tr-lg rounded-br-lg",
-        "aria-hidden": "true"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_inertiajs_inertia_react__WEBPACK_IMPORTED_MODULE_1__.Link, {
-        href: route("trial"),
-        className: (0,clsx__WEBPACK_IMPORTED_MODULE_2__["default"])("inline-flex items-center w-full font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200", route().current("trial") && "text-red-800 dark:text-red-100"),
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("a", {
+        href: "https://simul.sta18pknstan.com",
+        target: "_blank",
+        rel: "noreferrer",
+        className: (0,clsx__WEBPACK_IMPORTED_MODULE_2__["default"])("inline-flex items-center w-full font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"),
         children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_icons_fa__WEBPACK_IMPORTED_MODULE_4__.FaPager, {
           className: "text-xl"
         }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
           className: "ml-4",
           children: "Simulasi"
         })]
-      })]
+      })
     })]
   });
 }
@@ -3847,13 +3848,15 @@ function Simulation(_ref) {
         children: "Daftar Simulasi"
       }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("span", {
         className: "text-sm text-gray-700",
-        children: "Pilih kesempatan simulasi di bawah ini."
+        children: "Ikuti kesempatan simulasi yang tersedia di bawah ini."
       })]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsxs)("div", {
       className: "p-3 bg-yellow-200 text-xs rounded-lg border border-yellow-400",
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("strong", {
-        children: "Disclaimer:"
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("br", {}), "Proses simulasi ini bukan hasil akhir dari penempatan. Bukan berarti diterima di sini sama dengan diterima di kehidupan nyata."]
+        children: "DISCLAIMER"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("hr", {
+        className: "border border-yellow-400"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("br", {}), "Perlu diingat bahwa proses dan hasil dari simulasi ini bersifat probable, sehingga kondisi yang tergambarkan dari hasil simulasi ini tidak 100% benar namun tetap bisa membantu dalam pengambilan keputusan ketika pengisian Survei/Polling Penempatan oleh Biro SDM Kementerian Keuangan."]
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_8__.jsx)("div", {
       className: "grid gap-4 grid-cols-1",
       children: trials.map(function (_ref2) {
@@ -4253,7 +4256,7 @@ function SimulationShow(_ref) {
     }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(_Components_BackButton__WEBPACK_IMPORTED_MODULE_4__["default"], {
       href: route("trial"),
       title: trial.title
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
+    }), locked_count !== options.length && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
       children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("h2", {
         className: "text-xl font-bold text-gray-700 dark:text-gray-200",
         children: "Pemilihan Instansi"
@@ -4274,6 +4277,11 @@ function SimulationShow(_ref) {
         children: ["Segera kunci sebelum", " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(react_countdown__WEBPACK_IMPORTED_MODULE_9__["default"], {
           date: dayjs__WEBPACK_IMPORTED_MODULE_10___default()(trial.closed_at)
         })]
+      })]
+    }), locked_count === options.length && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("div", {
+      className: "p-3 bg-green-200 text-xs rounded-lg border border-green-400",
+      children: ["Terima kasih sudah berpartisipasi dalam ", trial.title, ", Garuda-Garudi!", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)("br", {}), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)("strong", {
+        children: ["Hasil simulasi akan keluar pada", " ", dayjs__WEBPACK_IMPORTED_MODULE_10___default()(trial.closed_at).format("DD-MM-YYYY HH:mm")]
       })]
     }), options.map(function (_ref4) {
       var id = _ref4.id,

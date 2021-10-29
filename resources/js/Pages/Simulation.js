@@ -20,16 +20,19 @@ export default function Simulation({ trials }) {
                     Daftar Simulasi
                 </h2>
                 <span className="text-sm text-gray-700">
-                    Pilih kesempatan simulasi di bawah ini.
+                    Ikuti kesempatan simulasi yang tersedia di bawah ini.
                 </span>
             </div>
 
             <div className="p-3 bg-yellow-200 text-xs rounded-lg border border-yellow-400">
-                <strong>Disclaimer:</strong>
+                <strong>DISCLAIMER</strong>
+                <hr className="border border-yellow-400" />
                 <br />
-                Proses simulasi ini bukan hasil akhir dari penempatan. Bukan
-                berarti diterima di sini sama dengan diterima di kehidupan
-                nyata.
+                Perlu diingat bahwa proses dan hasil dari simulasi ini bersifat
+                probable, sehingga kondisi yang tergambarkan dari hasil simulasi
+                ini tidak 100% benar namun tetap bisa membantu dalam pengambilan
+                keputusan ketika pengisian Survei/Polling Penempatan oleh Biro
+                SDM Kementerian Keuangan.
             </div>
 
             <div className="grid gap-4 grid-cols-1">

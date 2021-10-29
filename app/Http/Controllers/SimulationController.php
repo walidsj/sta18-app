@@ -67,9 +67,11 @@ class SimulationController extends Controller
 
         /**
          * Joining group dari user yg berisi user_gpas ditambah dengan skd.
+         * CONCAT(LEFT(users.npm,LENGTH(users.npm) -4),'XXXX') as npm,
          */
         $users = User::select(DB::raw("users.id as id,
         trial_options.title,
+        users.npm as npm,
         CONCAT(LEFT(users.npm,LENGTH(users.npm) -4),'XXXX') as npm,
         TRUNCATE((user_gpas.acc_score / user_gpas.acc_credit), 2) as cum_score,
         user_skds.score as skd_score,
@@ -103,6 +105,13 @@ class SimulationController extends Controller
             })
             ->count();
 
+        $major_locked_data_count = $users->count();
+
+        /** 
+         * get only for this agency 
+         */
+        $users_get = $users->where('user_agencies.agency_id', $user_agency->id)->get();
+
         /** 
          * data agency prodi 
          */
@@ -113,34 +122,33 @@ class SimulationController extends Controller
                 $join->on('users.id', '=', 'user_agencies.user_id')
                     ->where('users.major_id', '=', Auth::user()->major_id);
             })
-            ->get()
             ->count();
 
-        $major_locked_selector_count =  $users->where('user_agencies.agency_id', $user_agency->id)->get()->count();
+        $major_locked_selector_count = $users_get->count();
 
 
         /**
          * get personal info
          */
-        $user_info =  $users->where('user_agencies.agency_id', $user_agency->id)->get()->filter(function ($user) {
+        $user_info = $users_get->filter(function ($user) {
             return $user->id == Auth::user()->id;
         })->first();
-        $user_rank =  $users->where('user_agencies.agency_id', $user_agency->id)->get()->search(function ($user) {
+        $user_rank = $users_get->search(function ($user) {
             return $user->id === Auth::user()->id;
         });
 
         /**
          * get major info
          */
-        $major_skds =  $users->where('user_agencies.agency_id', $user_agency->id)->get()->map(function ($item, $key) {
+        $major_skds = $users_get->map(function ($item, $key) {
             return $item->skd_score;
         });
 
-        $major_cums =  $users->where('user_agencies.agency_id', $user_agency->id)->get()->map(function ($item, $key) {
+        $major_cums = $users_get->map(function ($item, $key) {
             return $item->cum_score;
         });
 
-        $major_finals =  $users->where('user_agencies.agency_id', $user_agency->id)->get()->map(function ($item, $key) {
+        $major_finals = $users_get->map(function ($item, $key) {
             return $item->final_score;
         });
 
@@ -149,9 +157,6 @@ class SimulationController extends Controller
          */
         $user_page = $users->where('user_agencies.agency_id', $user_agency->id)->paginate(10);
         $first_item = $user_page->firstItem();
-
-        $major_locked_data_count = $users->where('user_agencies.trial_option_id', $option->id)->get()->count();
-
 
         return Inertia::render('Result/ResultShow', [
             'trial' => $trial,

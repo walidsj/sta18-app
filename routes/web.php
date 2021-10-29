@@ -62,14 +62,14 @@ Route::middleware(['comingsoon'])->group(
 
             Route::get('/info', [InformationController::class, 'index'])->name('info');
 
-            Route::get('/simulation', [TrialController::class, 'index'])->name('trial')->middleware(['gpaskd']);
-            Route::get('/simulation/{trial}', [TrialController::class, 'show'])->where('trial', '[0-9]+')->name('trial.show');
-            Route::get('/my-simulation/{option}', [TrialOptionController::class, 'show'])->where('option', '[0-9]+')->name('trial_option.show');
+            // Route::get('/simulation', [TrialController::class, 'index'])->name('trial')->middleware(['gpaskd']);
+            // Route::get('/simulation/{trial}', [TrialController::class, 'show'])->where('trial', '[0-9]+')->name('trial.show')->middleware(['gpaskd']);
+            // Route::get('/my-simulation/{option}', [TrialOptionController::class, 'show'])->where('option', '[0-9]+')->name('trial_option.show')->middleware(['gpaskd']);
 
-            Route::post('/my-simulation', [UserAgencyController::class, 'store'])->name('user_agency.store');
-            Route::post('/my-simulation/{trial}/lock', [UserAgencyController::class, 'lock'])->where('trial', '[0-9]+')->name('user_agency.lock');
+            // Route::post('/my-simulation', [UserAgencyController::class, 'store'])->name('user_agency.store')->middleware(['gpaskd']);
+            // Route::post('/my-simulation/{trial}/lock', [UserAgencyController::class, 'lock'])->where('trial', '[0-9]+')->name('user_agency.lock')->middleware(['gpaskd']);
 
-            Route::get('/result/{trial}/option/{trial_option?}', [SimulationController::class, 'show'])->where('trial', '[0-9]+')->where('trial_option', '[0-9]+')->name('simulation.show');
+            // Route::get('/result/{trial}/option/{trial_option?}', [SimulationController::class, 'show'])->where('trial', '[0-9]+')->where('trial_option', '[0-9]+')->name('simulation.show')->middleware(['gpaskd']);
         });
 
         require __DIR__ . '/auth.php';

@@ -44,14 +44,16 @@ export default function SimulationShow({
 
             <BackButton href={route("trial")} title={trial.title} />
 
-            <div>
-                <h2 className="text-xl font-bold text-gray-700 dark:text-gray-200">
-                    Pemilihan Instansi
-                </h2>
-                <span className="text-sm text-gray-700">
-                    Isi instansi pilihanmu di bawah ini.
-                </span>
-            </div>
+            {locked_count !== options.length && (
+                <div>
+                    <h2 className="text-xl font-bold text-gray-700 dark:text-gray-200">
+                        Pemilihan Instansi
+                    </h2>
+                    <span className="text-sm text-gray-700">
+                        Isi instansi pilihanmu di bawah ini.
+                    </span>
+                </div>
+            )}
 
             {locked_count !== options.length &&
                 user_agencies_count !== options.length && (
@@ -78,6 +80,18 @@ export default function SimulationShow({
                         </strong>
                     </div>
                 )}
+
+            {locked_count === options.length && (
+                <div className="p-3 bg-green-200 text-xs rounded-lg border border-green-400">
+                    Terima kasih sudah berpartisipasi dalam {trial.title},
+                    Garuda-Garudi!
+                    <br />
+                    <strong>
+                        Hasil simulasi akan keluar pada{" "}
+                        {dayjs(trial.closed_at).format("DD-MM-YYYY HH:mm")}
+                    </strong>
+                </div>
+            )}
 
             {options.map(({ id, title, user_type, agency_name, locked }) => (
                 <Link
