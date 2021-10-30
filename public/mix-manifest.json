@@ -1,7 +1,7 @@
 {
-    "/js/app.js": "/js/app.js",
-    "/js/manifest.js": "/js/manifest.js",
-    "/css/app.css": "/css/app.css",
-    "/js/vendor.js": "/js/vendor.js",
-    "/fonts/fontastique.ttf": "/fonts/fontastique.ttf"
+    "/js/app.js": "/js/app.js?id=799fc3d8d4dadbfebe87",
+    "/js/manifest.js": "/js/manifest.js?id=6615940d20647f76c851",
+    "/css/app.css": "/css/app.css?id=8a5c5ee58905132c901d",
+    "/js/vendor.js": "/js/vendor.js?id=0ded29e4be71edf64df9",
+    "/fonts/fontastique.ttf": "/fonts/fontastique.ttf?id=e8818ccbaa42eb0e3521"
 }
